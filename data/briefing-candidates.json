@@ -1,69 +1,69 @@
 {
   "schema_version": 1,
-  "date": "2026-11-28",
+  "date": "2026-11-29",
   "timezone": "Asia/Taipei",
-  "generated_at": "2026-11-28T07:37:12.320Z",
+  "generated_at": "2026-11-29T03:58:10.638Z",
   "window": {
-    "start": "2026-11-27T00:01:00.000Z",
-    "end": "2026-11-28T00:00:00.000Z"
+    "start": "2026-11-28T00:01:00.000Z",
+    "end": "2026-11-29T00:00:00.000Z"
   },
   "policy": "采集只生成线索。入选前核验原文、发布时间、事件重复、数字、图片与开放范围；不会自动凑满17条或发布。",
   "source_results": [
-    {
-      "id": "github-blog",
-      "status": "ok",
-      "raw_count": 0,
-      "count": 0,
-      "checked_at": "2026-11-28T07:37:11.537Z"
-    },
     {
       "id": "openai",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-11-28T07:37:11.581Z"
+      "checked_at": "2026-11-29T03:58:09.708Z"
     },
     {
       "id": "hf-blog",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-11-28T07:37:11.586Z"
+      "checked_at": "2026-11-29T03:58:09.792Z"
+    },
+    {
+      "id": "github-blog",
+      "status": "ok",
+      "raw_count": 0,
+      "count": 0,
+      "checked_at": "2026-11-29T03:58:09.850Z"
     },
     {
       "id": "google",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-11-28T07:37:11.646Z"
-    },
-    {
-      "id": "transformers",
-      "status": "ok",
-      "raw_count": 0,
-      "count": 0,
-      "checked_at": "2026-11-28T07:37:11.866Z"
-    },
-    {
-      "id": "langfuse",
-      "status": "ok",
-      "raw_count": 0,
-      "count": 0,
-      "checked_at": "2026-11-28T07:37:11.931Z"
-    },
-    {
-      "id": "ollama",
-      "status": "ok",
-      "raw_count": 0,
-      "count": 0,
-      "checked_at": "2026-11-28T07:37:11.969Z"
+      "checked_at": "2026-11-29T03:58:09.856Z"
     },
     {
       "id": "claude-code",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-11-28T07:37:11.972Z"
+      "checked_at": "2026-11-29T03:58:10.205Z"
+    },
+    {
+      "id": "langfuse",
+      "status": "ok",
+      "raw_count": 0,
+      "count": 0,
+      "checked_at": "2026-11-29T03:58:10.227Z"
+    },
+    {
+      "id": "transformers",
+      "status": "ok",
+      "raw_count": 0,
+      "count": 0,
+      "checked_at": "2026-11-29T03:58:10.251Z"
+    },
+    {
+      "id": "ollama",
+      "status": "ok",
+      "raw_count": 1,
+      "count": 1,
+      "checked_at": "2026-11-29T03:58:10.283Z"
     },
     {
       "id": "anthropic",
@@ -138,87 +138,119 @@
     {
       "id": "n8n",
       "status": "ok",
-      "raw_count": 4,
-      "count": 2,
-      "checked_at": "2026-11-28T07:37:12.245Z"
+      "raw_count": 0,
+      "count": 0,
+      "checked_at": "2026-11-29T03:58:10.526Z"
     },
     {
       "id": "windmill",
       "status": "ok",
-      "raw_count": 1,
-      "count": 1,
-      "checked_at": "2026-11-28T07:37:12.251Z"
+      "raw_count": 3,
+      "count": 3,
+      "checked_at": "2026-11-29T03:58:10.557Z"
     },
     {
       "id": "litellm",
       "status": "ok",
-      "raw_count": 1,
-      "count": 1,
-      "checked_at": "2026-11-28T07:37:12.320Z"
+      "raw_count": 2,
+      "count": 2,
+      "checked_at": "2026-11-29T03:58:10.638Z"
     }
   ],
   "candidates": [
     {
-      "id": "b49f2f9239a32873",
-      "event_key": "BerriAI/litellm@v1.108.20",
-      "title": "LiteLLM v1.108.20",
-      "url": "https://github.com/BerriAI/litellm/releases/tag/v1.108.20",
-      "published_at": "2026-11-27T21:37:18.000Z",
-      "published_raw": "2026-11-27T21:37:18Z",
+      "id": "0aaac66dce9dd676",
+      "event_key": "ollama/ollama@v0.40.20-rc0",
+      "title": "Ollama v0.40.20-rc0",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.20-rc0",
+      "published_at": "2026-11-28T23:06:39.000Z",
+      "published_raw": "2026-11-28T23:06:39Z",
+      "time_status": "in_window",
+      "source_id": "ollama",
+      "source": "Ollama",
+      "channel": "开源与版本",
+      "tier": "primary",
+      "summary": "## What's Changed * bump llama-server by @pdevine in https://github.com/ollama/ollama/pull/19953 **Full Changelog**: https://github.com/ollama/ollama/compare/v0.40.19...v0.40.20-rc0",
+      "review_status": "unreviewed",
+      "also_seen_in": []
+    },
+    {
+      "id": "3d7e3ee70bde629c",
+      "event_key": "BerriAI/litellm@v1.108.21",
+      "title": "LiteLLM v1.108.21",
+      "url": "https://github.com/BerriAI/litellm/releases/tag/v1.108.21",
+      "published_at": "2026-11-28T22:10:07.000Z",
+      "published_raw": "2026-11-28T22:10:07Z",
       "time_status": "in_window",
       "source_id": "litellm",
       "source": "LiteLLM",
       "channel": "开源与版本",
       "tier": "primary",
-      "summary": "> [!TIP] > The `lts` image tag always points to the latest LTS release. Pull `ghcr.io/berriai/litellm:lts` to stay on the newest LTS patch ## Verify this release ```bash cosign verify \\ --certificate-identity https://github.com/BerriAI/project-releaser/.github/workflows/release.yml@refs/heads/main \\ --certificate-oidc-issuer https://token.actions.githubusercontent.com \\ ghcr.io/berriai/litellm:v1.108.20 ``` Same command for `litellm-database`, `litellm-non_root` and the `docker.io/litellm/*` images ## What's new in 1.108.20 (LTS) 7 PRs. 3 fixed. No action needed to upgrade ### Changes - **Anthropic:** Fixed a tool message with a non-string `tool_call_id` reaching Anthropic instead of getting",
+      "summary": "> [!TIP] > The `lts` image tag always points to the latest LTS release. Pull `ghcr.io/berriai/litellm:lts` to stay on the newest LTS patch ## Verify this release ```bash cosign verify \\ --certificate-identity https://github.com/BerriAI/project-releaser/.github/workflows/release.yml@refs/heads/main \\ --certificate-oidc-issuer https://token.actions.githubusercontent.com \\ ghcr.io/berriai/litellm:v1.108.21 ``` Same command for `litellm-database`, `litellm-non_root` and the `docker.io/litellm/*` images ## What's new in 1.108.21 (LTS) 6 PRs. 1 fixed. No action needed to upgrade ### Changes - **Cost tracking and pricing:** Fixed failed requests being recorded as zero-cost rows in spend logs and da",
       "review_status": "unreviewed",
       "also_seen_in": []
     },
     {
-      "id": "e29bbb85c7a11576",
-      "event_key": "windmill-labs/windmill@1.887.0",
-      "title": "Windmill v1.887.0",
-      "url": "https://github.com/windmill-labs/windmill/releases/tag/v1.887.0",
-      "published_at": "2026-11-27T15:41:12.000Z",
-      "published_raw": "2026-11-27T15:41:12Z",
+      "id": "9ca6ccb773e01e44",
+      "event_key": "windmill-labs/windmill@1.889.1",
+      "title": "Windmill v1.889.1",
+      "url": "https://github.com/windmill-labs/windmill/releases/tag/v1.889.1",
+      "published_at": "2026-11-28T19:31:18.000Z",
+      "published_raw": "2026-11-28T19:31:18Z",
       "time_status": "in_window",
       "source_id": "windmill",
       "source": "Windmill",
       "channel": "开源与版本",
       "tier": "primary",
-      "summary": "## [1.887.0](https://github.com/windmill-labs/windmill/compare/v1.886.0...v1.887.0) (2026-11-27) ### Features * add native totp two-factor authentication for password login ([#12620](https://github.com/windmill-labs/windmill/issues/12620)) ([f52c117](https://github.com/windmill-labs/windmill/commit/f52c117e76c4b39265e4d5b3f8304934dce3f0c0)) * add token introspection endpoint and token test UI ([#12702](https://github.com/windmill-labs/windmill/issues/12702)) ([55aec82](https://github.com/windmill-labs/windmill/commit/55aec82102bca445fa91a2d6b926a8a68f953527)) * connect native trigger accounts through the resource connect flow ([#12352](https://github.com/windmill-labs/windmill/issues/12352))",
+      "summary": "### Upgrade notes * State-changing requests authenticated by the browser session cookie are now accepted only from the instance's own origin (determined from `Sec-Fetch-Site`, then `Origin`, then `Referer`, compared with the request host, `X-Forwarded-Host` and `BASE_URL`). Requests using a token (`Authorization` header) are unaffected. If Windmill is served over plain HTTP behind a proxy that rewrites the `Host` header, make sure `BASE_URL` matches the address users open, or that the proxy sets `X-Forwarded-Host`. Other sites that need to send cookie-authenticated requests can be listed in `SESSION_COOKIE_TRUSTED_ORIGINS` (comma-separated hosts or origins). * `wmill dev` now listens on `127",
       "review_status": "unreviewed",
       "also_seen_in": []
     },
     {
-      "id": "7bd208d4867de65b",
-      "event_key": "n8n-io/n8n@2.49.8",
-      "title": "n8n stable",
-      "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%402.49.8",
-      "published_at": "2026-11-27T08:18:27.000Z",
-      "published_raw": "2026-11-27T08:18:27Z",
+      "id": "9280d3ecd7be8d58",
+      "event_key": "windmill-labs/windmill@1.889.0",
+      "title": "Windmill v1.889.0",
+      "url": "https://github.com/windmill-labs/windmill/releases/tag/v1.889.0",
+      "published_at": "2026-11-28T18:57:53.000Z",
+      "published_raw": "2026-11-28T18:57:53Z",
       "time_status": "in_window",
-      "source_id": "n8n",
-      "source": "n8n",
+      "source_id": "windmill",
+      "source": "Windmill",
       "channel": "开源与版本",
       "tier": "primary",
-      "summary": "## [2.49.8](https://github.com/n8n-io/n8n/compare/n8n@2.49.7...n8n@2.49.8) (2026-11-27)",
+      "summary": "### Upgrade notes * State-changing requests authenticated by the browser session cookie are now accepted only from the instance's own origin (determined from `Sec-Fetch-Site`, then `Origin`, then `Referer`, compared with the request host, `X-Forwarded-Host` and `BASE_URL`). Requests using a token (`Authorization` header) are unaffected. If Windmill is served over plain HTTP behind a proxy that rewrites the `Host` header, make sure `BASE_URL` matches the address users open, or that the proxy sets `X-Forwarded-Host`. Other sites that need to send cookie-authenticated requests can be listed in `SESSION_COOKIE_TRUSTED_ORIGINS` (comma-separated hosts or origins). * `wmill dev` now listens on `127",
       "review_status": "unreviewed",
       "also_seen_in": []
     },
     {
-      "id": "278748ee6cfb5f52",
-      "event_key": "n8n-io/n8n@2.50.3",
-      "title": "n8n n8n@2.50.3",
-      "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%402.50.3",
-      "published_at": "2026-11-27T08:18:03.000Z",
-      "published_raw": "2026-11-27T08:18:03Z",
+      "id": "cb3fb54babdf0b69",
+      "event_key": "BerriAI/litellm@v1.113.0-dev.2",
+      "title": "LiteLLM v1.113.0-dev.2",
+      "url": "https://github.com/BerriAI/litellm/releases/tag/v1.113.0-dev.2",
+      "published_at": "2026-11-28T18:33:03.000Z",
+      "published_raw": "2026-11-28T18:33:03Z",
       "time_status": "in_window",
-      "source_id": "n8n",
-      "source": "n8n",
+      "source_id": "litellm",
+      "source": "LiteLLM",
       "channel": "开源与版本",
       "tier": "primary",
-      "summary": "## [2.50.3](https://github.com/n8n-io/n8n/compare/n8n@2.50.2...n8n@2.50.3) (2026-11-27) ### Bug Fixes * **editor:** Show a stopped agent chat run as a status line ([#45273](https://github.com/n8n-io/n8n/issues/45273)) ([a5310b6](https://github.com/n8n-io/n8n/commit/a5310b6e2540a01c181879a0b79ea2bbde7e35c9)) ### Features * **editor:** Show thinking and tool calls in one shared activity trace ([#45370](https://github.com/n8n-io/n8n/issues/45370)) ([3aff99e](https://github.com/n8n-io/n8n/commit/3aff99e9a64ba258dedc64d76964efc79da13cdd))",
+      "summary": "## Verify Docker Image Signature ```bash cosign verify \\ --certificate-identity https://github.com/BerriAI/project-releaser/.github/workflows/release.yml@refs/heads/main \\ --certificate-oidc-issuer https://token.actions.githubusercontent.com \\ ghcr.io/berriai/litellm:v1.113.0-dev.2 ``` ## What's Changed * refactor(types): type the headers of the search and rerank validate_environment base methods and their provider overrides by @mateo-berri in https://github.com/BerriAI/litellm/pull/54727 * test(router): read minute-bucket usage across a minute rollover in three router core tests by @devin-ai-integration[bot] in https://github.com/BerriAI/litellm/pull/54728 * fix(anthropic): refuse a tool me",
+      "review_status": "unreviewed",
+      "also_seen_in": []
+    },
+    {
+      "id": "06791c59d2dcfd24",
+      "event_key": "windmill-labs/windmill@1.888.0",
+      "title": "Windmill v1.888.0",
+      "url": "https://github.com/windmill-labs/windmill/releases/tag/v1.888.0",
+      "published_at": "2026-11-28T16:19:36.000Z",
+      "published_raw": "2026-11-28T16:19:36Z",
+      "time_status": "in_window",
+      "source_id": "windmill",
+      "source": "Windmill",
+      "channel": "开源与版本",
+      "tier": "primary",
+      "summary": "## [1.888.0](https://github.com/windmill-labs/windmill/compare/v1.887.0...v1.888.0) (2026-11-28) ### Features * open images in the session preview panel ([#12602](https://github.com/windmill-labs/windmill/issues/12602)) ([0c63dfe](https://github.com/windmill-labs/windmill/commit/0c63dfe18cdcd86cd34cc51907ceef2118e80e2f)) * require two-factor authentication for password logins ([#12704](https://github.com/windmill-labs/windmill/issues/12704)) ([8ec6bee](https://github.com/windmill-labs/windmill/commit/8ec6beed3a4ef550ecd86991122b8a8757ef7021)) ### Bug Fixes * give mcp show tools a text fallback for clients without cards ([#12707](https://github.com/windmill-labs/windmill/issues/12707)) ([84e9",
       "review_status": "unreviewed",
       "also_seen_in": []
     }

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "date": "2026-12-03",
   "timezone": "Asia/Taipei",
-  "generated_at": "2026-12-02T18:33:23.299Z",
+  "generated_at": "2026-12-02T21:26:14.420Z",
   "window": {
     "start": "2026-12-02T00:01:00.000Z",
     "end": "2026-12-03T00:00:00.000Z"
@@ -12,58 +12,58 @@
     {
       "id": "openai",
       "status": "ok",
-      "raw_count": 1,
-      "count": 1,
-      "checked_at": "2026-12-02T18:33:22.205Z"
-    },
-    {
-      "id": "hf-blog",
-      "status": "ok",
       "raw_count": 2,
       "count": 2,
-      "checked_at": "2026-12-02T18:33:22.218Z"
+      "checked_at": "2026-12-02T21:26:13.299Z"
     },
     {
       "id": "github-blog",
       "status": "ok",
-      "raw_count": 0,
-      "count": 0,
-      "checked_at": "2026-12-02T18:33:22.246Z"
+      "raw_count": 1,
+      "count": 1,
+      "checked_at": "2026-12-02T21:26:13.399Z"
     },
     {
       "id": "google",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-02T18:33:22.354Z"
+      "checked_at": "2026-12-02T21:26:13.404Z"
+    },
+    {
+      "id": "hf-blog",
+      "status": "ok",
+      "raw_count": 2,
+      "count": 2,
+      "checked_at": "2026-12-02T21:26:13.535Z"
     },
     {
       "id": "transformers",
       "status": "ok",
       "raw_count": 1,
       "count": 1,
-      "checked_at": "2026-12-02T18:33:22.725Z"
-    },
-    {
-      "id": "ollama",
-      "status": "ok",
-      "raw_count": 0,
-      "count": 0,
-      "checked_at": "2026-12-02T18:33:22.748Z"
-    },
-    {
-      "id": "langfuse",
-      "status": "ok",
-      "raw_count": 1,
-      "count": 1,
-      "checked_at": "2026-12-02T18:33:22.758Z"
+      "checked_at": "2026-12-02T21:26:13.853Z"
     },
     {
       "id": "claude-code",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-02T18:33:22.905Z"
+      "checked_at": "2026-12-02T21:26:13.934Z"
+    },
+    {
+      "id": "langfuse",
+      "status": "ok",
+      "raw_count": 1,
+      "count": 1,
+      "checked_at": "2026-12-02T21:26:14.018Z"
+    },
+    {
+      "id": "ollama",
+      "status": "ok",
+      "raw_count": 0,
+      "count": 0,
+      "checked_at": "2026-12-02T21:26:14.069Z"
     },
     {
       "id": "anthropic",
@@ -136,28 +136,76 @@
       "count": 0
     },
     {
-      "id": "litellm",
-      "status": "ok",
-      "raw_count": 2,
-      "count": 2,
-      "checked_at": "2026-12-02T18:33:23.206Z"
-    },
-    {
       "id": "n8n",
       "status": "ok",
       "raw_count": 7,
       "count": 4,
-      "checked_at": "2026-12-02T18:33:23.278Z"
+      "checked_at": "2026-12-02T21:26:14.277Z"
+    },
+    {
+      "id": "litellm",
+      "status": "ok",
+      "raw_count": 3,
+      "count": 3,
+      "checked_at": "2026-12-02T21:26:14.402Z"
     },
     {
       "id": "windmill",
       "status": "ok",
       "raw_count": 2,
       "count": 2,
-      "checked_at": "2026-12-02T18:33:23.299Z"
+      "checked_at": "2026-12-02T21:26:14.420Z"
     }
   ],
   "candidates": [
+    {
+      "id": "b29cd02dde08de01",
+      "event_key": "https://openai.com/index/the-demand-for-frontier-intelligence",
+      "title": "The demand for frontier intelligence",
+      "url": "https://openai.com/index/the-demand-for-frontier-intelligence",
+      "published_at": "2026-12-02T20:00:00.000Z",
+      "published_raw": "Wed, 02 Dec 2026 20:00:00 GMT",
+      "time_status": "in_window",
+      "source_id": "openai",
+      "source": "OpenAI",
+      "channel": "官方发布",
+      "tier": "primary",
+      "summary": "OpenAI Economic Research examines how business use of frontier reasoning models is growing and how usage varies across roles and capabilities.",
+      "review_status": "unreviewed",
+      "also_seen_in": []
+    },
+    {
+      "id": "6784630e1620841e",
+      "event_key": "BerriAI/litellm@v1.108.23",
+      "title": "LiteLLM v1.108.23",
+      "url": "https://github.com/BerriAI/litellm/releases/tag/v1.108.23",
+      "published_at": "2026-12-02T19:37:05.000Z",
+      "published_raw": "2026-12-02T19:37:05Z",
+      "time_status": "in_window",
+      "source_id": "litellm",
+      "source": "LiteLLM",
+      "channel": "开源与版本",
+      "tier": "primary",
+      "summary": "> [!TIP] > The `lts` image tag always points to the latest LTS release. Pull `ghcr.io/berriai/litellm:lts` to stay on the newest LTS patch ## Verify this release ```bash cosign verify \\ --certificate-identity https://github.com/BerriAI/project-releaser/.github/workflows/release.yml@refs/heads/main \\ --certificate-oidc-issuer https://token.actions.githubusercontent.com \\ ghcr.io/berriai/litellm:v1.108.23 ``` Same command for `litellm-database`, `litellm-non_root` and the `docker.io/litellm/*` images ## What's new in 1.108.23 (LTS) 11 PRs. 1 added, 2 fixed, 1 changed. 1 needs action ### Action required - **Messages API:** Set a default `reasoning_effort` on non-Claude deployments to keep adapt",
+      "review_status": "unreviewed",
+      "also_seen_in": []
+    },
+    {
+      "id": "a631707a165c2178",
+      "event_key": "https://blog.github.com/security/application-security/how-do-you-build-securely-when-ai-is-writing-more-of-the-code/",
+      "title": "How do you build securely when AI is writing more of the code?",
+      "url": "https://blog.github.com/security/application-security/how-do-you-build-securely-when-ai-is-writing-more-of-the-code/",
+      "published_at": "2026-12-02T18:30:34.000Z",
+      "published_raw": "Wed, 02 Dec 2026 18:30:34 +0000",
+      "time_status": "in_window",
+      "source_id": "github-blog",
+      "source": "GitHub Blog",
+      "channel": "官方发布",
+      "tier": "primary",
+      "summary": "AI writes more code, faster, but security still needs your judgment. See how GitHub combines static and AI-powered security analysis, right where you work. The post How do you build securely when AI is writing more of the code? appeared first on The GitHub Blog .",
+      "review_status": "unreviewed",
+      "also_seen_in": []
+    },
     {
       "id": "df4d582138149c86",
       "event_key": "huggingface/transformers@v5.25.1",

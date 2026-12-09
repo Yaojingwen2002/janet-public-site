@@ -2,7 +2,7 @@
   "schema_version": 1,
   "date": "2026-12-09",
   "timezone": "Asia/Taipei",
-  "generated_at": "2026-12-09T07:59:00.423Z",
+  "generated_at": "2026-12-09T11:06:35.698Z",
   "window": {
     "start": "2026-12-08T00:01:00.000Z",
     "end": "2026-12-09T00:00:00.000Z"
@@ -14,56 +14,56 @@
       "status": "ok",
       "raw_count": 1,
       "count": 1,
-      "checked_at": "2026-12-09T07:58:59.417Z"
+      "checked_at": "2026-12-09T11:06:34.393Z"
     },
     {
       "id": "openai",
       "status": "ok",
       "raw_count": 3,
       "count": 3,
-      "checked_at": "2026-12-09T07:58:59.469Z"
+      "checked_at": "2026-12-09T11:06:34.545Z"
     },
     {
       "id": "hf-blog",
       "status": "ok",
       "raw_count": 1,
       "count": 1,
-      "checked_at": "2026-12-09T07:58:59.504Z"
+      "checked_at": "2026-12-09T11:06:34.551Z"
     },
     {
       "id": "google",
       "status": "ok",
       "raw_count": 2,
       "count": 2,
-      "checked_at": "2026-12-09T07:58:59.593Z"
-    },
-    {
-      "id": "claude-code",
-      "status": "ok",
-      "raw_count": 1,
-      "count": 1,
-      "checked_at": "2026-12-09T07:58:59.967Z"
-    },
-    {
-      "id": "ollama",
-      "status": "ok",
-      "raw_count": 0,
-      "count": 0,
-      "checked_at": "2026-12-09T07:58:59.997Z"
-    },
-    {
-      "id": "langfuse",
-      "status": "ok",
-      "raw_count": 1,
-      "count": 1,
-      "checked_at": "2026-12-09T07:59:00.030Z"
+      "checked_at": "2026-12-09T11:06:34.664Z"
     },
     {
       "id": "transformers",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-09T07:59:00.051Z"
+      "checked_at": "2026-12-09T11:06:34.962Z"
+    },
+    {
+      "id": "claude-code",
+      "status": "ok",
+      "raw_count": 1,
+      "count": 1,
+      "checked_at": "2026-12-09T11:06:35.099Z"
+    },
+    {
+      "id": "langfuse",
+      "status": "ok",
+      "raw_count": 1,
+      "count": 1,
+      "checked_at": "2026-12-09T11:06:35.109Z"
+    },
+    {
+      "id": "ollama",
+      "status": "ok",
+      "raw_count": 0,
+      "count": 0,
+      "checked_at": "2026-12-09T11:06:35.230Z"
     },
     {
       "id": "anthropic",
@@ -138,23 +138,23 @@
     {
       "id": "n8n",
       "status": "ok",
-      "raw_count": 3,
-      "count": 3,
-      "checked_at": "2026-12-09T07:59:00.372Z"
+      "raw_count": 2,
+      "count": 2,
+      "checked_at": "2026-12-09T11:06:35.376Z"
     },
     {
       "id": "litellm",
       "status": "ok",
       "raw_count": 2,
       "count": 2,
-      "checked_at": "2026-12-09T07:59:00.375Z"
+      "checked_at": "2026-12-09T11:06:35.522Z"
     },
     {
       "id": "windmill",
       "status": "ok",
       "raw_count": 1,
       "count": 1,
-      "checked_at": "2026-12-09T07:59:00.423Z"
+      "checked_at": "2026-12-09T11:06:35.698Z"
     }
   ],
   "candidates": [
@@ -299,22 +299,6 @@
       "channel": "开源与版本",
       "tier": "primary",
       "summary": "## What's Changed ### Features * feat(topics): filter Open in Tracing to root observations by default by @LysanderKie in https://github.com/langfuse/langfuse/pull/21480 * feat(billing): store the cancellation reason and record billing events by @AbdallahAHO in https://github.com/langfuse/langfuse/pull/21090 * feat(mcp)!: use versioned widgets for external dashboard authoring by @nkabardin in https://github.com/langfuse/langfuse/pull/21540 * feat(audit-logs): download organization audit logs as CSV, JSON or JSONL by @Steffen911 in https://github.com/langfuse/langfuse/pull/21418 * feat(billing): show the plan as a card and open the plans from a link by @AbdallahAHO in https://github.com/langfu",
-      "review_status": "unreviewed",
-      "also_seen_in": []
-    },
-    {
-      "id": "de1083b610dee479",
-      "event_key": "n8n-io/n8n@3.5.4",
-      "title": "n8n stable",
-      "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.5.4",
-      "published_at": "2026-12-08T10:29:07.000Z",
-      "published_raw": "2026-12-08T10:29:07Z",
-      "time_status": "in_window",
-      "source_id": "n8n",
-      "source": "n8n",
-      "channel": "开源与版本",
-      "tier": "primary",
-      "summary": "## [3.5.4](https://github.com/n8n-io/n8n/compare/n8n@3.5.3...n8n@3.5.4) (2026-12-07) ### Bug Fixes * **core:** Count only declared outputs for Always Output Data ([#46363](https://github.com/n8n-io/n8n/issues/46363)) ([c47f051](https://github.com/n8n-io/n8n/commit/c47f0515d4ac1053a7206c8189026acdd831a714)) * **core:** Point the Docker deployment notices to the one-line Docker install ([#46474](https://github.com/n8n-io/n8n/issues/46474)) ([2ec6ea5](https://github.com/n8n-io/n8n/commit/2ec6ea52951993edea6189d703d531a62b6e8f0c)) * **core:** Prevent trigger connections from leaking after a runtime failure ([#46386](https://github.com/n8n-io/n8n/issues/46386)) ([ffa47d1](https://github.com/n8n-i",
       "review_status": "unreviewed",
       "also_seen_in": []
     },

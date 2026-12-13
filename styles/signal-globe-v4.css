@@ -341,3 +341,26 @@ html[data-janet-design="poster-v4"] .signal-globe-stage.has-webgl-fallback .sign
     -webkit-backdrop-filter: none;
   }
 }
+
+/* Keep primary navigation available during the first WebGL frame. */
+html[data-janet-design] .signal-hero-copy :is(.word, .hero-sub, .hero-actions) {
+  opacity: 1;
+  transform: none;
+  transition: none;
+  filter: none;
+}
+html[data-janet-design] .signal-hero .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+html[data-janet-design] .signal-hero .hero-actions .btn { width: auto; min-height: 44px; }
+@media (max-width: 640px) {
+  html[data-janet-design] .signal-hero .hero-actions {
+    display: grid;
+    grid-template-columns: 1.55fr 1fr 1.15fr;
+    gap: 6px;
+  }
+  html[data-janet-design] .signal-hero .hero-actions .btn {
+    min-width: 0;
+    padding-inline: 3px;
+    font-size: clamp(11px, 3.3vw, 13px);
+    white-space: nowrap;
+  }
+}

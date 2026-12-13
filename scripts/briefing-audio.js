@@ -8,7 +8,7 @@
   const clock = seconds => `${Math.floor((seconds || 0) / 60)}:${String(Math.floor((seconds || 0) % 60)).padStart(2, '0')}`;
   const OWNER = 'janet:site-audio-owner:v1';
   const id = window.crypto?.randomUUID?.() || `briefing-${Date.now()}-${Math.random()}`;
-  let audio, manifest, channel, timer, gesture, key, floating, saved = {}, userPaused = false, restored = false, hiddenStart = false;
+  let audio, manifest, channel, timer, key, floating, saved = {}, userPaused = false, restored = false, hiddenStart = false;
   const read = (storage, name) => { try { return JSON.parse(storage.getItem(name) || 'null'); } catch { return null; } };
   const write = (storage, name, value) => { try { storage.setItem(name, JSON.stringify(value)); } catch {} };
   function save() {
@@ -37,32 +37,17 @@
     button.setAttribute('aria-pressed', String(state === 'playing'));
     if (floating) { floating.textContent = state === 'playing' ? 'Ⅱ 暂停晨报' : '▶ 收听晨报'; floating.setAttribute('aria-pressed', String(state === 'playing')); }
   }
-  function disarm() {
-    if (!gesture) return;
-    document.removeEventListener('click', gesture, true);
-    document.removeEventListener('keydown', gesture, true);
-    gesture = null;
-  }
-  function arm() {
-    if (gesture || userPaused) return;
-    gesture = event => {
-      if (event.type === 'keydown' && !['Enter', ' '].includes(event.key)) return;
-      if (event.target.closest('a,button,input,select,textarea,[contenteditable]')) return;
-      disarm(); play(true);
-    };
-    document.addEventListener('click', gesture, true);
-    document.addEventListener('keydown', gesture, true);
-  }
   async function play(manual = false) {
-    if (!manual && owner() && owner().id !== id) { status('paused', '其他页面正在播放，点击可切换到本页'); return; }
+    const currentOwner = owner();
+    if (!manual && currentOwner && currentOwner.id !== id) { status('paused', '其他页面正在播放，点击可切换到本页'); return; }
     if (document.hidden && !manual) { hiddenStart = true; return; }
-    if (manual) { userPaused = false; if (audio.error) audio.load(); }
-    disarm();
+    if (manual) { hiddenStart = false; userPaused = false; if (audio.error) audio.load(); }
+
     status('loading', '正在准备播报…');
     try { await audio.play(); }
     catch (error) {
       if (error.name === 'NotAllowedError') {
-        status('blocked', '浏览器需要一次点击 · 点击收听完整晨报'); arm();
+        status('blocked', '浏览器需要一次点击 · 点击收听完整晨报');
       } else if (error.name !== 'AbortError') status('error', '音频加载失败，请点击重试');
     }
   }
@@ -89,7 +74,7 @@
       let contentUrl;
       if (mount.dataset.contentUrl) contentUrl = new URL(mount.dataset.contentUrl, location.href);
       else {
-        const index = await json(new URL('data/news-index.json', site));
+        const index = await (window.JanetBriefing?.json('data/news-index.json') ?? json(new URL('data/news-index.json', site)));
         const latest = index.editions.find(item => item.edition_id === index.latest_edition_id);
         if (!latest) throw new Error('Missing edition');
         contentUrl = new URL(latest.content_url, site);
@@ -103,7 +88,7 @@
       mount.setAttribute('aria-label', `${manifest.date}晨报语音播报`);
       mount.innerHTML = `
         <div class="briefing-audio-heading"><span class="briefing-audio-kicker">JANET ON AIR <i aria-hidden="true"></i></span><span>${escape(manifest.date)} · 完整 ${manifest.item_count} 条</span></div>
-        <div class="briefing-audio-title"><h2>把今天的晨报，读给你听。</h2><span>普通话女声 · AI 播报 · 约 ${Math.ceil(manifest.duration / 60)} 分钟</span></div>
+        <div class="briefing-audio-title"><h2>收听本期晨报</h2><span>普通话女声 · AI 播报 · 约 ${Math.ceil(manifest.duration / 60)} 分钟</span></div>
         <p class="briefing-audio-current" data-voice-current>${escape(manifest.title)}</p>
         <audio preload="metadata" playsinline></audio>
         <div class="briefing-audio-controls"><button type="button" class="briefing-audio-play" data-voice-toggle aria-pressed="false">播放晨报</button><button type="button" data-voice-back aria-label="后退15秒">−15秒</button><button type="button" data-voice-forward aria-label="前进15秒">+15秒</button><label class="briefing-audio-speed">倍速<select data-voice-rate aria-label="播报速度"><option value="0.85">0.85×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label></div>
@@ -116,7 +101,20 @@
       floating.setAttribute('aria-label', `${manifest.date}晨报，播放或暂停`);
       floating.addEventListener('click', () => mount.querySelector('[data-voice-toggle]').click());
       document.body.appendChild(floating);
-      if ('IntersectionObserver' in window) new IntersectionObserver(entries => { floating.hidden = entries[0].isIntersecting; }, { threshold: .05 }).observe(mount);
+      const ledger = document.querySelector('.signal-hero-ledger');
+      if ('IntersectionObserver' in window) {
+        const visible = new Set();
+        const observer = new IntersectionObserver(entries => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) visible.add(entry.target);
+            else visible.delete(entry.target);
+          }
+          floating.hidden = visible.has(mount);
+          floating.classList.toggle('above-ledger', visible.has(ledger));
+        });
+        observer.observe(mount);
+        if (ledger) observer.observe(ledger);
+      }
       audio.src = new URL(manifest.audio, manifestUrl).href;
       const rate = [0.85, 1, 1.25, 1.5, 2].includes(saved.rate) ? saved.rate : 1;
       audio.playbackRate = rate; mount.querySelector('[data-voice-rate]').value = String(rate);
@@ -130,7 +128,7 @@
       audio.addEventListener('error', () => { release(); status('error', '音频加载失败，请点击重试'); });
       audio.addEventListener('timeupdate', update);
       mount.querySelector('[data-voice-toggle]').addEventListener('click', () => {
-        if (!audio.paused) { userPaused = true; disarm(); audio.pause(); }
+        if (!audio.paused) { userPaused = true; audio.pause(); }
         else { if (audio.ended) audio.currentTime = 0; play(true); }
       });
       mount.querySelector('[data-voice-back]').addEventListener('click', () => { audio.currentTime = Math.max(0, audio.currentTime - 15); update(); });
@@ -142,7 +140,7 @@
       try { channel = new BroadcastChannel('janet-site-audio-v1'); channel.onmessage = event => { if (event.data.id !== id && event.data.action === 'claim') { audio.pause(); status('paused', '播放已切换到其他页面，点击可继续本页'); } }; } catch {}
       window.addEventListener('storage', event => { if (event.key === OWNER) external(); });
       document.addEventListener('visibilitychange', () => { if (!document.hidden && hiddenStart && !userPaused) { hiddenStart = false; play(); } });
-      window.addEventListener('pagehide', () => { save(); disarm(); release(); channel?.close(); });
+      window.addEventListener('pagehide', () => { save(); release(); channel?.close(); });
       window.addEventListener('pageshow', event => { if (event.persisted) location.reload(); });
       if (userPaused) status('paused', '已保留上次收听位置，点击继续'); else play();
     } catch (_error) {

@@ -56,15 +56,15 @@
     <div class="site-guide-panel">
       <button class="site-guide-close" id="site-guide-close" type="button" aria-label="关闭指引">×</button>
       <p class="site-guide-kicker">初次抵达 Janet</p>
-      <h2 id="site-guide-title">先从两条路线开始逛。</h2>
+      <h2 id="site-guide-title">从这里开始逛。</h2>
       <p id="site-guide-desc">
         这里一半是 Janet 快车箱：每天过滤 AI 噪音，留下值得追踪的信号；另一半是 Janet 作品库：沉淀 AI 影像、剧情短片和完整创作流程。
       </p>
       <div class="site-guide-routes" aria-label="网站入口指引">
         <a href="#news" class="site-guide-route">
           <span>01</span>
-          <strong>读今日快车箱</strong>
-          <em>看今天最重要的 AI 信号和完整晨报。</em>
+          <strong>读最新晨报</strong>
+          <em>查看最近一期的 17 条新闻和 Janet 锐评。</em>
         </a>
         <a href="#works-library" class="site-guide-route">
           <span>02</span>
@@ -79,7 +79,7 @@
       </div>
       <div class="site-guide-actions">
         <button class="btn btn-green" id="site-guide-start" type="button">开始探索</button>
-        <a class="btn btn-outline" href="#news" id="site-guide-news">直接看今日快车箱</a>
+        <a class="btn btn-outline" href="#news" id="site-guide-news">直接看最新晨报</a>
       </div>
     </div>
   </div>
@@ -116,6 +116,7 @@
     <a href="#contact">联系</a>
   </div>
 
+  <main id="main-content">
   <!-- Hero -->
   <section class="hero hero-v2 signal-hero" id="hero" data-theme="hero">
     <div class="hero-bg"></div>
@@ -139,7 +140,7 @@
       </div>
 
       <div class="signal-source-readout" data-signal-readout aria-live="polite" hidden>
-        <span class="signal-source-state">今日无更新</span>
+        <span class="signal-source-state">本期无更新</span>
         <strong data-signal-source>Source</strong>
         <span data-signal-location>City · Country</span>
         <span class="signal-source-coordinate" data-signal-source-coordinates>00.000° N / 000.000° E</span>
@@ -147,7 +148,7 @@
 
       <svg class="signal-connector-layer" data-signal-connectors aria-hidden="true"></svg>
       <div class="signal-story-layer" data-signal-story-layer aria-live="polite"></div>
-      <p class="signal-globe-fallback" data-signal-fallback hidden>全球信号图暂时不可用，今日晨报仍可正常阅读。</p>
+      <p class="signal-globe-fallback" data-signal-fallback hidden>全球信号图暂时不可用，晨报仍可正常阅读。</p>
     </div>
 
     <div class="container signal-hero-layout">
@@ -166,8 +167,9 @@
         </p>
 
         <div class="hero-actions rv-fade rv-d2" data-reveal="fade">
-          <a href="#news" class="btn btn-green">读今日快车箱</a>
-          <a href="#works-library" class="btn btn-outline">看作品</a>
+          <a href="#news" class="btn btn-green" data-latest-link>读最新晨报</a>
+          <a href="#works-library" class="btn btn-outline">作品库</a>
+          <a href="mirror-plan.html" class="btn btn-outline">镜场计划</a>
         </div>
       </div>
 
@@ -184,7 +186,7 @@
           <dd data-signal-total>27</dd>
         </div>
         <div>
-          <dt>今日有信号</dt>
+          <dt>本期有信号</dt>
           <dd data-signal-hot>--</dd>
         </div>
         <div>
@@ -205,7 +207,7 @@
         <span class="line"></span>
         <span class="count" id="news-count"></span>
       </div>
-      <section data-briefing-audio aria-label="今日晨报语音播报"></section>
+      <section data-briefing-audio aria-label="最新一期晨报语音播报"></section>
       <!-- 杂志封面风格新闻 -->
       <div id="news-editorial" class="news-editorial">
         <!-- JS 渲染 -->
@@ -224,7 +226,7 @@
         <span class="ticker-item"><span class="dot">●</span>4 条模型动态</span>
         <span class="ticker-item"><span class="dot">●</span>4 条技术深度</span>
         <span class="ticker-item"><span class="dot">●</span>3 条投资信号</span>
-        <span class="ticker-item"><span class="dot">●</span>1 个今日工具</span>
+        <span class="ticker-item"><span class="dot">●</span>1 个精选工具</span>
         <span class="ticker-item"><span class="dot">●</span>原文可追溯</span>
         <span class="ticker-item"><span class="dot">●</span>中国创作者视角</span>
       </div>
@@ -234,7 +236,7 @@
         <span class="ticker-item"><span class="dot">●</span>4 条模型动态</span>
         <span class="ticker-item"><span class="dot">●</span>4 条技术深度</span>
         <span class="ticker-item"><span class="dot">●</span>3 条投资信号</span>
-        <span class="ticker-item"><span class="dot">●</span>1 个今日工具</span>
+        <span class="ticker-item"><span class="dot">●</span>1 个精选工具</span>
         <span class="ticker-item"><span class="dot">●</span>原文可追溯</span>
         <span class="ticker-item"><span class="dot">●</span>中国创作者视角</span>
       </div>
@@ -346,7 +348,7 @@
             <div class="contact-icon" aria-hidden="true">公</div>
             <div class="contact-details">
               <h4>微信公众号</h4>
-              <a href="https://mp.weixin.qq.com/mp/profile_ext?action=home&__biz=gh_0257a1896cdd" target="_blank">Janet的快车箱</a>
+              <a href="https://mp.weixin.qq.com/mp/profile_ext?action=home&__biz=gh_0257a1896cdd" target="_blank" rel="noopener noreferrer">Janet的快车箱</a>
               <p>公众号 · 每日 AI 晨报</p>
             </div>
           </div>
@@ -356,7 +358,7 @@
             <div class="contact-icon" aria-hidden="true">X</div>
             <div class="contact-details">
               <h4>X</h4>
-              <a href="https://twitter.com/yojngwn210305" target="_blank">@yojngwn210305</a>
+              <a href="https://twitter.com/yojngwn210305" target="_blank" rel="noopener noreferrer">@yojngwn210305</a>
               <p>AI 判断、创作者视角与即时观察</p>
             </div>
           </div>
@@ -366,7 +368,7 @@
             <div class="contact-icon" aria-hidden="true">GH</div>
             <div class="contact-details">
               <h4>GitHub</h4>
-              <a href="https://github.com/yaojingwen2002" target="_blank">yaojingwen2002</a>
+              <a href="https://github.com/yaojingwen2002" target="_blank" rel="noopener noreferrer">yaojingwen2002</a>
               <p>网站系统、AI 工具与公开项目</p>
             </div>
           </div>
@@ -378,6 +380,8 @@
       </div>
     </div>
   </section>
+
+  </main>
 
   <!-- Footer -->
   <footer class="footer">
@@ -398,7 +402,8 @@
   </button>
 
 </div>
-<script src="scripts/news.js?v=experiment-wave-14"></script>
+<script src="scripts/briefing-status.js?v=20261213"></script>
+  <script src="scripts/news.js?v=experiment-wave-14"></script>
 <script src="scripts/briefing-audio.js?v=20261105" defer></script>
 <script src="scripts/portfolio.js?v=20260908"></script>
 <script src="scripts/supabase-config.js"></script>
@@ -417,6 +422,6 @@
 <script src="scripts/media-fallback-v4.js?v=poster-v4-20260818b"></script>
 <script type="module" src="scripts/signal-globe.js?v=20260908"></script>
 <script src="scripts/update-notice.js?v=third-layout-20260717"></script>
-  <script src="scripts/briefing-status.js" defer></script>
+
 </body>
 </html>

@@ -30,3 +30,14 @@
 .briefing-audio-floating[hidden]{display:none}
 .briefing-audio-floating:focus-visible{outline:3px solid #c17a2e;outline-offset:4px}
 @media(max-width:600px){.briefing-audio{padding:20px 17px}.briefing-audio-heading{font-size:10px;gap:8px}.briefing-audio-kicker{font-size:10px}.briefing-audio-controls{gap:8px}.briefing-audio-controls button{padding:8px 10px;font-size:12px}.briefing-audio-speed{gap:4px}.briefing-audio-speed select{padding:6px;font-size:12px}.briefing-audio-bottom{align-items:flex-start;flex-direction:column}.briefing-audio-bottom label{width:100%}.briefing-audio-bottom select{max-width:100%}}
+
+.home-experiment .briefing-audio-floating.above-ledger {
+  bottom: calc(144px + env(safe-area-inset-bottom, 0px));
+}
+@media (max-width: 640px) {
+  .home-experiment .briefing-audio-floating.above-ledger {
+    left: 18px;
+    bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+    padding: 11px 15px;
+  }
+}

@@ -178,28 +178,25 @@ if (stage && canvas) {
   }
 
   async function loadSignalData() {
-    const [sourceResponse, landResponse, indexResponse] = await Promise.all([
+    const [sourceResponse, landResponse, index] = await Promise.all([
       fetch('data/source-locations.json'),
       fetch('assets/globe/natural-earth-110m-land.geojson'),
-      fetch('data/news-index.json')
+      window.JanetBriefing?.json('data/news-index.json') ?? fetch('data/news-index.json').then(r => r.json())
     ]);
 
     if (!sourceResponse.ok) throw new Error(`source locations ${sourceResponse.status}`);
     if (!landResponse.ok) throw new Error(`Natural Earth ${landResponse.status}`);
-    if (!indexResponse.ok) throw new Error(`news index ${indexResponse.status}`);
 
-    const [sources, land, index] = await Promise.all([
+
+    const [sources, land] = await Promise.all([
       sourceResponse.json(),
-      landResponse.json(),
-      indexResponse.json()
+      landResponse.json()
     ]);
 
     const editionId = index.latest_edition_id || index.editions?.[0]?.edition_id || '';
     const edition = index.editions?.find((item) => item.edition_id === editionId) || index.editions?.[0] || {};
     const contentUrl = edition.content_url || `data/${editionId}/content.json`;
-    const contentResponse = await fetch(contentUrl);
-    if (!contentResponse.ok) throw new Error(`latest briefing ${contentResponse.status}`);
-    const content = await contentResponse.json();
+    const content = await (window.JanetBriefing?.json(contentUrl) ?? fetch(contentUrl).then(r => r.json()));
     const stories = flattenStories(content);
     const newsBySource = new Map();
 
@@ -1338,7 +1335,7 @@ if (stage && canvas) {
     canvas.addEventListener('webglcontextlost', (event) => {
       event.preventDefault();
       state.ready = false;
-      setFallback('地球图形暂时停用，今日信号与晨报入口仍可正常使用。');
+      setFallback('地球图形暂时停用，本期信号与晨报入口仍可正常使用。');
     });
 
     ui.motion?.addEventListener('click', () => {
@@ -1412,7 +1409,7 @@ if (stage && canvas) {
       scheduleFrame();
     } catch (error) {
       console.error('Signal globe failed to initialize', error);
-      setFallback('全球信号图暂时不可用，今日晨报仍可正常阅读。');
+      setFallback('全球信号图暂时不可用，晨报仍可正常阅读。');
     }
   }
 

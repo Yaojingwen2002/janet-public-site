@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Janet 快车箱 · 晨报归档</title>
-  <meta name="description" content="自动抓取公开 AI 新闻源生成的 Janet 每日晨报归档。">
+  <meta name="description" content="按日期、来源和栏目检索 Janet 快车箱，阅读 AI 晨报、Janet 锐评与原文出处。">
   <meta name="author" content="Janet Yao">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://yaojingwen2002.github.io/janet-public-site/news.html">
   <meta property="og:title" content="Janet 快车箱 · 晨报归档">
-  <meta property="og:description" content="自动抓取公开 AI 新闻源生成的 Janet 每日晨报归档。">
+  <meta property="og:description" content="按日期、来源和栏目检索 Janet 快车箱，阅读 AI 晨报、Janet 锐评与原文出处。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://yaojingwen2002.github.io/janet-public-site/news.html">
   <meta property="og:image" content="https://yaojingwen2002.github.io/janet-public-site/assets/og/news-og.png">
@@ -18,7 +18,7 @@
   <meta property="og:site_name" content="Janet">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Janet 快车箱 · 晨报归档">
-  <meta name="twitter:description" content="自动抓取公开 AI 新闻源生成的 Janet 每日晨报归档。">
+  <meta name="twitter:description" content="按日期、来源和栏目检索 Janet 快车箱，阅读 AI 晨报、Janet 锐评与原文出处。">
   <meta name="twitter:image" content="https://yaojingwen2002.github.io/janet-public-site/assets/og/news-og.png">
   <link rel="icon" type="image/svg+xml" href="assets/icons/logo-mark.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -74,18 +74,22 @@
           <span class="sep">·</span>
           <span>AI 新闻过滤器</span>
           <span class="sep">·</span>
-          <span class="live">持续更新中</span>
+          <span class="live">晨报归档</span>
         </div>
         <h1 data-reveal="words">快车箱 Archive</h1>
         <p class="masthead-sub rv-fade rv-d1">每天过滤 AI 噪音，留下可追踪的信号。这里是所有期刊的完整归档。</p>
-        <a class="news-desk-link" href="news-desk.html">新闻采集板 · 渠道与新闻源 ↗</a>
+        <nav class="archive-shortcuts" aria-label="晨报快捷入口">
+          <a href="#latest-edition" data-latest-link>读最新晨报</a>
+          <a href="#archive-filters">检索往期</a>
+          <a href="news-desk.html">新闻采集板 ↗</a>
+        </nav>
       </section>
 
       <div class="ticker-wrap" aria-hidden="true">
         <div class="ticker-track">
           <div class="ticker-set">
             <span class="ticker-item"><span class="dot">·</span>JANET 快车箱</span>
-            <span class="ticker-item"><span class="dot">·</span>今日 AI 信号</span>
+            <span class="ticker-item"><span class="dot">·</span>全球 AI 信号</span>
             <span class="ticker-item"><span class="dot">·</span>AI 晨报筛选</span>
             <span class="ticker-item"><span class="dot">·</span>作品库 Archive</span>
             <span class="ticker-item"><span class="dot">·</span>创作项目记录</span>
@@ -93,7 +97,7 @@
           </div>
           <div class="ticker-set">
             <span class="ticker-item"><span class="dot">·</span>JANET 快车箱</span>
-            <span class="ticker-item"><span class="dot">·</span>今日 AI 信号</span>
+            <span class="ticker-item"><span class="dot">·</span>全球 AI 信号</span>
             <span class="ticker-item"><span class="dot">·</span>AI 晨报筛选</span>
             <span class="ticker-item"><span class="dot">·</span>作品库 Archive</span>
             <span class="ticker-item"><span class="dot">·</span>创作项目记录</span>
@@ -103,12 +107,12 @@
       </div>
 
       <section class="latest-edition" data-theme="briefing">
-        <section data-briefing-audio aria-label="今日晨报语音播报"></section>
+        <section data-briefing-audio aria-label="最新一期晨报语音播报"></section>
         <div class="ch-mark rv-fade">Latest · 最新一期</div>
         <div id="latest-edition" class="news-latest-card" aria-live="polite"></div>
       </section>
 
-      <section class="news-toolbar" aria-label="晨报筛选" data-theme="briefing">
+      <section id="archive-filters" class="news-toolbar" aria-label="晨报筛选" data-theme="briefing">
         <div class="news-toolbar-inner">
           <label class="toolbar-search">
             <span class="sr-only">搜索</span>
@@ -130,14 +134,17 @@
               <select id="news-category-filter"></select>
             </label>
           </div>
-          <span id="news-result-count" class="toolbar-count">Loading</span>
+          <div class="archive-filter-actions">
+            <span id="news-result-count" class="toolbar-count" role="status">正在读取…</span>
+            <button type="button" id="news-clear" disabled>清除筛选</button>
+          </div>
         </div>
       </section>
 
       <section class="archive-section news-list-section" data-theme="archive">
         <div class="archive-head news-list-head rv-fade">
           <h2>期刊归档</h2>
-          <span id="news-result-count-2" class="archive-result">Loading</span>
+          <span id="news-result-count-2" class="archive-result">正在读取…</span>
         </div>
         <div id="news-archive-list" class="archive-timeline news-archive-list"></div>
         <button id="news-load-more" class="news-load-more" type="button" hidden>加载更多晨报</button>
@@ -157,8 +164,9 @@
   <script src="scripts/supabase-config.js"></script>
   <script src="scripts/auth.js"></script>
   <script src="scripts/potato-center.js?v=20260908"></script>
+  <script src="scripts/briefing-status.js?v=20261213"></script>
   <script src="scripts/news-archive.js"></script>
-  <script src="scripts/briefing-status.js" defer></script>
+
   <script src="scripts/briefing-audio.js?v=20261105" defer></script>
   <script src="scripts/comments.js"></script>
   <script src="scripts/reactions.js"></script>

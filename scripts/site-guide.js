@@ -47,7 +47,9 @@
   }
 
   if (!hasSeen && !window.location.hash && !visitorModalWillOpen()) {
-    window.setTimeout(openGuide, 450);
+    window.setTimeout(() => {
+      if (!location.hash && window.scrollY < 40 && document.activeElement === document.body) openGuide();
+    }, 450);
   }
 
   if (closeBtn) closeBtn.addEventListener('click', closeGuide);
@@ -55,7 +57,7 @@
   if (newsLink) newsLink.addEventListener('click', closeGuide);
 
   guide.addEventListener('click', (event) => {
-    if (event.target === guide) closeGuide();
+    if (event.target === guide || event.target.closest('a')) closeGuide();
   });
 
   window.addEventListener('keydown', (event) => {

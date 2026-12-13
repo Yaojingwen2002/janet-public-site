@@ -623,7 +623,7 @@
     const params = new URLSearchParams(window.location.search);
     const project = params.get('project');
     if (['marvel-ten', 'shuttle-universe', 'quiet-heat', 'standard-answer'].includes(project)) return 'signature-collection';
-    if (['mirror-plan', 'igpt-image2-handbook'].includes(project)) return 'visual-research-lab';
+    if (['mirror-plan', 'gpt-image2-handbook', 'igpt-image2-handbook'].includes(project)) return 'visual-research-lab';
     if (project === 'signature-collection' || project === 'visual-research-lab' || project === 'misaligned-scenes') return project;
     return 'all';
   }
@@ -689,28 +689,22 @@
 
     try {
       const manifest = await loadWorksManifest();
-      let activeProject = getInitialProjectFilter();
-
       function updateProjectView(project) {
-        activeProject = project;
-        setActiveFilter(activeProject);
-        renderWorksProjectOverview(manifest, activeProject);
-        overview.querySelectorAll('[data-card-filter]').forEach((button) => {
-          button.addEventListener('click', () => {
-            updateProjectView(button.dataset.cardFilter || 'all');
-          });
-        });
-        const nextUrl = activeProject === 'all'
-          ? 'portfolio.html'
-          : 'portfolio.html?project=' + encodeURIComponent(activeProject);
-        history.replaceState(null, '', nextUrl);
+        setActiveFilter(project);
+        renderWorksProjectOverview(manifest, project);
       }
 
-      updateProjectView(activeProject);
-
-      document.querySelectorAll('.works-filter-btn').forEach((button) => {
+      updateProjectView(getInitialProjectFilter());
+      window.addEventListener('popstate', () => updateProjectView(getInitialProjectFilter()));
+      document.querySelectorAll('.works-filter-btn').forEach(button => {
         button.addEventListener('click', () => {
-          updateProjectView(button.dataset.projectFilter || 'all');
+          const project = button.dataset.projectFilter || 'all';
+          if (project === getInitialProjectFilter()) return;
+          const url = new URL(location.href);
+          if (project === 'all') url.searchParams.delete('project');
+          else url.searchParams.set('project', project);
+          history.pushState(null, '', url);
+          updateProjectView(project);
         });
       });
     } catch (error) {

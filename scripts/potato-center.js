@@ -16,29 +16,13 @@
 
   const menuLinks = [
     ['首页', 'index.html'],
-    ['AI 信号站', 'index.html#hero'],
     ['每日晨报', 'news.html'],
+    ['新闻采集板', 'news-desk.html'],
     ['作品库', 'portfolio.html'],
-    ['关于 Janet', 'index.html#about']
+    ['镜场计划', 'mirror-plan.html'],
+    ['关于 Janet', 'index.html#about'],
+    ['联系', 'index.html#contact']
   ];
-
-  function mirrorPlanMenuHtml() {
-    const image = escapeHtml(linkHref('assets/works/mirror-plan/updates/oldboy-text-round-01-b.jpg'));
-    const page = escapeHtml(linkHref('mirror-plan.html#oldboy-update'));
-    return [
-      '<details class="potato-mirror-entry">',
-      '  <summary><span>镜场计划</span><small>最新更新</small></summary>',
-      '  <div class="potato-mirror-update">',
-      '    <a href="' + page + '" aria-label="查看镜场计划第 2 期老男孩更新">',
-      '      <img src="' + image + '" alt="镜场计划第 2 期老男孩走廊镜头 Text Round 01 B 测试图" width="640" height="272" loading="lazy">',
-      '      <strong>第 2 期 · 《老男孩》走廊镜头</strong>',
-      '      <span>24mm 低畸变侧视、2.35:1、白色顶光与局部青绿墙反射。Text Round 02 只调整曝光、色彩、动作余波和结构锐度。</span>',
-      '      <em>本轮生成服务网络故障，无新出图；这里展示最近有效的 Text Round 01 B 测试图。</em>',
-      '    </a>',
-      '  </div>',
-      '</details>'
-    ].join('');
-  }
 
   function auth() {
     return window.JanetAuth;
@@ -54,7 +38,7 @@
   }
 
   function rootPrefix() {
-    const path = location.pathname;
+    const path = new URL(document.baseURI).pathname;
     if (/\/auth\/[^/]+\.html$/.test(path)) return '../';
     if (/\/data\/[^/]+\/[^/]+\.html$/.test(path)) return '../../';
     return '';
@@ -66,15 +50,12 @@
     return rootPrefix() + href;
   }
 
-  function currentPageMatches(href, label) {
-    const target = new URL(linkHref(href), location.href);
-    const currentPath = location.pathname.replace(/\/+$/, '/');
-    const targetPath = target.pathname.replace(/\/+$/, '/');
-    if (currentPath !== targetPath) return false;
-    if (label === 'AI 信号站') return location.hash === '#hero';
-    if (label === '关于 Janet') return location.hash === '#about';
-    if (label === '首页') return !['#hero', '#about'].includes(location.hash);
-    return true;
+  function currentPageMatches(href) {
+    const target = new URL(linkHref(href), document.baseURI);
+    const normalize = path => path.replace(/index\.html$/, '');
+    if (normalize(target.pathname) !== normalize(location.pathname)) return false;
+    if (target.hash) return target.hash === location.hash;
+    return href !== 'index.html' || !['#about', '#contact'].includes(location.hash);
   }
 
   function ensureMenu(center) {
@@ -89,10 +70,10 @@
     menu.setAttribute('aria-label', 'Janet 站点导航');
     menu.setAttribute('aria-hidden', 'true');
     menu.innerHTML = menuLinks.map(([label, href], index) => {
-      const current = currentPageMatches(href, label) ? ' aria-current="page"' : '';
+      const current = currentPageMatches(href) ? ' aria-current="page"' : '';
       return '<a role="menuitem" data-nav-index="' + String(index + 1).padStart(2, '0') + '" href="' +
         escapeHtml(linkHref(href)) + '"' + current + '>' + escapeHtml(label) + '</a>';
-    }).join('') + mirrorPlanMenuHtml();
+    }).join('');
 
     const targetCenter = center || qs('[data-potato-center]');
     if (targetCenter && menu.parentElement !== targetCenter) targetCenter.appendChild(menu);
@@ -660,6 +641,16 @@
       if (event.key === 'Escape' && state.openCenter) {
         event.preventDefault();
         closeDropdown();
+        return;
+      }
+      if (state.panel === 'navigation' && ['ArrowDown','ArrowUp','Home','End'].includes(event.key)) {
+        const items = panelFocusables(qs('#mobile-nav-menu', state.openCenter));
+        if (!items.length) return;
+        event.preventDefault();
+        const i = items.indexOf(document.activeElement);
+        const next = event.key === 'Home' ? 0 : event.key === 'End' ? items.length - 1
+          : (i + (event.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
+        items[next].focus();
         return;
       }
       trapPanelFocus(event);

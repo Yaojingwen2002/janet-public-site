@@ -32,11 +32,13 @@ function validateHtmlReferences(file) {
   const absolute = resolve(root, file);
   if (!existsSync(absolute)) return;
   const html = readFileSync(absolute, 'utf8');
-  for (const match of html.matchAll(/\b(?:src|href)\s*=\s*["']([^"']*)["']/gi)) {
+  for (const match of html.matchAll(/\b(?:src|href|poster)\s*=\s*["']([^"']*)["']/gi)) {
     const raw = match[1];
     const clean = localPathFromUrl(raw);
     if (!clean || /^(?:https?:|mailto:|tel:|data:|javascript:)/i.test(raw)) continue;
-    const target = resolve(dirname(absolute), decodeURIComponent(clean));
+    const mounted = raw.startsWith('/janet-public-site/');
+    const local = mounted ? clean.slice('janet-public-site/'.length) : clean;
+    const target = resolve(mounted ? root : dirname(absolute), decodeURIComponent(local));
     if (!existsSync(target)) issues.push(`broken_reference:${file}:${raw}`);
   }
 }
@@ -192,8 +194,13 @@ const shellPages = [
   '404.html',
   'auth/reset-password.html'
 ];
-shellPages.forEach(validateHtmlReferences);
-if (latestOutputPath) validateHtmlReferences(latestOutputPath);
+const publicPages = new Set([...shellPages, ...readdirSync(root).filter(file => file.endsWith('.html'))]);
+publicPages.forEach(validateHtmlReferences);
+requireFile('scripts/briefing-status.js');
+requireFile('styles/briefing-reading.css');
+for (const edition of editions) {
+  if (edition.url) validateHtmlReferences(localPathFromUrl(edition.url));
+}
 
 for (const file of shellPages.filter((path) => path !== 'marvel-ten.html')) {
   const absolute = resolve(root, file);

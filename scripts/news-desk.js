@@ -17,8 +17,13 @@
   $('desk-stamp').textContent=`最近采集：${fmt(snapshot.generated_at)} · 记录日期 ${snapshot.date} · ${snapshot.snapshot_channel}`;$('desk-window').textContent=`新闻时间窗：${fmt(snapshot.window.start)} 至 ${fmt(snapshot.window.end)}。页面展示此次采集快照。`;
   rows=snapshot.candidates.map(x=>({...x}));let selected=[];const id=index.latest_edition_id;
   if(/^\d{4}-\d\d-\d\d$/.test(id)){try{const content=await request(`data/${id}/content.json`);selected=Object.entries(content.sections).flatMap(([section,s])=>s.items.map(x=>({title:x.title,url:x.url,source:x.source,summary:x.body,channel:section==='models'?'模型与衍生版本':section==='insights2'?'融资与财报':section==='insights'?'研究与应用':'官方发布',section,edition_date:id,review_status:'selected'})));}catch{$('desk-stamp').append(' · 本期内容暂不可读');}}
+  if (selected.length) {
+    const edition = el('a', '查看 ' + id + ' 完整晨报 ↗');
+    edition.href = 'data/' + id + '/output.html';
+    $('desk-stamp').append(document.createElement('br'), '入选栏目按最近一期统计 · ', edition);
+  }
   const selectedMap=new Map(selected.map(x=>[canon(x.url),x]));rows=rows.map(x=>selectedMap.has(canon(x.url))?{...x,...selectedMap.get(canon(x.url)),channel:x.channel}:x);const present=new Set(rows.map(x=>canon(x.url)));rows.push(...selected.filter(x=>!present.has(canon(x.url))));
-  for(const [section,[label,target]]of Object.entries(columns)){const button=el('button');button.type='button';button.setAttribute('aria-label','筛选'+label);button.append(el('strong',`${selected.filter(x=>x.section===section).length} / ${target}`),el('span',label));button.addEventListener('click',()=>{$('desk-section').value=section;$('desk-state').value='selected';render();});$('desk-quota').append(button);}
+  for(const [section,[label,target]]of Object.entries(columns)){const button=el('button');button.type='button';button.setAttribute('aria-label','筛选'+label);button.append(el('strong',`${selected.filter(x=>x.section===section).length} / ${target}`),el('span',label));button.addEventListener('click',()=>{$('desk-query').value='';$('desk-channel').value='all';$('desk-section').value=section;$('desk-state').value='selected';render();});$('desk-quota').append(button);}
   const stats=[['待核验',rows.filter(x=>x.review_status!=='selected').length],['最近一期入选',selected.length],['自动来源连接',`${snapshot.source_results.filter(x=>x.status==='ok'&&pool.sources.some(s=>s.id===x.id&&s.format!=='manual')).length}/${pool.sources.filter(x=>x.format!=='manual').length}`],['来源与渠道',pool.sources.length]];
   for(const [label,value]of stats){const n=el('div',undefined,'desk-stat');n.append(el('strong',String(value)),el('span',label));$('desk-stats').append(n);}
   for(const c of [...new Set(rows.map(x=>x.channel))].sort()){$('desk-channel').append(new Option(c,c));}

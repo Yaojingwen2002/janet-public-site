@@ -22,20 +22,18 @@
       .replace(/'/g, '&#39;');
   }
 
-  async function loadWorksManifest() {
-    return loadJson('data/works/works-manifest.json');
-  }
+  // Collection slugs and the individual production files are different namespaces.
+  const collections = new Map([
+    ['igpt-image2-handbook', 'gpt-image2-handbook.html'],
+    ...['standard-answer', 'quiet-heat', 'marvel-ten', 'shuttle-universe', 'mirror-plan',
+      'gpt-image2-handbook', 'misaligned-scenes', 'signature-collection', 'visual-research-lab']
+      .map(id => [id, id + '.html'])
+  ]);
 
   async function loadWorkById(workId) {
-    const manifest = await loadWorksManifest();
-    const ids = new Set(manifest.featured_works || []);
-    for (const project of manifest.projects || []) {
-      if (Array.isArray(project.works)) {
-        project.works.forEach(work => ids.add(typeof work === 'string' ? work : work.id));
-      }
-    }
-    if (!ids.has(workId)) return null;
-    return loadJson('data/works/works/' + encodeURIComponent(workId) + '.json');
+    if (!/^[a-z0-9][a-z0-9-]{0,120}$/.test(workId)) return null;
+    const work = await loadJson('data/works/works/' + workId + '.json');
+    return work.id === workId ? work : null;
   }
 
   async function loadWorkDocumentContent(work) {
@@ -286,7 +284,11 @@
       return;
     }
     try {
-      const work = await loadWorkById(decodeURIComponent(workId));
+      if (collections.has(workId)) {
+        location.replace(collections.get(workId) + location.hash);
+        return;
+      }
+      const work = await loadWorkById(workId);
       if (!work) { showError(); return; }
       const documentContent = await loadWorkDocumentContent(work);
       renderWorkDetail(work, documentContent);

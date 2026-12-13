@@ -76,6 +76,27 @@ for (const entry of readdirSync(dataRoot)) {
     greetingScriptsAdded += 1;
   }
 
+  // The April source drops have the copy but lack their original image folders.
+  // Limit the exception to these legacy editions. A new missing reference fails QA.
+  if (/^2026-04-(21|22|23|24|28)$/.test(entry)) {
+    let missing = 0;
+    next = next.replace(/<img\b[^>]*?\bsrc="(images\/[\w.-]+)"[^>]*>/gi, (tag, src) => {
+      if (existsSync(resolve(directory, src))) return tag;
+      missing += 1;
+      return '';
+    });
+    if (missing) next = next.replace(/<\/header>/i,
+      '$&<aside class="archive-image-note">本期有 ' + missing +
+      ' 张历史配图未收录，原文保留。 <a href="../../news.html">返回晨报归档 →</a></aside>');
+  }
+  if (entry === '2026-06-01-v4') {
+    next = next.replace(/(src="\.\.\/\.\.\/assets\/news-visuals\/2026-06-01-v4\/)([\w-]+)\.svg"/g, (tag, prefix, stem) => {
+      const folder = resolve(root, 'assets/news-visuals', entry);
+      if (existsSync(resolve(folder, stem + '.svg'))) return tag;
+      const ext = ['jpg', 'png'].find(x => existsSync(resolve(folder, stem + '.' + x)));
+      return ext ? prefix + stem + '.' + ext + '"' : tag;
+    });
+  }
   if (next !== html) writeFileSync(outputPath, next, 'utf8');
 }
 

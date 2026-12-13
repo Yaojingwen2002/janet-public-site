@@ -593,3 +593,25 @@ html[data-janet-design="poster-v4"] .potato-center .potato-status {
     background: Highlight;
   }
 }
+
+html[data-janet-design] .potato-center > .mobile-nav-menu a:focus-visible {
+  outline: 2px solid #87ebbd;
+  outline-offset: -3px;
+  background: rgba(95, 220, 160, .12);
+}
+html[data-janet-design] :is(main, .page) a:focus-visible {
+  outline: 3px solid #248961;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fffdf4;
+}
+@media (max-width: 640px) {
+  html[data-janet-design] .works-page .works-page-hero { min-height: 0; padding-top: 100px; padding-bottom: 42px; }
+  html[data-janet-design] .works-page .works-page-hero p { margin-top: 24px; }
+  html[data-janet-design] .works-page .works-filter-bar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  html[data-janet-design] .works-page .works-filter-btn { padding: 8px 3px; min-height: 44px; font-size: 13px; }
+  html[data-janet-design] .works-page .works-filter-btn[aria-pressed="true"] { background: #153c2e; color: #fffdf7; }
+}

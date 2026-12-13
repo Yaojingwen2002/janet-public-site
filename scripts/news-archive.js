@@ -18,6 +18,7 @@
   }
 
   async function loadJson(path) {
+    if (window.JanetBriefing) return window.JanetBriefing.json(path);
     const response = await fetch(path, { cache: 'no-cache' });
     if (!response.ok) throw new Error(`Cannot load ${path}`);
     return response.json();
@@ -26,13 +27,13 @@
   function option(value, label) {
     return `<option value="${escapeHtml(value)}">${escapeHtml(label)}</option>`;
   }
-  const categoryLabel = value => ({news:'全球要闻',models:'模型动态',insights:'技术深度',insights2:'投资与商业',tools:'工具箱',agents:'智能体',research:'研究',business:'商业',open_source:'开放项目',creator_tools:'创作工具'})[value] || value;
+  const categoryLabel = value => ({news:'全球要闻',models:'模型动态',insights:'技术深度',insights2:'投资与商业',tools:'工具箱',agents:'智能体',research:'研究',business:'商业',open_source:'开放项目',creator_tools:'创作工具',china:'中国动态',creator:'创作者',papers:'论文'})[value] || value;
 
   function fillFilters(index) {
     const dateEl = document.getElementById('news-date-filter');
     const sourceEl = document.getElementById('news-source-filter');
     const categoryEl = document.getElementById('news-category-filter');
-    if (dateEl) dateEl.innerHTML = option('all', '全部日期') + index.editions.map((edition) => option(edition.date, edition.date)).join('');
+    if (dateEl) dateEl.innerHTML = option('all', '全部日期') + [...new Set(index.editions.map(e => e.date))].map(date => option(date, date)).join('');
     if (sourceEl) sourceEl.innerHTML = option('all', '全部来源') + index.sources.map((source) => option(source, source)).join('');
     if (categoryEl) categoryEl.innerHTML = option('all', '全部分类') + index.categories.map((category) => option(category, categoryLabel(category))).join('');
   }
@@ -48,7 +49,9 @@
       edition.summary,
       edition.date,
       ...(edition.top_sources || []),
-      ...(edition.top_categories || [])
+      ...(edition.top_categories || []),
+      ...(edition.top_categories || []).map(categoryLabel),
+      edition.lead_story?.title
     ].join(' ').toLowerCase().includes(q);
   }
 
@@ -96,7 +99,7 @@
     const sources = (edition.top_sources || []).slice(0, 4).map((source) => `<span>${escapeHtml(source)}</span>`).join('');
     const categories = (edition.top_categories || []).slice(0, 4).map((category) => `<span>${escapeHtml(categoryLabel(category))}</span>`).join('');
     const date = new Date(`${edition.date}T00:00:00+08:00`);
-    const month = Number.isNaN(date.getTime()) ? edition.date.slice(5, 7) : date.toLocaleString('en-US', { month: 'short' });
+    const month = Number.isNaN(date.getTime()) ? edition.date.slice(5, 7) : date.toLocaleString('en-US', { month: 'short', timeZone: 'Asia/Taipei' });
     const day = edition.date ? edition.date.slice(8, 10) : '--';
     const year = edition.date ? edition.date.slice(0, 4) : '----';
     const signalCount = edition.edition_items_count || edition.signal_count || 0;
@@ -177,24 +180,65 @@
     if (count2) count2.textContent = `${editions.length} 期`;
     list.innerHTML = editions.length
       ? editions.slice(0, state.visibleCount).map((edition) => editionCard(edition, false)).join('')
-      : '<p class="news-empty">没有匹配的晨报。</p>';
+      : '<p class="news-empty">没有匹配的晨报，请调整关键词或清除筛选。</p>';
     const more = document.getElementById('news-load-more');
     if (more) { more.hidden = editions.length <= state.visibleCount; more.textContent = `加载更多晨报（还剩 ${Math.max(0, editions.length-state.visibleCount)} 期）`; }
     if (notify) document.dispatchEvent(new CustomEvent('janet:content-rendered'));
   }
 
   function bindFilters() {
+    const controls = {
+      query: document.getElementById('news-search'),
+      date: document.getElementById('news-date-filter'),
+      source: document.getElementById('news-source-filter'),
+      category: document.getElementById('news-category-filter')
+    };
+    const clear = document.getElementById('news-clear');
     const more = document.getElementById('news-load-more');
-    if (more) more.addEventListener('click', () => { state.visibleCount += 24; renderList(); });
-    for (const id of ['news-search','news-date-filter','news-source-filter','news-category-filter']) document.getElementById(id)?.addEventListener(id==='news-search'?'input':'change', () => { state.visibleCount=24; });
-    const search = document.getElementById('news-search');
-    const date = document.getElementById('news-date-filter');
-    const source = document.getElementById('news-source-filter');
-    const category = document.getElementById('news-category-filter');
-    if (search) search.addEventListener('input', () => { state.query = search.value; renderList(); });
-    if (date) date.addEventListener('change', () => { state.date = date.value; renderList(); });
-    if (source) source.addEventListener('change', () => { state.source = source.value; renderList(); });
-    if (category) category.addEventListener('change', () => { state.category = category.value; renderList(); });
+    const initial = new URL(location.href);
+    const limit = Math.max(24, Math.ceil(state.index.editions.length / 24) * 24);
+    const requested = Number(initial.searchParams.get('limit'));
+    if (Number.isInteger(requested) && requested > 0) state.visibleCount = Math.min(limit, Math.ceil(requested / 24) * 24);
+    let timer;
+    function refresh(reset = true) {
+      clearTimeout(timer);
+      if (reset) state.visibleCount = 24;
+      const url = new URL(location.href);
+      for (const [key, field] of Object.entries(controls)) {
+        state[key] = field.value;
+        if (field.value === (key === 'query' ? '' : 'all')) url.searchParams.delete(key);
+        else url.searchParams.set(key, field.value);
+      }
+      if (state.visibleCount === 24) url.searchParams.delete('limit');
+      else url.searchParams.set('limit', state.visibleCount);
+      if (url.href !== location.href) history.replaceState(history.state, '', url);
+      clear.disabled = !state.query && [state.date, state.source, state.category].every(x => x === 'all');
+      renderList();
+    }
+    for (const [key, field] of Object.entries(controls)) {
+      const value = initial.searchParams.get(key);
+      if (value && (key === 'query' || [...field.options].some(option => option.value === value))) field.value = value;
+      state[key] = field.value;
+      if (key === 'query') field.addEventListener('input', event => {
+        if (event.isComposing) return;
+        clearTimeout(timer);
+        timer = setTimeout(refresh, 180);
+      });
+      else field.addEventListener('change', () => refresh());
+    }
+    clear.disabled = !state.query && [state.date, state.source, state.category].every(x => x === 'all');
+    clear.addEventListener('click', () => {
+      for (const [key, field] of Object.entries(controls)) field.value = key === 'query' ? '' : 'all';
+      refresh();
+      controls.query.focus({ preventScroll: true });
+    });
+    more.addEventListener('click', () => {
+      const firstNew = state.visibleCount;
+      state.visibleCount += 24;
+      refresh(false);
+      const card = document.getElementById('news-archive-list').children[firstNew];
+      if (card) { card.tabIndex = -1; card.focus({ preventScroll: true }); }
+    });
   }
 
   async function init() {
@@ -207,7 +251,8 @@
       document.dispatchEvent(new CustomEvent('janet:content-rendered'));
     } catch (error) {
       const list = document.getElementById('news-archive-list');
-      if (list) list.innerHTML = '<p class="news-empty">晨报索引暂时不可用，稍后刷新。</p>';
+      document.querySelectorAll('#news-result-count, #news-result-count-2').forEach(n => { n.textContent = '暂不可用'; });
+      if (list) list.innerHTML = '<p class="news-empty">晨报索引暂时不可用。<a href="news.html">重新载入归档</a></p>';
     }
   }
 

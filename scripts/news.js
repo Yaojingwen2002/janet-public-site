@@ -24,6 +24,7 @@
   }
 
   async function loadJson(path) {
+    if (window.JanetBriefing) return window.JanetBriefing.json(path);
     const response = await fetch(path, { cache: 'no-cache' });
     if (!response.ok) throw new Error('Cannot load ' + path);
     return response.json();
@@ -80,9 +81,9 @@
 
   function renderTrend(content) {
     const parts = splitTrend(content.trend || content.intro_text || '');
-    const title = parts.shift() || '今日趋势';
+    const title = parts.shift() || '本期趋势';
     return '<section class="codex-trend-card rv-fade">' +
-      '<h3>今日趋势：' + escapeHtml(title) + '</h3>' +
+      '<h3>本期趋势：' + escapeHtml(title) + '</h3>' +
       parts.map((part) => '<p>' + escapeHtml(part) + '</p>').join('') +
     '</section>';
   }
@@ -98,7 +99,7 @@
     if (!src) return renderPlaceholder(index + 1, isLead);
     const credit = String(item.image_credit || item.source || '').trim();
     return '<figure class="' + (isLead ? 'codex-news-image codex-news-image--lead' : 'codex-news-image') + '">' +
-      '<img src="' + escapeHtml(src) + '" alt="' + escapeHtml(item.title || '今日新闻') + '" loading="' + (isLead ? 'eager' : 'lazy') + '" decoding="async">' +
+      '<img src="' + escapeHtml(src) + '" alt="' + escapeHtml(item.title || '本期新闻') + '" loading="' + (isLead ? 'eager' : 'lazy') + '" decoding="async">' +
       (credit ? '<figcaption>' + escapeHtml(credit) + '</figcaption>' : '') +
     '</figure>';
   }
@@ -132,7 +133,7 @@
     const safeUrl = escapeHtml(outputUrl);
     const commentUrl = escapeHtml(addCommentsHash(outputUrl));
 
-    return '<div class="home-engagement engagement-triplet rv-fade" aria-label="今日快车箱互动">' +
+    return '<div class="home-engagement engagement-triplet rv-fade" aria-label="本期快车箱互动">' +
       '<div class="news-reactions news-reactions--home" data-edition-id="' + safeEditionId + '" data-edition-title="' + safeTitle + '" data-edition-url="' + safeUrl + '">' +
         '<button class="reaction-btn" type="button" data-reaction-type="like" aria-label="觉得有用" aria-pressed="false">' +
           '<span class="engagement-symbol" aria-hidden="true">+</span><span>有用</span><span class="reaction-count" data-reaction-count>0</span>' +
@@ -180,7 +181,7 @@
 
   function fallbackActivity(outputUrl) {
     return [
-      { tone: 'is-reader', text: currentReaderLabel() + ' 正在读今日晨报', url: outputUrl }
+      { tone: 'is-reader', text: currentReaderLabel() + ' 正在读本期晨报', url: outputUrl }
     ];
   }
 
@@ -222,7 +223,7 @@
       (reactions.data || []).forEach((row) => {
         items.push({
           tone: 'is-useful',
-          text: (row.guest_id ? readerLabel('', row.guest_id) : '注册读者') + ' 觉得今天的晨报有用',
+          text: (row.guest_id ? readerLabel('', row.guest_id) : '注册读者') + ' 觉得本期晨报有用',
           url: outputUrl,
           createdAt: row.created_at
         });
@@ -279,8 +280,8 @@
       const detail = event.detail || {};
       if (detail.editionId && detail.editionId !== editionId) return;
       if (detail.url && String(detail.url).split('#')[0] !== String(outputUrl).split('#')[0]) return;
-      let text = currentReaderLabel() + ' 转发了今日晨报';
-      if (detail.action === 'copy') text = currentReaderLabel() + ' 复制了今日晨报链接';
+      let text = currentReaderLabel() + ' 转发了本期晨报';
+      if (detail.action === 'copy') text = currentReaderLabel() + ' 复制了本期晨报链接';
       else if (detail.platform) text = currentReaderLabel() + ' 正在转发到 ' + detail.platform;
       liveItems = [{ tone: 'is-share', text, url: outputUrl }];
       refreshActivity();
@@ -352,14 +353,14 @@
       'target="' + (url !== '#' && !isSamePageAnchor(url) ? '_blank' : '_self') + '" ' +
       'rel="noopener noreferrer" ' +
       'data-carousel-card="' + index + '" ' +
-      'aria-label="查看新闻：' + escapeHtml(item.title || '今日新闻') + '">' +
+      'aria-label="查看新闻：' + escapeHtml(item.title || '本期新闻') + '">' +
         renderVisual(contentUrl, item, index, true) +
         '<div class="codex-news-copy">' +
           '<div class="codex-news-meta">' +
             '<span>' + escapeHtml(item.source || 'Janet') + '</span>' +
             (url !== '#' ? '<span class="codex-news-dot"></span><span>原文</span>' : '') +
           '</div>' +
-          '<h3>' + escapeHtml(item.title || '今日新闻') + '</h3>' +
+          '<h3>' + escapeHtml(item.title || '本期新闻') + '</h3>' +
           '<p class="codex-news-body">' + escapeHtml(item.body || '') + '</p>' +
           '<div class="codex-janet-take"><b>Janet 锐评：</b><span>' + escapeHtml(item.janet_take || '') + '</span></div>' +
         '</div>' +
@@ -371,7 +372,7 @@
     const controls = items.map((item, index) => {
       return '<button class="codex-carousel-progress' + (index === 0 ? ' is-active' : '') + '" ' +
         'type="button" data-carousel-progress="' + index + '" ' +
-        'aria-label="切到第 ' + (index + 1) + ' 条新闻：' + escapeHtml(item.title || '今日新闻') + '">' +
+        'aria-label="切到第 ' + (index + 1) + ' 条新闻：' + escapeHtml(item.title || '本期新闻') + '">' +
           '<span></span>' +
         '</button>';
     }).join('');
@@ -462,14 +463,14 @@
           '<span>' + escapeHtml(item.source || 'Janet') + '</span>' +
           (url !== '#' ? '<span class="codex-news-dot"></span><span>原文</span>' : '') +
         '</div>' +
-        '<h3>' + escapeHtml(item.title || '今日新闻') + '</h3>' +
+        '<h3>' + escapeHtml(item.title || '本期新闻') + '</h3>' +
         '<p class="codex-news-body">' + escapeHtml(item.body || '') + '</p>' +
         '<div class="codex-janet-take"><b>Janet 锐评：</b><span>' + escapeHtml(item.janet_take || '') + '</span></div>' +
       '</div>';
 
     const className = isLead ? 'codex-news-card codex-news-card--lead janet-clickable-card rv-fade' : 'codex-news-card janet-clickable-card rv-fade';
     if (url === '#') return '<article class="' + className + '">' + body + '</article>';
-    return '<a class="' + className + '" href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer" aria-label="查看新闻源：' + escapeHtml(item.title || '今日新闻') + '">' + body + '</a>';
+    return '<a class="' + className + '" href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer" aria-label="查看新闻源：' + escapeHtml(item.title || '本期新闻') + '">' + body + '</a>';
   }
 
   function renderHomepage(index, content, contentUrl, edition) {
@@ -495,7 +496,7 @@
           '<img src="' + escapeHtml(coverSrc) + '" alt="' + escapeHtml(cover.title || 'Janet 快车箱封面') + '" loading="eager" decoding="async">' +
           '<div class="codex-cover-overlay">' +
             '<span>Janet Express Box</span>' +
-            '<h3>' + escapeHtml(cover.title || edition.title || '今日晨报') + '</h3>' +
+            '<h3>' + escapeHtml(cover.title || edition.title || '本期晨报') + '</h3>' +
             (cover.subtitle ? '<p>' + escapeHtml(cover.subtitle) + '</p>' : '') +
           '</div>' +
         '</section>' +
@@ -504,7 +505,7 @@
         renderHomepageEngagement(editionId, editionTitle, outputUrl) +
         renderActivityRibbon(editionId, outputUrl) +
         '<div class="news-actions codex-news-actions rv-fade">' +
-          '<a class="btn btn-green" href="' + escapeHtml(outputUrl) + '" target="_blank" rel="noopener noreferrer">浏览当天完整晨报</a>' +
+          '<a class="btn btn-green" href="' + escapeHtml(outputUrl) + '" target="_blank" rel="noopener noreferrer">阅读本期完整晨报</a>' +
           '<a class="btn btn-outline" href="news.html">进入新闻归档</a>' +
         '</div>' +
       '</article>';
@@ -528,8 +529,8 @@
       const content = await loadJson(latest.content_url);
       renderHomepage(index, content, latest.content_url, latest);
     } catch (error) {
-      container.innerHTML = '<p class="news-empty">快车箱数据暂时不可用，稍后刷新。</p>';
-      if (countEl) countEl.textContent = '0 条信号';
+      container.innerHTML = '<p class="news-empty">快车箱数据暂时不可用。<a href="news.html">查看晨报归档 →</a></p>';
+      if (countEl) countEl.textContent = '加载失败';
       console.error('[news-home] failed:', error);
     }
   }

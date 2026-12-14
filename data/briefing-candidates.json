@@ -1,69 +1,69 @@
 {
   "schema_version": 1,
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "timezone": "Asia/Taipei",
-  "generated_at": "2026-12-13T13:14:27.747Z",
+  "generated_at": "2026-12-14T11:00:27.855Z",
   "window": {
-    "start": "2026-12-12T00:01:00.000Z",
-    "end": "2026-12-13T00:00:00.000Z"
+    "start": "2026-12-13T00:01:00.000Z",
+    "end": "2026-12-14T00:00:00.000Z"
   },
   "policy": "采集只生成线索。入选前核验原文、发布时间、事件重复、数字、图片与开放范围；不会自动凑满17条或发布。",
   "source_results": [
     {
-      "id": "openai",
+      "id": "hf-blog",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-13T13:14:26.886Z"
+      "checked_at": "2026-12-14T11:00:26.986Z"
     },
     {
       "id": "github-blog",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-13T13:14:26.893Z"
+      "checked_at": "2026-12-14T11:00:26.995Z"
     },
     {
-      "id": "hf-blog",
+      "id": "openai",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-13T13:14:26.942Z"
+      "checked_at": "2026-12-14T11:00:27.039Z"
     },
     {
       "id": "google",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-13T13:14:26.984Z"
-    },
-    {
-      "id": "transformers",
-      "status": "ok",
-      "raw_count": 0,
-      "count": 0,
-      "checked_at": "2026-12-13T13:14:27.292Z"
+      "checked_at": "2026-12-14T11:00:27.055Z"
     },
     {
       "id": "langfuse",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-13T13:14:27.317Z"
+      "checked_at": "2026-12-14T11:00:27.436Z"
+    },
+    {
+      "id": "ollama",
+      "status": "ok",
+      "raw_count": 0,
+      "count": 0,
+      "checked_at": "2026-12-14T11:00:27.441Z"
+    },
+    {
+      "id": "transformers",
+      "status": "ok",
+      "raw_count": 0,
+      "count": 0,
+      "checked_at": "2026-12-14T11:00:27.450Z"
     },
     {
       "id": "claude-code",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-13T13:14:27.340Z"
-    },
-    {
-      "id": "n8n",
-      "status": "ok",
-      "raw_count": 0,
-      "count": 0,
-      "checked_at": "2026-12-13T13:14:27.575Z"
+      "checked_at": "2026-12-14T11:00:27.514Z"
     },
     {
       "id": "anthropic",
@@ -136,89 +136,89 @@
       "count": 0
     },
     {
-      "id": "ollama",
+      "id": "n8n",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-13T13:14:27.604Z"
+      "checked_at": "2026-12-14T11:00:27.732Z"
     },
     {
       "id": "litellm",
       "status": "ok",
-      "raw_count": 3,
-      "count": 3,
-      "checked_at": "2026-12-13T13:14:27.709Z"
+      "raw_count": 4,
+      "count": 4,
+      "checked_at": "2026-12-14T11:00:27.743Z"
     },
     {
       "id": "windmill",
       "status": "ok",
-      "raw_count": 1,
-      "count": 1,
-      "checked_at": "2026-12-13T13:14:27.747Z"
+      "raw_count": 0,
+      "count": 0,
+      "checked_at": "2026-12-14T11:00:27.855Z"
     }
   ],
   "candidates": [
     {
-      "id": "a42e8b9dc84c4e43",
-      "event_key": "windmill-labs/windmill@1.908.1",
-      "title": "Windmill v1.908.1",
-      "url": "https://github.com/windmill-labs/windmill/releases/tag/v1.908.1",
-      "published_at": "2026-12-12T06:42:46.000Z",
-      "published_raw": "2026-12-12T06:42:46Z",
-      "time_status": "in_window",
-      "source_id": "windmill",
-      "source": "Windmill",
-      "channel": "开源与版本",
-      "tier": "primary",
-      "summary": "## [1.908.1](https://github.com/windmill-labs/windmill/compare/v1.908.0...v1.908.1) (2026-12-12) ### Bug Fixes * **audit:** skip no-op CREATE for existing audit partitions ([#13125](https://github.com/windmill-labs/windmill/issues/13125)) ([f97a7de](https://github.com/windmill-labs/windmill/commit/f97a7debaea7e9280fe04d5ac86f8de9e252f693)) * keep SSO-only providers out of the OAuth connect list ([#13123](https://github.com/windmill-labs/windmill/issues/13123)) ([4ffab46](https://github.com/windmill-labs/windmill/commit/4ffab46dd5757877e4fa512c5fd1af13237d9f9c))",
-      "review_status": "unreviewed",
-      "also_seen_in": []
-    },
-    {
-      "id": "56333e0cbba5454f",
-      "event_key": "BerriAI/litellm@v1.113.3",
-      "title": "LiteLLM v1.113.3",
-      "url": "https://github.com/BerriAI/litellm/releases/tag/v1.113.3",
-      "published_at": "2026-12-12T04:39:42.000Z",
-      "published_raw": "2026-12-12T04:39:42Z",
+      "id": "4e5be9533d10f5a2",
+      "event_key": "BerriAI/litellm@v1.113.4",
+      "title": "LiteLLM v1.113.4",
+      "url": "https://github.com/BerriAI/litellm/releases/tag/v1.113.4",
+      "published_at": "2026-12-13T04:22:53.000Z",
+      "published_raw": "2026-12-13T04:22:53Z",
       "time_status": "in_window",
       "source_id": "litellm",
       "source": "LiteLLM",
       "channel": "开源与版本",
       "tier": "primary",
-      "summary": "## Verify this release ```bash cosign verify \\ --certificate-identity https://github.com/BerriAI/project-releaser/.github/workflows/release.yml@refs/heads/main \\ --certificate-oidc-issuer https://token.actions.githubusercontent.com \\ ghcr.io/berriai/litellm:v1.113.3 ``` Same command for `docker.io/litellm/litellm` ## What's new in 1.113.3 23 PRs. 1 added, 4 fixed, 2 changed, 3 improved. 3 need action ### Action required - **Deployment:** Upgrade pip installs with `pip install 'litellm[proxy]==1.113.3'` so `meteorjson` installs, or the proxy fails to start (#57958) - **AWS Bedrock:** Grant the IAM role `bedrock-websearch:InvokeSearch`, or clients that send `web_search` by default, such as Cod",
+      "summary": "## Verify this release ```bash cosign verify \\ --certificate-identity https://github.com/BerriAI/project-releaser/.github/workflows/release.yml@refs/heads/main \\ --certificate-oidc-issuer https://token.actions.githubusercontent.com \\ ghcr.io/berriai/litellm:v1.113.4 ``` Same command for `docker.io/litellm/litellm` ## What's new in 1.113.4 6 PRs. 2 changed, 1 improved. No action needed to upgrade ### Changes - **Cost tracking and pricing:** Changed spend ledger delivery to run on one pod at once, and `LITELLM_ACCOUNTING_DELIVERY_ENABLED=false` opts out a pod (#58028, #58244) - **Deployment:** Changed `fips_mode` to follow the build, so the FIPS image always runs it and the `fips_mode` setting",
       "review_status": "unreviewed",
       "also_seen_in": []
     },
     {
-      "id": "a4e5f28f37b11beb",
-      "event_key": "BerriAI/litellm@v1.112.5",
-      "title": "LiteLLM v1.112.5",
-      "url": "https://github.com/BerriAI/litellm/releases/tag/v1.112.5",
-      "published_at": "2026-12-12T04:18:52.000Z",
-      "published_raw": "2026-12-12T04:18:52Z",
+      "id": "41952ee19ab5a216",
+      "event_key": "BerriAI/litellm@v1.112.6",
+      "title": "LiteLLM v1.112.6",
+      "url": "https://github.com/BerriAI/litellm/releases/tag/v1.112.6",
+      "published_at": "2026-12-13T03:29:26.000Z",
+      "published_raw": "2026-12-13T03:29:26Z",
       "time_status": "in_window",
       "source_id": "litellm",
       "source": "LiteLLM",
       "channel": "开源与版本",
       "tier": "primary",
-      "summary": "## Verify this release ```bash cosign verify \\ --certificate-identity https://github.com/BerriAI/project-releaser/.github/workflows/release.yml@refs/heads/main \\ --certificate-oidc-issuer https://token.actions.githubusercontent.com \\ ghcr.io/berriai/litellm:v1.112.5 ``` Same command for `docker.io/litellm/litellm` ## What's new in 1.112.5 8 PRs. 1 fixed, 2 changed. 2 need action ### Action required - **Deployment:** Upgrade pip installs with `pip install 'litellm[proxy]==1.112.5'` so `meteorjson` installs, or the proxy fails to start (#57973) - **Cost tracking and pricing:** With `use_spend_logs_ledger: false`, spend already queued in the ledger is no longer applied to totals until you turn ",
+      "summary": "## Verify this release ```bash cosign verify \\ --certificate-identity https://github.com/BerriAI/project-releaser/.github/workflows/release.yml@refs/heads/main \\ --certificate-oidc-issuer https://token.actions.githubusercontent.com \\ ghcr.io/berriai/litellm:v1.112.6 ``` Same command for `docker.io/litellm/litellm` ## What's new in 1.112.6 3 PRs. 1 changed. No action needed to upgrade ### Changes - **Cost tracking and pricing:** Changed spend ledger delivery to run on one pod at once, and `LITELLM_ACCOUNTING_DELIVERY_ENABLED=false` opts out a pod (#58028, #58244) --- Backport #58372 · [Full changelog](https://github.com/BerriAI/litellm/compare/v1.112.5...v1.112.6)",
       "review_status": "unreviewed",
       "also_seen_in": []
     },
     {
-      "id": "34b50aafe4111aa0",
-      "event_key": "BerriAI/litellm@v1.114.0-rc.3",
-      "title": "LiteLLM v1.114.0-rc.3",
-      "url": "https://github.com/BerriAI/litellm/releases/tag/v1.114.0-rc.3",
-      "published_at": "2026-12-12T00:26:17.000Z",
-      "published_raw": "2026-12-12T00:26:17Z",
+      "id": "e9ae37f22d9bf8bf",
+      "event_key": "BerriAI/litellm@v1.108.31",
+      "title": "LiteLLM v1.108.31",
+      "url": "https://github.com/BerriAI/litellm/releases/tag/v1.108.31",
+      "published_at": "2026-12-13T02:52:44.000Z",
+      "published_raw": "2026-12-13T02:52:44Z",
       "time_status": "in_window",
       "source_id": "litellm",
       "source": "LiteLLM",
       "channel": "开源与版本",
       "tier": "primary",
-      "summary": "## Verify this release ```bash cosign verify \\ --certificate-identity https://github.com/BerriAI/project-releaser/.github/workflows/release.yml@refs/heads/main \\ --certificate-oidc-issuer https://token.actions.githubusercontent.com \\ ghcr.io/berriai/litellm:v1.114.0-rc.3 ``` Same command for the `docker.io/litellm/litellm` image ## What's new in 1.114.0-rc.3 3 PRs. 1 fixed, 1 changed, 1 improved. 1 needs action ### Action required - **Deployment:** Upgrade pip installs with `pip install 'litellm[proxy]==1.114.0rc3'` so `meteorjson` installs, or the proxy fails to start (#57948) ### Changes - **Messages API:** Fixed `/v1/messages` streams billing only output tokens when the final usage sends ",
+      "summary": "> [!TIP] > The `lts` image tag always points to the latest LTS release. Pull `ghcr.io/berriai/litellm:lts` to stay on the newest LTS patch ## Verify this release ```bash cosign verify \\ --certificate-identity https://github.com/BerriAI/project-releaser/.github/workflows/release.yml@refs/heads/main \\ --certificate-oidc-issuer https://token.actions.githubusercontent.com \\ ghcr.io/berriai/litellm:v1.108.31 ``` Same command for `litellm-database`, `litellm-non_root` and the `docker.io/litellm/*` images ## What's new in 1.108.31 (LTS) 2 PRs. 1 fixed. No action needed to upgrade ### Changes - **AWS Bedrock:** Fixed Bedrock-hosted OpenAI chat models dropping `prompt_cache_breakpoint` markers when `",
+      "review_status": "unreviewed",
+      "also_seen_in": []
+    },
+    {
+      "id": "117cb65947a0061a",
+      "event_key": "BerriAI/litellm@v1.115.0-dev.2",
+      "title": "LiteLLM v1.115.0-dev.2",
+      "url": "https://github.com/BerriAI/litellm/releases/tag/v1.115.0-dev.2",
+      "published_at": "2026-12-13T00:07:31.000Z",
+      "published_raw": "2026-12-13T00:07:31Z",
+      "time_status": "in_window",
+      "source_id": "litellm",
+      "source": "LiteLLM",
+      "channel": "开源与版本",
+      "tier": "primary",
+      "summary": "## Verify Docker Image Signature ```bash cosign verify \\ --certificate-identity https://github.com/BerriAI/project-releaser/.github/workflows/release.yml@refs/heads/main \\ --certificate-oidc-issuer https://token.actions.githubusercontent.com \\ ghcr.io/berriai/litellm:v1.115.0-dev.2 ``` ## What's Changed * fix(router_rust): apply router affinity settings to the complexity router's affinity check by @kenneth-berri in https://github.com/BerriAI/litellm/pull/57803 * fix(retries): keep the provider error when sync num_retries runs without tenacity by @kenneth-berri in https://github.com/BerriAI/litellm/pull/57813 * fix(vertex_ai): bill Discovery Engine rank requests that omit the model by @kerry-",
       "review_status": "unreviewed",
       "also_seen_in": []
     }

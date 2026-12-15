@@ -2,7 +2,7 @@
   "schema_version": 1,
   "date": "2026-12-16",
   "timezone": "Asia/Taipei",
-  "generated_at": "2026-12-15T17:04:18.062Z",
+  "generated_at": "2026-12-15T19:27:22.471Z",
   "window": {
     "start": "2026-12-15T00:01:00.000Z",
     "end": "2026-12-16T00:00:00.000Z"
@@ -12,58 +12,58 @@
     {
       "id": "openai",
       "status": "ok",
-      "raw_count": 1,
-      "count": 1,
-      "checked_at": "2026-12-15T17:04:17.136Z"
+      "raw_count": 4,
+      "count": 4,
+      "checked_at": "2026-12-15T19:27:21.379Z"
+    },
+    {
+      "id": "hf-blog",
+      "status": "ok",
+      "raw_count": 3,
+      "count": 3,
+      "checked_at": "2026-12-15T19:27:21.387Z"
     },
     {
       "id": "github-blog",
       "status": "ok",
       "raw_count": 1,
       "count": 1,
-      "checked_at": "2026-12-15T17:04:17.140Z"
-    },
-    {
-      "id": "hf-blog",
-      "status": "ok",
-      "raw_count": 2,
-      "count": 2,
-      "checked_at": "2026-12-15T17:04:17.212Z"
+      "checked_at": "2026-12-15T19:27:21.443Z"
     },
     {
       "id": "google",
       "status": "ok",
-      "raw_count": 2,
-      "count": 2,
-      "checked_at": "2026-12-15T17:04:17.262Z"
+      "raw_count": 4,
+      "count": 4,
+      "checked_at": "2026-12-15T19:27:21.540Z"
     },
     {
       "id": "transformers",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-15T17:04:17.525Z"
+      "checked_at": "2026-12-15T19:27:21.886Z"
     },
     {
       "id": "claude-code",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-15T17:04:17.559Z"
-    },
-    {
-      "id": "langfuse",
-      "status": "ok",
-      "raw_count": 1,
-      "count": 1,
-      "checked_at": "2026-12-15T17:04:17.653Z"
+      "checked_at": "2026-12-15T19:27:21.949Z"
     },
     {
       "id": "ollama",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-15T17:04:17.700Z"
+      "checked_at": "2026-12-15T19:27:21.952Z"
+    },
+    {
+      "id": "langfuse",
+      "status": "ok",
+      "raw_count": 1,
+      "count": 1,
+      "checked_at": "2026-12-15T19:27:21.965Z"
     },
     {
       "id": "anthropic",
@@ -140,24 +140,120 @@
       "status": "ok",
       "raw_count": 6,
       "count": 5,
-      "checked_at": "2026-12-15T17:04:17.833Z"
-    },
-    {
-      "id": "windmill",
-      "status": "ok",
-      "raw_count": 1,
-      "count": 1,
-      "checked_at": "2026-12-15T17:04:18.019Z"
+      "checked_at": "2026-12-15T19:27:22.248Z"
     },
     {
       "id": "litellm",
       "status": "ok",
       "raw_count": 2,
       "count": 2,
-      "checked_at": "2026-12-15T17:04:18.062Z"
+      "checked_at": "2026-12-15T19:27:22.289Z"
+    },
+    {
+      "id": "windmill",
+      "status": "ok",
+      "raw_count": 2,
+      "count": 2,
+      "checked_at": "2026-12-15T19:27:22.471Z"
     }
   ],
   "candidates": [
+    {
+      "id": "be4166f6ed273b79",
+      "event_key": "windmill-labs/windmill@1.910.0",
+      "title": "Windmill v1.910.0",
+      "url": "https://github.com/windmill-labs/windmill/releases/tag/v1.910.0",
+      "published_at": "2026-12-15T18:48:59.000Z",
+      "published_raw": "2026-12-15T18:48:59Z",
+      "time_status": "in_window",
+      "source_id": "windmill",
+      "source": "Windmill",
+      "channel": "开源与版本",
+      "tier": "primary",
+      "summary": "## [1.910.0](https://github.com/windmill-labs/windmill/compare/v1.909.0...v1.910.0) (2026-12-15) ### Features * check the email trigger setup from instance settings ([#13168](https://github.com/windmill-labs/windmill/issues/13168)) ([3bb55c5](https://github.com/windmill-labs/windmill/commit/3bb55c5fff158a6d025162b01e2cfcc7f6358114)) * confine dynamic select helpers with per-domain job token scopes ([#13181](https://github.com/windmill-labs/windmill/issues/13181)) ([b27b420](https://github.com/windmill-labs/windmill/commit/b27b420816c43b21fc61f45b143195e2134e5564)) * link each allowed integration to the Hub scripts its level allows ([#13150](https://github.com/windmill-labs/windmill/issues/13",
+      "review_status": "unreviewed",
+      "also_seen_in": []
+    },
+    {
+      "id": "470c3da240f30e89",
+      "event_key": "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
+      "title": "NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs",
+      "url": "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
+      "published_at": "2026-12-15T18:00:53.171Z",
+      "published_raw": "2026-12-15T18:00:53.171Z",
+      "time_status": "in_window",
+      "source_id": "hf-blog",
+      "source": "Hugging Face 作者文章",
+      "channel": "论文与研究",
+      "tier": "mixed",
+      "summary": "",
+      "review_status": "unreviewed",
+      "also_seen_in": []
+    },
+    {
+      "id": "4e15380ee7ce05b5",
+      "event_key": "https://openai.com/index/the-judgement-bubble",
+      "title": "The judgement bubble",
+      "url": "https://openai.com/index/the-judgement-bubble",
+      "published_at": "2026-12-15T18:00:00.000Z",
+      "published_raw": "Tue, 15 Dec 2026 18:00:00 GMT",
+      "time_status": "in_window",
+      "source_id": "openai",
+      "source": "OpenAI",
+      "channel": "官方发布",
+      "tier": "primary",
+      "summary": "Hemanth Asirvatham and Elliott Mokski explore why the cost of taking advice leaves room for human judgement, even with superintelligent AI.",
+      "review_status": "unreviewed",
+      "also_seen_in": []
+    },
+    {
+      "id": "e86aae62215a24bc",
+      "event_key": "https://openai.com/index/dynamic-weird-machine-programming",
+      "title": "Dynamic Weird Machine Programming",
+      "url": "https://openai.com/index/dynamic-weird-machine-programming",
+      "published_at": "2026-12-15T18:00:00.000Z",
+      "published_raw": "Tue, 15 Dec 2026 18:00:00 GMT",
+      "time_status": "in_window",
+      "source_id": "openai",
+      "source": "OpenAI",
+      "channel": "官方发布",
+      "tier": "primary",
+      "summary": "OpenAI used GPT-6 Cyber and dynamic weird machine programming to assess an NGINX HTTP/2 vulnerability. Some flaws may be more reliably exploitable than previously thought.",
+      "review_status": "unreviewed",
+      "also_seen_in": []
+    },
+    {
+      "id": "472a13cd5b8ace52",
+      "event_key": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
+      "title": "A more helpful creative agent in Google Flow",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
+      "published_at": "2026-12-15T18:00:00.000Z",
+      "published_raw": "Tue, 15 Dec 2026 18:00:00 +0000",
+      "time_status": "in_window",
+      "source_id": "google",
+      "source": "Google AI",
+      "channel": "官方发布",
+      "tier": "primary",
+      "summary": "Google Flow agent enters experimental preview for AI Ultra, helping turn briefs into finished multi-shot videos in one workspace.",
+      "review_status": "unreviewed",
+      "also_seen_in": []
+    },
+    {
+      "id": "d479c9a88cf52121",
+      "event_key": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/",
+      "title": "How Gemini 4 is helping scientists accelerate their research",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/",
+      "published_at": "2026-12-15T17:30:00.000Z",
+      "published_raw": "Tue, 15 Dec 2026 17:30:00 +0000",
+      "time_status": "in_window",
+      "source_id": "google",
+      "source": "Google AI",
+      "channel": "官方发布",
+      "tier": "primary",
+      "summary": "See how Gemini 4 and Google Antigravity are accelerating discovery across quantum physics, protein biology, and scientific simulation.",
+      "review_status": "unreviewed",
+      "also_seen_in": []
+    },
     {
       "id": "e1430ad15c8a9c93",
       "event_key": "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/",
@@ -331,6 +427,22 @@
       "channel": "开源与版本",
       "tier": "primary",
       "summary": "## [2.50.12](https://github.com/n8n-io/n8n/compare/n8n@2.50.11...n8n@2.50.12) (2026-12-15) ### Bug Fixes * **core:** Let the verified Brave Search package install again ([#47434](https://github.com/n8n-io/n8n/issues/47434)) ([66ef7ec](https://github.com/n8n-io/n8n/commit/66ef7ec3f1c19708c91eac4fd781d9f9bbba10b8)) * **core:** Reject HTTP 200 OAuth2 token responses containing error ([#47470](https://github.com/n8n-io/n8n/issues/47470)) ([a6127a7](https://github.com/n8n-io/n8n/commit/a6127a72e0a85da7cced76316a4642a5e38808e5)) * **core:** Show execution data to project viewers for project credentials ([#47455](https://github.com/n8n-io/n8n/issues/47455)) ([092a9ef](https://github.com/n8n-io/n8n/",
+      "review_status": "unreviewed",
+      "also_seen_in": []
+    },
+    {
+      "id": "4e8d7ac29fe69b03",
+      "event_key": "https://openai.com/business/customer-stories/meesho-code-review-codex",
+      "title": "How Meesho lets AI clear low-risk pull requests",
+      "url": "https://openai.com/business/customer-stories/meesho-code-review-codex",
+      "published_at": "2026-12-15T08:00:00.000Z",
+      "published_raw": "Tue, 15 Dec 2026 08:00:00 GMT",
+      "time_status": "in_window",
+      "source_id": "openai",
+      "source": "OpenAI",
+      "channel": "官方发布",
+      "tier": "primary",
+      "summary": "Built with GPT‑6.1 Sol and the Codex SDK, Meesho’s code review system checks for proven bugs and flags higher-risk changes for human review.",
       "review_status": "unreviewed",
       "also_seen_in": []
     },

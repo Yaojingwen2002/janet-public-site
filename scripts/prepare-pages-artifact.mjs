@@ -19,7 +19,7 @@ for (const entry of readdirSync(dataRoot)) {
   const outputPath = resolve(directory, 'output.html');
   if (!existsSync(outputPath)) continue;
   const html = readFileSync(outputPath, 'utf8');
-  let next = html;
+  let next = html.replace(/(briefing-audio\.(?:js|css))\?v=20261105/g, '$1?v=20261215');
 
   if (!/<link\b[^>]*rel=["'](?:shortcut )?icon["']/i.test(next)) {
     next = next.replace(

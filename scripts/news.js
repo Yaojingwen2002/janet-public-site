@@ -479,7 +479,7 @@
     if (!container) return;
 
     const cover = content.cover || {};
-    const coverSrc = resolveAsset(contentUrl, cover.image_path, 'cover.png');
+    const coverSrc = baseFromContentUrl(contentUrl) + 'preview.webp';
     const outputUrl = safeUrl(edition.url || String(contentUrl).replace(/content\.json(?:\?.*)?$/, 'output.html'));
     const editionId = edition.edition_id || content.date || index.latest_edition_id || '';
     const editionTitle = edition.title || content.title || content.cover?.title || 'Janet 快车箱';
@@ -493,7 +493,7 @@
           '<span>' + escapeHtml(issue) + '</span>' +
         '</div>' +
         '<section class="codex-cover-panel rv-scale">' +
-          '<img src="' + escapeHtml(coverSrc) + '" alt="' + escapeHtml(cover.title || 'Janet 快车箱封面') + '" loading="eager" decoding="async">' +
+          '<img src="' + escapeHtml(coverSrc) + '" alt="' + escapeHtml(cover.title || 'Janet 快车箱封面') + '" loading="lazy" decoding="async">' +
           '<div class="codex-cover-overlay">' +
             '<span>Janet Express Box</span>' +
             '<h3>' + escapeHtml(cover.title || edition.title || '本期晨报') + '</h3>' +

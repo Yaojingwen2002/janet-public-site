@@ -9,6 +9,7 @@ import sys
 import urllib.request
 from pathlib import Path
 import edge_tts
+from mutagen import MutagenError
 from mutagen.mp3 import MP3
 from mutagen.mp4 import MP4
 
@@ -22,8 +23,13 @@ async def generate(folder):
         digest = hashlib.sha256((script['voice'] + script['rate'] + segment['text']).encode()).hexdigest()
         target = cache / f'{digest}.mp3'
         if target.exists() and target.stat().st_size > 1200:
-            MP3(target)
-            return target
+            try:
+                if MP3(target).info.length >= 1:
+                    return target
+            except MutagenError:
+                pass
+            # Leave the broken chunk untouched until a valid replacement exists.
+            print(f"speech_cache_invalid {segment['id']}", flush=True)
         for attempt in range(3):
             temp = target.with_suffix('.part')
             try:
@@ -74,7 +80,9 @@ async def generate(folder):
     manifest = {key: value for key, value in script.items() if key != 'segments'}
     manifest.update(audio='narration.m4a', transcript='narration.txt', duration=round(duration, 3),
                     audio_sha256=hashlib.sha256(published.read_bytes()).hexdigest(), chapters=chapters)
-    (folder / 'narration.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')
+    manifest_temp = folder / 'narration.json.part'
+    manifest_temp.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')
+    manifest_temp.replace(folder / 'narration.json')
     print(f'narration_ready duration={duration:.1f}s bytes={published.stat().st_size}', flush=True)
 
 if __name__ == '__main__':

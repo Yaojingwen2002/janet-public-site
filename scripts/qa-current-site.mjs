@@ -100,6 +100,16 @@ const index = readJson('data/news-index.json') || {};
 const editions = Array.isArray(index.editions) ? index.editions : [];
 const latest = index.latest_edition_id || '';
 
+if (existsSync(resolve(root,'mirror-plan.html')) &&
+    readFileSync(resolve(root,'mirror-plan.html'),'utf8').includes('janet-public-artifact')) {
+  for (const file of ['scripts/film-strip.js','styles/edition-surface.css',`data/${latest}/preview.webp`]) requireFile(file);
+  const titles = readJson('data/archive-search.json');
+  const coverage = readJson('data/source-coverage.json');
+  if (titles?.latest !== latest || titles?.search?.[latest]?.length !== 17 ||
+      editions.some(e => !Array.isArray(titles?.search?.[e.edition_id]))) issues.push('archive_search_incomplete');
+  if (coverage?.latest !== latest || !coverage?.issues?.includes(latest) || !coverage?.coverage?.length)
+    issues.push('source_coverage_stale');
+}
 if (!Array.isArray(manifest) || !manifest.length) issues.push('manifest_empty');
 if (!latest || latest !== manifest[0]) issues.push(`latest_pointer_mismatch:${latest}:${manifest[0] || ''}`);
 if (new Set(manifest).size !== manifest.length) issues.push('manifest_duplicates');

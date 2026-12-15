@@ -1,0 +1,88 @@
+/* Shared issue and portfolio layouts, after the poster theme. */
+html[data-janet-design] .issue-strip {
+  display:flex; align-items:center; gap:16px; width:fit-content; max-width:100%;
+  margin:24px 0 30px; text-decoration:none; color:#faf6ea;
+}
+.issue-strip img { width:clamp(112px,11vw,172px); aspect-ratio:2.15; object-fit:cover; border:1px solid #fff3; }
+.issue-strip small { display:block; font:12px/1.5 var(--font-mono,monospace); color:#93dbb7; letter-spacing:.04em; }
+.issue-strip strong { display:block; font-size:clamp(17px,1.6vw,24px); font-weight:550; margin-top:4px; line-height:1.35; }
+.issue-strip:hover strong { text-decoration:underline; text-underline-offset:5px; }
+html[data-janet-design] .news-archive-hero.masthead {
+  min-height:0; padding-block:clamp(52px,6vw,90px) 48px;
+}
+html[data-janet-design] .news-archive-hero.masthead h1 { font-size:clamp(35px,6vw,86px); line-height:1.12; }
+html[data-janet-design] .news-archive-hero + .ticker-wrap { display:none; }
+html[data-janet-design] .latest-edition[data-theme] { padding-top:32px; }
+html[data-janet-design] .works-page .works-page-hero {
+  min-height:0; padding:clamp(72px,7vw,118px) 0 clamp(32px,5vw,78px);
+}
+.reel-layout { display:grid; grid-template-columns: minmax(0,.78fr) minmax(0,1.22fr); gap:5%; align-items:center; }
+html[data-janet-design] .works-page .works-page-hero h1 { font-size:clamp(35px,4.8vw,80px); line-height:1.2; margin:16px 0; }
+html[data-janet-design] .works-page .works-page-hero p {
+  margin:0; max-width:22em; font-size:clamp(16px,1.36vw,21px); line-height:1.8; color:#d6dfd8;
+}
+html[data-janet-design] .works-page .works-filter-bar { margin-bottom:34px; }
+.reel-frame { display:block; position:relative; aspect-ratio:16/9; background:#0c211b; overflow:hidden; }
+.reel-frame img { width:100%; height:100%; object-fit:cover; }
+.reel-frame span {
+  position:absolute; inset:auto 0 0; padding:55px 5% 4%; color:#fcf9ef;
+  background:linear-gradient(transparent,#030d0ae6); font-size:clamp(15px,1.5vw,22px); font-weight:550;
+}
+.reel-frame:hover span { text-decoration:underline; text-underline-offset:5px; }
+.reel-tabs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin-top:12px; }
+.reel-tabs button {
+  color:#c0ccc5; min-height:44px; line-height:1.4; font-family:inherit; font-size:14px;
+  background:transparent; cursor:pointer; border:none; border-top:2px solid #ffffff35; padding:7px 0;
+}
+.reel-tabs button[aria-pressed=true], .reel-tabs button:hover { color:#87f3be; border-color:currentColor; }
+:is(.reel-frame,.issue-strip,.reel-tabs button,.frame-wipe input):focus-visible { outline:3px solid #91f8ce; outline-offset:2px; }
+html[data-janet-design] .mirror-observatory-hero .mirror-observatory-hero__inner { min-height:0; gap:4vw; padding-block:clamp(46px,7vw,105px); }
+html[data-janet-design] .mirror-observatory-copy .mirror-hero-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+html[data-janet-design] .mirror-observatory-copy .mirror-hero-actions a { min-height:44px; padding:10px 5px; font-size:14px; justify-content:center; }
+html[data-janet-design] .mirror-observatory-copy .mirror-hero-actions a:nth-child(n+3) { border:0; color:#b8d2c6; text-decoration:underline; text-underline-offset:5px; }
+html[data-janet-design] .mirror-triptych.comparing { display:block; transform:none; aspect-ratio:auto; box-shadow:none; min-width:0; }
+.frame-wipe { position:relative; aspect-ratio:1440/612; background:#06100d; }
+html[data-janet-design] .frame-wipe figure { position:absolute; inset:0; border:none; }
+html[data-janet-design] .frame-wipe figure:nth-child(2) { clip-path:inset(0 calc(100% - var(--split)) 0 0); }
+html[data-janet-design] .frame-wipe figure:hover img { transform:none; }
+html[data-janet-design] .frame-wipe figure figcaption {
+  left:10px; bottom:10px; right:auto; padding:5px 9px; color:white; background:#091a14ce; font:12px/1.5 monospace;
+}
+html[data-janet-design] .frame-wipe figure:first-child figcaption { right:10px; left:auto; }
+.frame-wipe input { position:absolute; width:100%; height:100%; inset:0; margin:0; opacity:0; cursor:ew-resize; touch-action:pan-y; }
+.frame-wipe:focus-within { outline:2px solid #7debb9; outline-offset:3px; }
+.frame-wipe::after,.frame-wipe::before { position:absolute; left:var(--split); z-index:2; pointer-events:none; }
+.frame-wipe::after { content:"↔"; top:50%; transform:translate(-50%,-50%); width:34px; text-align:center; font:20px/34px sans-serif; color:#123126; background:#e6fff1; border-radius:50%; }
+.frame-wipe::before { content:""; width:2px; background:#e6fff1; top:0; bottom:0; }
+@media (min-width:950px) {
+  html[data-janet-design] .news-archive-hero .issue-strip img { position:absolute; width:38%; height:auto; right:5%; top:50%; transform:translateY(-50%); aspect-ratio:7/3; }
+  html[data-janet-design] .news-archive-hero.masthead h1 { font-size:clamp(42px,4.7vw,76px); }
+  .news-archive-hero .issue-strip span { max-width:40vw; }
+}
+@media (max-width:900px) {
+  .reel-layout { grid-template-columns:1fr; gap:24px; }
+  html[data-janet-design] .works-page .works-page-hero { padding:54px 0 22px; }
+  html[data-janet-design] .works-page .works-page-hero p { max-width:36em; }
+  html[data-janet-design] .mirror-observatory-hero .mirror-observatory-hero__inner { gap:22px; padding-block:44px 24px; }
+  html[data-janet-design] .mirror-observatory-copy .mirror-hero-actions { margin-top:18px; gap:4px; }
+  html[data-janet-design] .mirror-observatory-copy p { font-size:16px; line-height:1.7; }
+}
+@media (max-width:640px) {
+  html[data-janet-design] .issue-strip { gap:12px; margin:16px 0 22px; }
+  .issue-strip img { width:31%; max-width:136px; aspect-ratio:1.85; }
+  .issue-strip small { font-size:11px; }
+  .issue-strip strong { font-size:16px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  html[data-janet-design] .news-archive-hero.masthead { padding-block:42px 28px; }
+  html[data-janet-design] .mirror-observatory-copy .mirror-hero-actions a { font-size:13px; }
+}
+#coverage { border-block:1px solid var(--line); margin:24px 0; padding:16px 0; }
+#coverage summary, .candidate summary { font-weight:600; cursor:pointer; line-height:1.65; }
+#coverage ol { list-style:none; padding:0; max-height:360px; overflow:auto; }
+#coverage li { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; border-bottom:1px solid var(--line); padding:10px 0; font-size:14px; overflow-wrap:anywhere; }
+.candidate details { margin-top:12px; font-size:14px; }
+.candidate details a { display:block; margin:12px 0; }
+.reel-tabs button { border-radius:0; }
+html[data-janet-design] .mirror-observatory-copy .mirror-hero-actions a { text-align:center; }
+.works-page-hero::before { pointer-events:none; }
+.reel-layout { position:relative; z-index:1; }
+html[data-janet-design] .signal-hero .issue-strip { pointer-events:auto; }

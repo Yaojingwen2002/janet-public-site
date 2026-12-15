@@ -52,6 +52,13 @@ node "$ROOT/scripts/prune-news-image-copies.mjs" "$OUTPUT"
 find "$OUTPUT" -name '._*' -delete
 find "$OUTPUT" -name '.DS_Store' -delete
 
+# Standalone dependency lock. Only generated archive copies are compressed.
+media="$(mktemp -d)"
+cp "$ROOT/.github/scripts/archive-media/"{compact.mjs,package.json,package-lock.json} "$media/"
+trap 'rm -rf -- "$media"' EXIT
+npm ci --prefix "$media" --no-audit --no-fund --ignore-scripts --prefer-offline
+node "$media/compact.mjs" "$OUTPUT"
+
 file_count="$(find "$OUTPUT" -type f | wc -l | tr -d ' ')"
 size_kb="$(du -sk "$OUTPUT" | awk '{print $1}')"
 if (( size_kb > 900000 )); then

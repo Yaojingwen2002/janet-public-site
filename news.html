@@ -38,6 +38,7 @@
   <link rel="stylesheet" href="styles/briefing-audio.css?v=20261105">
   <link rel="stylesheet" href="styles/potato-center-v4.css?v=20260908">
 
+  <link rel="stylesheet" href="styles/edition-surface.css?v=1215">
 </head>
 <body data-audio-policy="ambient" data-material-scene="editorial">
   <div class="bg-ambient"></div>
@@ -77,7 +78,9 @@
           <span class="live">晨报归档</span>
         </div>
         <h1 data-reveal="words">快车箱 Archive</h1>
-        <p class="masthead-sub rv-fade rv-d1">每天过滤 AI 噪音，留下可追踪的信号。这里是所有期刊的完整归档。</p>
+        <a href="#latest-edition" class="issue-strip" data-edition-strip>
+          <span><small>JANET 快车箱 · 最新一期</small><strong>浏览最新晨报</strong></span>
+        </a>
         <nav class="archive-shortcuts" aria-label="晨报快捷入口">
           <a href="#latest-edition" data-latest-link>读最新晨报</a>
           <a href="#archive-filters">检索往期</a>
@@ -117,7 +120,7 @@
           <label class="toolbar-search">
             <span class="sr-only">搜索</span>
             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="m13 13 4 4" stroke-linecap="round"/></svg>
-            <input id="news-search" type="search" placeholder="搜索期刊标题、来源或摘要">
+            <input id="news-search" type="search" placeholder="搜索新闻标题、期刊、来源或摘要">
           </label>
           <div class="toolbar-sep" aria-hidden="true"></div>
           <div class="toolbar-filters">
@@ -164,10 +167,10 @@
   <script src="scripts/supabase-config.js"></script>
   <script src="scripts/auth.js"></script>
   <script src="scripts/potato-center.js?v=20260908"></script>
-  <script src="scripts/briefing-status.js?v=20261213"></script>
-  <script src="scripts/news-archive.js"></script>
+  <script src="scripts/briefing-status.js?v=20261215"></script>
+  <script src="scripts/news-archive.js?v=20261215"></script>
 
-  <script src="scripts/briefing-audio.js?v=20261105" defer></script>
+  <script src="scripts/briefing-audio.js?v=20261215" defer></script>
   <script src="scripts/comments.js"></script>
   <script src="scripts/reactions.js"></script>
   <script src="scripts/nav.js?v=potato-roll-20260617"></script>

@@ -38,13 +38,19 @@
     if (categoryEl) categoryEl.innerHTML = option('all', '全部分类') + index.categories.map((category) => option(category, categoryLabel(category))).join('');
   }
 
+  function matchedStory(edition) {
+    const query = state.query.trim().toLowerCase();
+    return query && state.search?.[edition.edition_id]?.find(([title,source]) =>
+      [title,source].join(' ').toLowerCase().includes(query));
+  }
+
   function editionMatches(edition) {
     const q = state.query.trim().toLowerCase();
     if (state.date !== 'all' && edition.date !== state.date) return false;
     if (state.source !== 'all' && !(edition.top_sources || []).includes(state.source)) return false;
     if (state.category !== 'all' && !(edition.top_categories || []).includes(state.category)) return false;
     if (!q) return true;
-    return [
+    return !!matchedStory(edition) || [
       edition.title,
       edition.summary,
       edition.date,
@@ -104,7 +110,8 @@
     const year = edition.date ? edition.date.slice(0, 4) : '----';
     const signalCount = edition.edition_items_count || edition.signal_count || 0;
     const sourceCount = (edition.top_sources || []).length;
-    const summary = edition.summary || edition.lead_story?.title || '';
+    const match = !featured && matchedStory(edition);
+    const summary = match ? match.filter(Boolean).join(' · ') : edition.summary || edition.lead_story?.title || '';
     const url = edition.url || '#';
 
     if (featured) {
@@ -128,7 +135,7 @@
             ${editionEngagement(edition, false)}
           </div>
           <div class="le-panel" data-issue="${escapeHtml(edition.date)}">
-            ${/^\d{4}-\d{2}-\d{2}$/.test(edition.date) ? `<img class="news-cover-preview" src="data/${escapeHtml(edition.date)}/cover.png" alt="本期晨报封面" loading="lazy">` : ''}
+            ${/^\d{4}-\d{2}-\d{2}$/.test(edition.date) ? `<img class="news-cover-preview" src="data/${escapeHtml(edition.edition_id)}/preview.webp" alt="本期晨报封面" loading="lazy">` : ''}
             <div class="le-panel-tag">Latest</div>
             <div class="le-panel-num">${escapeHtml(signalCount)}<span>条精选</span></div>
           </div>
@@ -248,6 +255,11 @@
       renderLatest(state.index);
       bindFilters();
       renderList(false);
+      loadJson('data/archive-search.json').then(data => {
+        if (data.latest !== state.index.latest_edition_id) return;
+        state.search = data.search;
+        if (state.query) renderList();
+      }).catch(() => { document.getElementById('news-search').placeholder = '搜索期刊、来源或摘要'; });
       document.dispatchEvent(new CustomEvent('janet:content-rendered'));
     } catch (error) {
       const list = document.getElementById('news-archive-list');

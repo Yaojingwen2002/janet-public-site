@@ -51,6 +51,68 @@
       } else if (error.name !== 'AbortError') status('error', '音频加载失败，请点击重试');
     }
   }
+  // Pair using both the headline and canonical source. A stale chapter must
+  // never start a different story or attach the wrong image attribution.
+  const chapterButtons = new Map();
+  function linkStories(contentUrl) {
+    if (!mount.dataset.contentUrl) return;
+    const matches = [];
+    for (const source of document.querySelectorAll('.item-meta a[href]')) {
+      const meta = source.parentElement;
+      const headline = meta.previousElementSibling?.textContent.trim();
+      const index = manifest.chapters.findIndex(entry => entry.title === headline &&
+        entry.source_url && new URL(entry.source_url, contentUrl).href === source.href);
+      if (index < 0 || chapterButtons.has(index)) continue;
+      const chapter = manifest.chapters[index];
+      const tools = document.createElement('span');
+      tools.className = 'story-tools';
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = '▶ 听这条 · ' + clock(chapter.duration);
+      button.setAttribute('aria-label','收听或暂停 · ' + headline);
+      button.onclick = () => {
+        if (button.getAttribute('aria-pressed') === 'true') {
+          userPaused = true;
+          audio.pause();
+          return;
+        }
+        if (audio.error) audio.load();
+        restored = true;
+        const active = manifest.chapters.findLastIndex(x=>audio.currentTime>=x.start);
+        if (active !== index || audio.ended) audio.currentTime = chapter.start;
+        play(true);
+      };
+      tools.append(button);
+      meta.append(tools);
+      chapterButtons.set(index,button);
+      matches.push({chapter,tools});
+    }
+    const reflect = () => {
+      const index = manifest.chapters.findLastIndex(x=>audio.currentTime>=x.start);
+      for (const [i,button] of chapterButtons) {
+        const on = !audio.paused && index === i;
+        if (button.getAttribute('aria-pressed') === String(on)) continue;
+        button.setAttribute('aria-pressed',String(on));
+        button.textContent = on ? 'Ⅱ 暂停播报' : '▶ 听这条 · ' + clock(manifest.chapters[i].duration);
+      }
+    };
+    for (const event of ['play','pause','timeupdate','ended','seeked']) audio.addEventListener(event,reflect);
+    reflect();
+    json(contentUrl).then(content => {
+      if (content.date !== manifest.date) return;
+      for (const {chapter,tools} of matches) {
+        const item = content.sections?.[chapter.section]?.items?.[chapter.item_index];
+        if (item?.title !== chapter.title || item.url !== chapter.source_url ||
+          !/^https?:[/][/]/i.test(item.image_source_url || '')) continue;
+        const link = document.createElement('a');
+        link.href = item.image_source_url;
+        link.textContent = '配图来源 ↗';
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        tools.append(link);
+      }
+    }).catch(() => {}); // The original article link still works offline.
+  }
   function update() {
     const time = audio.currentTime || 0;
     const duration = Number.isFinite(audio.duration) ? audio.duration : manifest.duration;
@@ -142,6 +204,7 @@
       document.addEventListener('visibilitychange', () => { if (!document.hidden && hiddenStart && !userPaused) { hiddenStart = false; play(); } });
       window.addEventListener('pagehide', () => { save(); release(); channel?.close(); });
       window.addEventListener('pageshow', event => { if (event.persisted) location.reload(); });
+      linkStories(contentUrl);
       if (userPaused) status('paused', '已保留上次收听位置，点击继续'); else play();
     } catch (_error) {
       mount.innerHTML = '<p class="briefing-audio-loading">本期语音暂未就绪，您可继续阅读正文。<button type="button" data-voice-retry>重试加载</button></p>';

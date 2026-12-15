@@ -41,6 +41,18 @@
       link.textContent = '读 ' + date.slice(5).replace('-', '/') + ' 晨报';
       link.setAttribute('aria-label', '阅读 ' + date + ' 晨报 · ' + edition.title);
     });
+    const strip = document.querySelector('[data-edition-strip]');
+    if (strip) {
+      strip.href = edition.url;
+      strip.querySelector('small').textContent = date + '  /  ' + edition.edition_items_count + ' 条新闻';
+      strip.querySelector('strong').textContent = edition.title;
+      const image = document.createElement('img');
+      image.alt = '';
+      image.fetchPriority = 'high';
+      image.addEventListener('error', () => image.remove());
+      image.src = edition.url.replace('output.html','preview.webp');
+      strip.prepend(image);
+    }
     const delayed = date < day;
     banner.classList.toggle('is-delayed', delayed);
     const copy = document.createElement('span');

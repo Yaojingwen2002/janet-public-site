@@ -141,6 +141,39 @@
         return figure;
       });
       triptych.replaceChildren(...tiles);
+      if (tiles.length < 2) return;
+      const canvas = document.createElement('div');
+      canvas.className = 'frame-wipe';
+      const slider = document.createElement('input');
+      slider.type = 'range';
+      slider.min = '0';
+      slider.max = '100';
+      slider.value = '50';
+      slider.setAttribute('aria-label', '调整左右画面的分界线');
+      const controls = document.createElement('div');
+      controls.className = 'reel-tabs';
+      const pairs = tiles.length === 3 ? [[0,1],[0,2],[1,2]] : [[0,1]];
+      function adjust() {
+        canvas.style.setProperty('--split', slider.value + '%');
+        slider.setAttribute('aria-valuetext', '左图 ' + slider.value + '%');
+      }
+      function setPair(left, right, button) {
+        canvas.replaceChildren(tiles[right], tiles[left], slider);
+        slider.value = '50';
+        adjust();
+        for (const key of controls.children) key.setAttribute('aria-pressed', String(key === button));
+      }
+      for (const [left,right] of pairs) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = [left,right].map(i=>images[i].id || String.fromCharCode(65+i)).join(' / ');
+        button.setAttribute('aria-label', [images[left].label,images[right].label].join(' 对照 '));
+        button.onclick = () => setPair(left,right,button);
+        controls.append(button);
+      }
+      triptych.classList.add('comparing');
+      triptych.replaceChildren(canvas, controls);
+      setPair(0,1,controls.firstElementChild);
     });
   }
 

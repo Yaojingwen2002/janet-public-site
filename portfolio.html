@@ -34,6 +34,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
 
+  <link rel="stylesheet" href="styles/edition-surface.css?v=1215">
 </head>
 <body data-audio-policy="media" data-material-scene="archive">
 
@@ -67,12 +68,25 @@
 
   <main class="works-page">
     <section class="works-page-hero" data-theme="hero">
-      <div class="container">
-        <span class="section-kicker">创作档案库</span>
+      <div class="container reel-layout">
+        <div>
+        <span class="section-kicker">JANET / 创作档案</span>
         <h1 data-reveal="words">Janet 作品库</h1>
         <p class="rv-fade" data-reveal="fade">
-          从成片回看 Janet 的创作过程，翻阅角色设定、分镜、提示词和剪辑记录。
+          从一帧画面走进片场。看成片，也看角色、分镜与剪辑如何一步步成形。
         </p>
+        </div>
+        <div class="reel">
+          <a class="reel-frame" href="standard-answer.html">
+            <img width="1600" height="900" fetchpriority="high" src="assets/works/standard-answer/poster.jpg" alt="">
+            <span aria-live="polite">标准答案 · 故事版音乐 MV ↗</span>
+          </a>
+          <div class="reel-tabs" aria-label="切换精选作品" role="group">
+            <button type="button" aria-pressed="true" data-key="standard-answer" data-poster="assets/works/standard-answer/poster.jpg" data-kind="故事版音乐 MV">标准答案</button>
+            <button type="button" aria-pressed="false" data-key="quiet-heat" data-poster="assets/works/quiet-heat/poster.jpg" data-kind="视觉舞蹈 MV">Quiet Heat</button>
+            <button type="button" aria-pressed="false" data-key="marvel-ten" data-poster="assets/works/marvel-ten/images/hero-goodman-office.jpg" data-kind="人物影像">漫威十人</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -118,5 +132,6 @@
 <script src="scripts/janet-motion.js?v=20260908"></script>
 <script src="scripts/editorial-motion.js?v=20260908"></script>
 <script src="scripts/signal-cursor.js?v=20260908"></script>
+  <script src="scripts/film-strip.js"></script>
 </body>
 </html>

@@ -41,3 +41,8 @@
     padding: 11px 15px;
   }
 }
+.item-meta .story-tools { display:flex; flex-wrap:wrap; align-items:center; gap:14px; margin:10px 0 4px; font:500 13px/1.5 system-ui,sans-serif; }
+.item-meta .story-tools button { font:inherit; border:1px solid #31795c66; background:#e6f5ec; color:#164633; padding:6px 12px; min-height:40px; border-radius:4px; cursor:pointer; }
+.item-meta .story-tools button[aria-pressed=true] { background:#14553a; color:#fff; }
+.item-meta .story-tools a { color:inherit; text-decoration:underline; text-underline-offset:4px; }
+.item-meta .story-tools :focus-visible { outline:3px solid #37b67d; outline-offset:3px; }

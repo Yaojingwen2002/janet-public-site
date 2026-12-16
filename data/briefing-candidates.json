@@ -2,7 +2,7 @@
   "schema_version": 1,
   "date": "2026-12-16",
   "timezone": "Asia/Taipei",
-  "generated_at": "2026-12-15T19:27:22.471Z",
+  "generated_at": "2026-12-16T10:19:05.896Z",
   "window": {
     "start": "2026-12-15T00:01:00.000Z",
     "end": "2026-12-16T00:00:00.000Z"
@@ -12,58 +12,58 @@
     {
       "id": "openai",
       "status": "ok",
-      "raw_count": 4,
-      "count": 4,
-      "checked_at": "2026-12-15T19:27:21.379Z"
+      "raw_count": 5,
+      "count": 5,
+      "checked_at": "2026-12-16T10:19:04.742Z"
     },
     {
       "id": "hf-blog",
       "status": "ok",
       "raw_count": 3,
       "count": 3,
-      "checked_at": "2026-12-15T19:27:21.387Z"
+      "checked_at": "2026-12-16T10:19:04.751Z"
     },
     {
       "id": "github-blog",
       "status": "ok",
       "raw_count": 1,
       "count": 1,
-      "checked_at": "2026-12-15T19:27:21.443Z"
+      "checked_at": "2026-12-16T10:19:04.782Z"
     },
     {
       "id": "google",
       "status": "ok",
       "raw_count": 4,
       "count": 4,
-      "checked_at": "2026-12-15T19:27:21.540Z"
+      "checked_at": "2026-12-16T10:19:04.840Z"
     },
     {
       "id": "transformers",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-15T19:27:21.886Z"
-    },
-    {
-      "id": "claude-code",
-      "status": "ok",
-      "raw_count": 0,
-      "count": 0,
-      "checked_at": "2026-12-15T19:27:21.949Z"
+      "checked_at": "2026-12-16T10:19:05.325Z"
     },
     {
       "id": "ollama",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-15T19:27:21.952Z"
+      "checked_at": "2026-12-16T10:19:05.363Z"
     },
     {
       "id": "langfuse",
       "status": "ok",
       "raw_count": 1,
       "count": 1,
-      "checked_at": "2026-12-15T19:27:21.965Z"
+      "checked_at": "2026-12-16T10:19:05.370Z"
+    },
+    {
+      "id": "claude-code",
+      "status": "ok",
+      "raw_count": 1,
+      "count": 1,
+      "checked_at": "2026-12-16T10:19:05.452Z"
     },
     {
       "id": "anthropic",
@@ -138,26 +138,58 @@
     {
       "id": "n8n",
       "status": "ok",
-      "raw_count": 6,
-      "count": 5,
-      "checked_at": "2026-12-15T19:27:22.248Z"
+      "raw_count": 3,
+      "count": 3,
+      "checked_at": "2026-12-16T10:19:05.681Z"
     },
     {
       "id": "litellm",
       "status": "ok",
       "raw_count": 2,
       "count": 2,
-      "checked_at": "2026-12-15T19:27:22.289Z"
+      "checked_at": "2026-12-16T10:19:05.750Z"
     },
     {
       "id": "windmill",
       "status": "ok",
       "raw_count": 2,
       "count": 2,
-      "checked_at": "2026-12-15T19:27:22.471Z"
+      "checked_at": "2026-12-16T10:19:05.896Z"
     }
   ],
   "candidates": [
+    {
+      "id": "b9e09e746230010f",
+      "event_key": "https://openai.com/business/customer-stories/deutsche-telekom-iaw",
+      "title": "How Deutsche Telekom turns conversation into connection",
+      "url": "https://openai.com/business/customer-stories/deutsche-telekom-iaw",
+      "published_at": "2026-12-16T00:00:00.000Z",
+      "published_raw": "Wed, 16 Dec 2026 00:00:00 GMT",
+      "time_status": "needs_time_review",
+      "source_id": "openai",
+      "source": "OpenAI",
+      "channel": "官方发布",
+      "tier": "primary",
+      "summary": "Discover how Deutsche Telekom uses OpenAI models and Codex to build real-time AI translation into phone calls, breaking language barriers and accelerating innovation.",
+      "review_status": "unreviewed",
+      "also_seen_in": []
+    },
+    {
+      "id": "41881323f9c13078",
+      "event_key": "anthropics/claude-code@v2.1.348",
+      "title": "Claude Code v2.1.348",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.348",
+      "published_at": "2026-12-15T20:07:02.000Z",
+      "published_raw": "2026-12-15T20:07:02Z",
+      "time_status": "in_window",
+      "source_id": "claude-code",
+      "source": "Claude Code",
+      "channel": "开源与版本",
+      "tier": "primary",
+      "summary": "## What's changed - Added `attachments` to the input of `UserPromptSubmit` hooks: the images and documents sent with the prompt, with a file path for each image - Added keys to select text and open links in fullscreen mode: `Shift+Left` at an empty prompt shows a cursor to select from, and `Ctrl+]` opens the link under it - Added `CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP`: with it set, `claude -p` restores a damaged `~/.claude.json` from its newest good backup instead of exiting - Added a warning on stderr when `claude -p` continues although a managed hook couldn't run, timed out or returned invalid JSON (on Windows, only with text output in a terminal) - Added a note field to permission promp",
+      "review_status": "unreviewed",
+      "also_seen_in": []
+    },
     {
       "id": "be4166f6ed273b79",
       "event_key": "windmill-labs/windmill@1.910.0",
@@ -191,22 +223,6 @@
       "also_seen_in": []
     },
     {
-      "id": "4e15380ee7ce05b5",
-      "event_key": "https://openai.com/index/the-judgement-bubble",
-      "title": "The judgement bubble",
-      "url": "https://openai.com/index/the-judgement-bubble",
-      "published_at": "2026-12-15T18:00:00.000Z",
-      "published_raw": "Tue, 15 Dec 2026 18:00:00 GMT",
-      "time_status": "in_window",
-      "source_id": "openai",
-      "source": "OpenAI",
-      "channel": "官方发布",
-      "tier": "primary",
-      "summary": "Hemanth Asirvatham and Elliott Mokski explore why the cost of taking advice leaves room for human judgement, even with superintelligent AI.",
-      "review_status": "unreviewed",
-      "also_seen_in": []
-    },
-    {
       "id": "e86aae62215a24bc",
       "event_key": "https://openai.com/index/dynamic-weird-machine-programming",
       "title": "Dynamic Weird Machine Programming",
@@ -219,6 +235,22 @@
       "channel": "官方发布",
       "tier": "primary",
       "summary": "OpenAI used GPT-6 Cyber and dynamic weird machine programming to assess an NGINX HTTP/2 vulnerability. Some flaws may be more reliably exploitable than previously thought.",
+      "review_status": "unreviewed",
+      "also_seen_in": []
+    },
+    {
+      "id": "4e15380ee7ce05b5",
+      "event_key": "https://openai.com/index/the-judgement-bubble",
+      "title": "The judgement bubble",
+      "url": "https://openai.com/index/the-judgement-bubble",
+      "published_at": "2026-12-15T18:00:00.000Z",
+      "published_raw": "Tue, 15 Dec 2026 18:00:00 GMT",
+      "time_status": "in_window",
+      "source_id": "openai",
+      "source": "OpenAI",
+      "channel": "官方发布",
+      "tier": "primary",
+      "summary": "Hemanth Asirvatham and Elliott Mokski explore why the cost of taking advice leaves room for human judgement, even with superintelligent AI.",
       "review_status": "unreviewed",
       "also_seen_in": []
     },
@@ -351,22 +383,6 @@
       "also_seen_in": []
     },
     {
-      "id": "593eada73df732d1",
-      "event_key": "n8n-io/n8n@3.6.4",
-      "title": "n8n stable",
-      "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.6.4",
-      "published_at": "2026-12-15T09:05:01.000Z",
-      "published_raw": "2026-12-15T09:05:01Z",
-      "time_status": "in_window",
-      "source_id": "n8n",
-      "source": "n8n",
-      "channel": "开源与版本",
-      "tier": "primary",
-      "summary": "## [3.6.4](https://github.com/n8n-io/n8n/compare/n8n@3.6.3...n8n@3.6.4) (2026-12-14) ### Bug Fixes * **ai-builder:** Let the Assistant continue after the user connects an MCP server ([#47521](https://github.com/n8n-io/n8n/issues/47521)) ([cea6d72](https://github.com/n8n-io/n8n/commit/cea6d72e0cf69d410453b45c1dbe67b6a6b3fda2)) * **ai-builder:** Use the agents runtime by default for new Assistant chats ([#47526](https://github.com/n8n-io/n8n/issues/47526)) ([23c1ec6](https://github.com/n8n-io/n8n/commit/23c1ec6069e460fed999046f8b4667cdd979606b)) * **core:** Reject HTTP 200 OAuth2 token responses containing error ([#47468](https://github.com/n8n-io/n8n/issues/47468)) ([b8dbf11](https://github.c",
-      "review_status": "unreviewed",
-      "also_seen_in": []
-    },
-    {
       "id": "d0f180227ab6b615",
       "event_key": "n8n-io/n8n@1.123.109",
       "title": "n8n n8n@1.123.109",
@@ -379,22 +395,6 @@
       "channel": "开源与版本",
       "tier": "primary",
       "summary": "## [1.123.109](https://github.com/n8n-io/n8n/compare/n8n@1.123.108...n8n@1.123.109) (2026-12-15)",
-      "review_status": "unreviewed",
-      "also_seen_in": []
-    },
-    {
-      "id": "f195a5e647d31823",
-      "event_key": "n8n-io/n8n@beta",
-      "title": "n8n beta",
-      "url": "https://github.com/n8n-io/n8n/releases/tag/beta",
-      "published_at": "2026-12-15T09:01:40.000Z",
-      "published_raw": "2026-12-15T09:01:40Z",
-      "time_status": "in_window",
-      "source_id": "n8n",
-      "source": "n8n",
-      "channel": "开源与版本",
-      "tier": "primary",
-      "summary": "# [3.7.0](https://github.com/n8n-io/n8n/compare/n8n@3.6.0...n8n@3.7.0) (2026-12-15) ### Bug Fixes * **AI Agent Node:** Add up ai.agent tracing counts across tool rounds ([#47236](https://github.com/n8n-io/n8n/issues/47236)) ([ba6a07b](https://github.com/n8n-io/n8n/commit/ba6a07befd3ccd9f271169f07db03f1052a6da9f)) * **ai-builder:** Let the Assistant continue after the user connects an MCP server ([#47473](https://github.com/n8n-io/n8n/issues/47473)) ([d67a2ac](https://github.com/n8n-io/n8n/commit/d67a2acdf2abc0e7de6b7af73b1681d92f58313f)) * **ai-builder:** Show the Assistant thread title in the browser page title ([#46724](https://github.com/n8n-io/n8n/issues/46724)) ([2950e88](https://github",
       "review_status": "unreviewed",
       "also_seen_in": []
     },
@@ -415,12 +415,12 @@
       "also_seen_in": []
     },
     {
-      "id": "8f7a93925ce343d5",
+      "id": "f0d20ab956ace786",
       "event_key": "n8n-io/n8n@2.50.12",
-      "title": "n8n v2",
-      "url": "https://github.com/n8n-io/n8n/releases/tag/v2",
-      "published_at": "2026-12-15T08:37:20.000Z",
-      "published_raw": "2026-12-15T08:37:20Z",
+      "title": "n8n n8n@2.50.12",
+      "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%402.50.12",
+      "published_at": "2026-12-15T08:37:18.000Z",
+      "published_raw": "2026-12-15T08:37:18Z",
       "time_status": "in_window",
       "source_id": "n8n",
       "source": "n8n",

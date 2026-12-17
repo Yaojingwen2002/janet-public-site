@@ -2,7 +2,7 @@
   "schema_version": 1,
   "date": "2026-12-17",
   "timezone": "Asia/Taipei",
-  "generated_at": "2026-12-17T03:33:46.840Z",
+  "generated_at": "2026-12-17T05:40:23.436Z",
   "window": {
     "start": "2026-12-16T00:01:00.000Z",
     "end": "2026-12-17T00:00:00.000Z"
@@ -10,60 +10,60 @@
   "policy": "采集只生成线索。入选前核验原文、发布时间、事件重复、数字、图片与开放范围；不会自动凑满17条或发布。",
   "source_results": [
     {
-      "id": "github-blog",
+      "id": "openai",
       "status": "ok",
-      "raw_count": 1,
-      "count": 1,
-      "checked_at": "2026-12-17T03:33:46.009Z"
+      "raw_count": 2,
+      "count": 2,
+      "checked_at": "2026-12-17T05:40:22.432Z"
     },
     {
       "id": "hf-blog",
       "status": "ok",
       "raw_count": 1,
       "count": 1,
-      "checked_at": "2026-12-17T03:33:46.013Z"
-    },
-    {
-      "id": "openai",
-      "status": "ok",
-      "raw_count": 2,
-      "count": 2,
-      "checked_at": "2026-12-17T03:33:46.156Z"
+      "checked_at": "2026-12-17T05:40:22.437Z"
     },
     {
       "id": "google",
       "status": "ok",
       "raw_count": 1,
       "count": 1,
-      "checked_at": "2026-12-17T03:33:46.159Z"
+      "checked_at": "2026-12-17T05:40:22.498Z"
     },
     {
-      "id": "claude-code",
+      "id": "github-blog",
       "status": "ok",
-      "raw_count": 3,
-      "count": 3,
-      "checked_at": "2026-12-17T03:33:46.376Z"
+      "raw_count": 1,
+      "count": 1,
+      "checked_at": "2026-12-17T05:40:22.503Z"
     },
     {
       "id": "langfuse",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-17T03:33:46.445Z"
+      "checked_at": "2026-12-17T05:40:22.943Z"
+    },
+    {
+      "id": "claude-code",
+      "status": "ok",
+      "raw_count": 3,
+      "count": 3,
+      "checked_at": "2026-12-17T05:40:22.946Z"
     },
     {
       "id": "transformers",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-17T03:33:46.464Z"
+      "checked_at": "2026-12-17T05:40:22.964Z"
     },
     {
-      "id": "n8n",
+      "id": "ollama",
       "status": "ok",
-      "raw_count": 8,
-      "count": 5,
-      "checked_at": "2026-12-17T03:33:46.626Z"
+      "raw_count": 0,
+      "count": 0,
+      "checked_at": "2026-12-17T05:40:23.024Z"
     },
     {
       "id": "anthropic",
@@ -136,25 +136,25 @@
       "count": 0
     },
     {
-      "id": "ollama",
+      "id": "n8n",
       "status": "ok",
-      "raw_count": 0,
-      "count": 0,
-      "checked_at": "2026-12-17T03:33:46.673Z"
+      "raw_count": 8,
+      "count": 5,
+      "checked_at": "2026-12-17T05:40:23.245Z"
     },
     {
       "id": "litellm",
       "status": "ok",
       "raw_count": 3,
       "count": 3,
-      "checked_at": "2026-12-17T03:33:46.728Z"
+      "checked_at": "2026-12-17T05:40:23.325Z"
     },
     {
       "id": "windmill",
       "status": "ok",
       "raw_count": 2,
       "count": 2,
-      "checked_at": "2026-12-17T03:33:46.840Z"
+      "checked_at": "2026-12-17T05:40:23.436Z"
     }
   ],
   "candidates": [
@@ -250,7 +250,7 @@
       "source": "LiteLLM",
       "channel": "开源与版本",
       "tier": "primary",
-      "summary": "## Verify this release ```bash cosign verify \\ --certificate-identity https://github.com/BerriAI/project-releaser/.github/workflows/release.yml@refs/heads/main \\ --certificate-oidc-issuer https://token.actions.githubusercontent.com \\ ghcr.io/berriai/litellm:v1.114.0 ``` Same command for the `docker.io/litellm/litellm` image ## What's new in 1.114.0 660 PRs. 84 added, 270 fixed, 44 changed, 23 improved, 2 removed. 9 need action ### Action required - **Cost tracking and pricing:** Call the previous model by its own name if `gpt-sol-latest` or `gpt-astra-latest` must keep its old version (#56158) - **Messages API:** Set a default effort to keep `medium`, since adaptive thinking with no effort n",
+      "summary": "## Verify this release ```bash cosign verify \\ --certificate-identity https://github.com/BerriAI/project-releaser/.github/workflows/release.yml@refs/heads/main \\ --certificate-oidc-issuer https://token.actions.githubusercontent.com \\ ghcr.io/berriai/litellm:v1.114.0 ``` Same command for the `docker.io/litellm/litellm` image ## What's new in 1.114.0 661 PRs. 84 added, 271 fixed, 44 changed, 23 improved, 2 removed. 9 need action ### Action required - **Cost tracking and pricing:** Call the previous model by its own name if `gpt-sol-latest` or `gpt-astra-latest` must keep its old version (#56158) - **Messages API:** Set a default effort to keep `medium`, since adaptive thinking with no effort n",
       "review_status": "unreviewed",
       "also_seen_in": []
     },

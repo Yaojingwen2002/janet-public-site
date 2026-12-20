@@ -1,0 +1,204 @@
+{
+  "date": "2026-12-20",
+  "vol": "446",
+  "intro_text": "一件外套拍过实物，照片里穿着它的人却可能并不存在。今天从 ASOS 商品页上那行模特身高说起，再看看记者请 AI 试妆时，脸上悄悄消失的那颗痣。",
+  "cover": {
+    "title": "纸模特的试衣间",
+    "subtitle": "衣服拍了实物，上身效果能信到哪一步",
+    "image_path": "runs/2026-12-20/cover.png",
+    "image_prompt": "Ultra wide 21:9 photography for a sophisticated minimal AI design magazine. Left 45% of entire frame is uninterrupted pure flat black negative space for typography later. On the right half, a single physical white paper cutout of a simplified flat fashion mannequin standing on a black surface, wearing a meticulously tailored miniature vivid emerald green fabric trench coat. Tactile twill texture, tiny silver snaps, fine stitching, the collar standing open around a white flat paper neck, featureless white paper oval head with the thin cut edge clearly visible, some origami tabs. A white tailor's measuring tape with black ticks curls on the floor around the coat, no readable numbers. Dramatic studio rim light, subtle shadow. A tangible garment on a two-dimensional stand-in, sharply observed visual metaphor for artificial fashion models. Wide studio shot with generous headroom and a black margin beneath. No text, no typography, no date, no logo, no people."
+  },
+  "trend": "试衣镜前，抬一抬胳膊就知道肩膀紧不紧。换成一张商品图，我们只能靠袖口落在哪里、肩线有没有绷住来猜。如今衣服可以实拍，穿衣的人可以生成，旁边再附上一个精确的身高。恰恰是最像证据的那一行字，没告诉我们这件衣服有没有真的穿到这副身材上。\n\n一张图要帮人做决定，最好还留着能回头核对的东西。试妆时可以对照原照，看妆容之外改了哪里。读一张图表，还可以把数据逐行列出来。今天有个给盲人读者做的项目，恰好把后面这件事单独拿出来测了。",
+  "sections": {
+    "news": {
+      "items": [
+        {
+          "title": "ASOS 给虚拟模特标身高，未注明是生成图",
+          "body": "《卫报》调查发现，英国服装电商 ASOS 的部分商品页使用了 AI 生成的模特，列出身高和身材数据，却没向顾客说明图中人物由电脑生成。多家模特经纪机构呼吁强制披露。ASOS 回应说，每件商品仍会实拍，展示时结合真人和 AI 模特，上线前有人逐张检查。",
+          "janet_take": "买裤子时，我常跳过模特的脸，直接往下找她有多高、穿几码、裤脚盖没盖住鞋面。那行小字其实替我省了一趟试衣间。现在衣服还进摄影棚，人却可能是合成的。要是把“实物拍摄”和“上身效果模拟”分别写在尺码旁边，我就知道该拿哪张图挑花色，哪张图能帮我决定要不要改裤长。",
+          "source": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/dec/19/modelling-agencies-fears-fashion-brands-ai-generated-models",
+          "image": "images/studio.jpg",
+          "image_origin": "source",
+          "image_source_url": "https://i.guim.co.uk/img/media/1c9b166801e0c49e2bbada4d030d683e760d843c/0_334_1170_934/master/1170.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=c0ea5d4d9bde5f46f24420b0af19c4ed"
+        },
+        {
+          "title": "《逆水寒》预告双人动作可用文字定制",
+          "body": "网易宣布，《逆水寒》手游将在 4.2.3 版本加入双人动作定制。玩家输入描述，生成动作后可以预览、保存，再邀请附近的玩家一起表演。完成指定互动和学习任务还能解锁道具与声音。",
+          "janet_take": "我喜欢预告里两个人听见打雷，一起跳起来抱头的例子。写一个“害怕”容易，难的是两个人落地时，笑点恰好踩在同一声雷上。",
+          "source": "IT之家",
+          "url": "https://www.ithome.com/1/044/601.htm",
+          "image": "images/dance.png",
+          "image_origin": "source",
+          "image_source_url": "https://img.ithome.com/newsuploadfiles/2026/12/05afc699-1706-4942-b3b0-c2e24b3825f9.gif?x-bce-process=image/format,f_png"
+        },
+        {
+          "title": "世界人工智能合作组织任命首任秘书长",
+          "body": "中国外交部公布，世界人工智能合作组织理事会全体会议于 12 月 19 日在上海举行。会议任命了首任秘书长，通过理事会议事规则、秘书处工作条例和财务条例等文件，组织正式投入实体化运行。",
+          "janet_take": "对想参与跨国项目的小团队，最实用的下一份文件可能是一张征集表。什么语言可以申报、数据由谁维护，决定了哪些人能坐下来一起做事。",
+          "source": "中国外交部",
+          "url": "https://www.mfa.gov.cn/wjbz_673089/xghd_673097/202612/t20261219_12082967.shtml",
+          "image": "images/council.png",
+          "image_origin": "source",
+          "image_source_url": "https://www.mfa.gov.cn/wjbz_673089/xghd_673097/202612/W020261219681488480577.jpg"
+        },
+        {
+          "title": "记者实测 AI 试妆，脸上的痣也消失了",
+          "body": "《卫报》记者用自拍向 Claude、ChatGPT 和 Gemini 征求妆发等建议。请它们展示预期效果时，她发现 Gemini 缩小了下巴，ChatGPT 的图片则抹掉了脸上的痣。经她追问，两款工具都承认图中有超出妆发的改变。这是一次个人体验。",
+          "janet_take": "如果有人拿着这张照片去找化妆师，后者得花多少时间解释，一支眼线笔做不到这些？我想在试妆页面上见到一个很朴素的选项，叫“只换口红”。点开以后，眼皮、下巴和那颗痣都留在原处。这样我才有机会弄明白，刚才喜欢上的究竟是那支口红，还是一张被重新画过的脸。",
+          "source": "The Guardian",
+          "url": "https://www.theguardian.com/lifeandstyle/2026/dec/19/can-ai-give-good-beauty-advice-claude-chatgpt-gemini-chatbots",
+          "image": "images/mirror.jpg",
+          "image_origin": "source",
+          "image_source_url": "https://i.guim.co.uk/img/media/f3e8290001ccd1fdcf0c52ffd3599094955efeed/200_0_1255_1004/master/1255.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=5b127151463ee970146ebf6ac6ae54a6"
+        },
+        {
+          "title": "科大讯飞录音鼠标开启预售，到手价657元",
+          "body": "科大讯飞 AM60 将鼠标、录音笔和演示器装进约 59 克的机身，定价 697 元，预售价 657 元。它能吸附在手机背面拾音，也能放在会议桌上录音。录音状态、时长和电量显示在鼠标底部。",
+          "janet_take": "底部的小屏幕对拿着鼠标的人挺方便。放到会议桌上呢？坐在对面的人也得有个容易看见的提示，知道自己的声音正被录进去。",
+          "source": "IT之家",
+          "url": "https://www.ithome.com/1/044/606.htm",
+          "image": "images/mouse.jpg",
+          "image_origin": "source",
+          "image_source_url": "https://img.ithome.com/newsuploadfiles/2026/12/4d42ec76-1000-4fb9-92d5-facb61fd23d4.jpg"
+        }
+      ]
+    },
+    "models": {
+      "items": [
+        {
+          "title": "图表微调版得分升至89.5，问答提升有限",
+          "body": "开发者 frozen0 发布基于 Qwen3-VL-2B-Instruct 的独立微调适配器，供面向盲人读者的项目将图表还原成表格。作者自报，在 300 张图上，表格还原的 RMS-F1 分数从 64.8 升到 89.5。另测 2500 道题，宽松口径的答题准确率由 79.3% 升至 79.9%，差异不显著。",
+          "janet_take": "一张折线图，旁白念完“全年总体上升”，读者也许只想知道四月和五月到底差多少。表格能让人自己挑月份，往回读一遍，再决定接不接受那句概括。我会把还原后的表放在自动摘要前面。尤其这次，识别表格的分数涨了这么多，替人回答问题的成绩却几乎没动。",
+          "source": "frozen0 / Hugging Face",
+          "url": "https://huggingface.co/frozen0/qwen3vl-2b-chartqa-lora",
+          "image": "images/chart.jpg",
+          "image_origin": "source",
+          "image_source_url": "https://huggingface.co/frozen0/qwen3vl-2b-chartqa-lora"
+        },
+        {
+          "title": "Supra-Talk 支持离线对话，中途能插话",
+          "body": "SupraLabs 上传英语语音系统 Supra-Talk，组合语音编码器、SmolLM2 和语音合成组件，安装后可离线运行。团队用配有 RTX 3090 的 Windows 台式机测试，内部六次带打断的口头追问中答对四次。",
+          "janet_take": "聊到巴黎，趁它还没说完就问“哪条河穿城而过”，这是作者给的试法。停嘴和接得上话，耳朵一下就能听出是两件事。",
+          "source": "SupraLabs / Hugging Face",
+          "url": "https://huggingface.co/SupraLabs/Supra-Talk",
+          "image": "images/talk.jpg",
+          "image_origin": "source",
+          "image_source_url": "https://huggingface.co/SupraLabs/Supra-Talk"
+        },
+        {
+          "title": "Muse 社区转换版给非方图补了位置修正",
+          "body": "mlx-community 发布 Muse Glimmer 1.5 30B 的 MLX 转换版。语言部分采用 4 位量化，视觉层保留 BF16 精度。维护者指出，配套软件 mlx-vlm 0.8.5 会忽略一项位置设置，非正方形图片可能在没有报错的情况下被错误编码，仓库附有补丁。",
+          "janet_take": "拿正方形头像试一遍，恰好绕开了这处毛病。做杂志的人更容易撞上它，横跨两页的长图和竖版封面，哪一张都不方。",
+          "source": "mlx-community / Hugging Face",
+          "url": "https://huggingface.co/mlx-community/Muse-Glimmer-1.5-30B-MLX-4bit",
+          "image": "images/muse.jpg",
+          "image_origin": "source",
+          "image_source_url": "https://huggingface.co/mlx-community/Muse-Glimmer-1.5-30B-MLX-4bit"
+        },
+        {
+          "title": "Slate 再训练商务回信模型，作者仍推荐第一版",
+          "body": "开发者 arnab3010 公布 Slate 第二轮独立微调适配器，基于 Qwen3.5 9B，将创作者的商务回复整理成意图、改价等字段。作者自报，两轮与基础模型对比的胜率分别为 83.65% 和 81.01%。测试回复不同，结果只能粗略比较。训练用的是虚构往来，由 AI 评判测试回答，第二版仅供对照。",
+          "janet_take": "“这个价可以，投流另算。”前半句够填一个同意，后半句却关系到品牌能花多少钱、把视频推给多少人。这样的回信要是只剩一个绿色对勾，创作者就亏大了。作者肯留下成绩稍低的版本，也肯交代两轮考题不一样，比只摆一个最高分更方便别人挑出问题。",
+          "source": "arnab3010 / Hugging Face",
+          "url": "https://huggingface.co/arnab3010/slate-reply-reader-qwen3.5-9b-run2",
+          "image": "images/slate.jpg",
+          "image_origin": "source",
+          "image_source_url": "https://huggingface.co/arnab3010/slate-reply-reader-qwen3.5-9b-run2"
+        }
+      ]
+    },
+    "insights": {
+      "items": [
+        {
+          "title": "新版售货机评测改算年末企业价值",
+          "body": "Andon Labs 的 Vending-Bench 3 让两个智能体合营一年的模拟售货机生意。期末计入现金和业务转售价值，再扣除未偿债务。六次模拟取平均，GPT-6.3 Astra 约为 73596 美元，Claude Fable 5.2 约为 12961 美元。这里的金额是模拟估值。",
+          "janet_take": "如果考完就关门，最后一周当然有理由把饮料打折清仓。换成明天有人来接店，空空的货架能卖个什么价钱？",
+          "source": "IT之家",
+          "url": "https://www.ithome.com/1/044/589.htm",
+          "image": "images/vending.webp",
+          "image_origin": "source",
+          "image_source_url": "https://andonlabs.com/images/hero/vending-bench-3.webp"
+        },
+        {
+          "title": "llama.cpp 调整抽帧，按两端计算位置",
+          "body": "llama.cpp 在 b13509 版调整了 Muse Glimmer 的视频抽帧，目标是与 Transformers 的取样结果一致。新版从两端分别计算前后半段的取样位置，保留精确的末帧索引，也处理了只有一帧的输入。",
+          "janet_take": "剪辑师在最后一帧才亮出片名，两套工具要是抽到了不同画面，问它们片名是什么，就已经在出两道不同的题了。",
+          "source": "llama.cpp / GitHub",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13509",
+          "image": "images/frames.jpg",
+          "image_origin": "source",
+          "image_source_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13509"
+        },
+        {
+          "title": "Ollama 加入 Mistral 5 量化权重导入支持",
+          "body": "Ollama 0.40.25 的 MLX 运行组件新增对 NemoChonk，也就是 Mistral 5 的支持，可导入量化后的主干权重。命令行也有一处调整，在没有图形桌面的 Linux 环境登录时，程序会跳过自动打开浏览器这一步。",
+          "janet_take": "远程连上一台机器，等它弹出一个根本看不见的浏览器窗口，挺扫兴。更新日志里这么小的一行，正好替机房里的人解围。",
+          "source": "Ollama / GitHub",
+          "url": "https://github.com/ollama/ollama/releases/tag/v0.40.25",
+          "image": "images/ollama.jpg",
+          "image_origin": "source",
+          "image_source_url": "https://github.com/ollama/ollama/releases/tag/v0.40.25"
+        },
+        {
+          "title": "Pydantic AI 给拦截记录加上规则名",
+          "body": "Pydantic AI 在 2.83.0 版中改用通用追踪组件记录防护检查，并注明最终起决定作用的检查器。版本说明还列出一项提醒，在特定会重放调度代码的执行引擎下，代码模式的最长运行时限若被忽略，开发者会收到警告。",
+          "janet_take": "一份稿子过了好几道检查，最后只收到“未通过”，编辑就得挨个问。知道是哪道检查做的决定，至少可以把那份样稿送对地方。",
+          "source": "Pydantic AI / GitHub",
+          "url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.83.0",
+          "image": "images/guard.jpg",
+          "image_origin": "source",
+          "image_source_url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.83.0"
+        }
+      ]
+    },
+    "insights2": {
+      "items": [
+        {
+          "title": "北京人形推出五年30亿元共生计划",
+          "body": "北京人形机器人创新中心在 12 月 19 日发布“共生计划”，未来五年拟投入 30 亿元生态资源，包括千台机器人本体参与学术共创、10 万个 GPU 小时的算力支持，以及场景悬赏和课题奖励。这里统计的是多类资源的计划投入。",
+          "janet_take": "对买不起整机的实验室，能连续借用一台机器人多久，比发布会上的总金额更贴近日常。学生做完第一次实验，下学期还得有机会复现。",
+          "source": "北京日报客户端",
+          "url": "https://news.bjd.com.cn/2026/12/19/12073409.shtml",
+          "image": "images/robot.jpg",
+          "image_origin": "source",
+          "image_source_url": "https://img1.bjd.com.cn/2026/12/19/77f9cd389d5d779139d612bf7512f11a6f718108.jpg"
+        },
+        {
+          "title": "大摩估算 Anthropic 内用算力占76%",
+          "body": "IT之家当天报道了摩根士丹利对 2026 年底的预测。将模型训练、研发和内部使用合并计算，占各自总算力的比重，Anthropic 约为 76%，Meta 约为 64%，谷歌约为 40%。研报还提到谷歌需为搜索、YouTube 和外部云客户提供推理服务。",
+          "janet_take": "同样一批芯片，给搜索用户回一条结果，和留给实验室试下一代模型，在表里分属两栏。单看百分比，推不出哪家的实验室更大。",
+          "source": "IT之家",
+          "url": "https://www.ithome.com/1/044/588.htm",
+          "image": "images/compute.jpg",
+          "image_origin": "source",
+          "image_source_url": "https://www.ithome.com/1/044/588.htm"
+        },
+        {
+          "title": "The Verge 追问 AI 收入能否接上融资",
+          "body": "在新一期 Decoder 年终对谈中，主持人 Nilay Patel 和记者 Hayden Field 讨论了 AI 公司明年的资金压力。两人谈到私人信贷等资金流入减慢的迹象，也提出一个尚无定论的问题，客户付费增长能否赶上外部资金收缩的速度。",
+          "janet_take": "做一场产品演示，连台下的人都可能想试试。等到第二年，财务把续费单送到部门主管桌上，还剩多少人愿意签字？这才是我想听的下一集。",
+          "source": "The Verge",
+          "url": "https://www.theverge.com/podcast/1059120/ai-backlash-2026-anthropic-openai-jensen-huang-nvidia-year-end-review",
+          "image": "images/capital.jpg",
+          "image_origin": "source",
+          "image_source_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/268921_Decoder_Lead_Art_for_12_19_EOY_AI_wrapup_CVirginia.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
+        }
+      ]
+    },
+    "tools": {
+      "items": [
+        {
+          "title": "OpenCode 开放快捷键，回车可以只换行",
+          "body": "OpenCode 2.6.5 允许重设五项发送和换行操作。在设置的快捷键页面找到提示词一栏，就能把回车留给换行，改用修饰键加回车发送。Markdown 和 HTML 的渲染预览也可切到全宽，重启后保留选择。",
+          "janet_take": "写到“请把下面这段改成”就误发出去，眼看它开始替你猜下半句。能安安静静敲个回车，写长稿的人会懂这点快乐。",
+          "source": "OpenCode / GitHub",
+          "url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.5",
+          "image": "images/keys.jpg",
+          "image_origin": "source",
+          "image_source_url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.5"
+        }
+      ]
+    }
+  }
+}

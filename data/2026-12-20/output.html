@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-janet-experiment="signal-wave-17" data-janet-design="poster-v4">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Janet 快车箱 · AI 晨报 · 2026-12-20 · VOL 446</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/icons/logo-mark.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/icons/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../styles/potato-center.css?v=potato-roll-20260617">
+  <link rel="stylesheet" href="../../styles/comments.css">
+  <link rel="stylesheet" href="../../styles/briefing-audio.css?v=20261105">
+  <link rel="stylesheet" href="../../styles/briefing-reading.css?v=reader-20261110-2">
+  <link rel="stylesheet" href="../../styles/signal-cursor.css?v=experiment-wave-17">
+  <style>
+/* ═══════════════════════════════════════════════════
+   Janet 快车箱 · 晨报模板
+   项目内模板 · codex-briefing-system/templates/template.html
+   色彩: 纸白 / 深墨绿 / 琥珀金 / 信号绿
+   字体: Avenir / SF Pro (标题) · SF Pro Text (正文) · SF Mono (元数据)
+   ═══════════════════════════════════════════════════ */
+
+/* ── Variables ──────────────────────────────────────── */
+:root {
+  /* 品牌色 */
+  --green:        #1A3A2A;
+  --green-mid:    #2D5A40;
+  --green-light:  rgba(26, 58, 42, .09);
+  --amber:        #C17A2E;
+  --amber-mid:    #A36424;
+  --amber-light:  rgba(193, 122, 46, .10);
+  --signal:       #18E299;
+  --signal-dim:   rgba(24, 226, 153, .10);
+  --signal-bdr:   rgba(24, 226, 153, .28);
+  /* 文字 */
+  --ink:          #0d0d0d;
+  --ink-2:        #3D3D38;
+  --ink-3:        #7A7A72;
+  --ink-4:        #B0B0A8;
+  /* 纸面 */
+  --paper:        #FAFAF7;
+  --surface:      #F2EDE6;
+  --surface-2:    #EAE4DC;
+  --border:       rgba(0, 0, 0, .08);
+  --border-mid:   rgba(0, 0, 0, .13);
+  /* 字体 */
+  --mono:         'SF Mono', 'SFMono-Regular', ui-monospace, Menlo, monospace;
+  --sans:         'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+  --display:      'Avenir Next', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+  /* render-output.mjs injectCoverStyles 依赖 --brand / --brand-sub */
+  --brand:        var(--signal);
+  --brand-sub:    var(--signal-dim);
+}
+
+/* ── Reset ──────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; }
+body {
+  background: var(--paper);
+  color: var(--ink-2);
+  font-family: var(--sans);
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+img { display: block; max-width: 100%; }
+a { color: var(--green); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 2px; }
+
+/* ── 容器 ────────────────────────────────────────────── */
+.container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 24px 96px;
+}
+
+/* ══════════════════════════════════════════════════════
+   报头 Masthead
+   ══════════════════════════════════════════════════════ */
+header {
+  padding-top: 44px;
+  margin-bottom: 36px;
+}
+
+.masthead-top-rule {
+  width: 100%;
+  height: 3px;
+  background: var(--green);
+  margin-bottom: 14px;
+}
+
+.slogan {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  padding-bottom: 13px;
+  border-bottom: 1px solid var(--border-mid);
+  margin-bottom: 20px;
+}
+
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  padding-bottom: 18px;
+}
+
+.logo {
+  display: block;
+  font-family: var(--display);
+  font-size: clamp(40px, 7.5vw, 66px);
+  font-weight: 600;
+  letter-spacing: -2.5px;
+  color: var(--ink);
+  line-height: 0.93;
+  margin-bottom: 9px;
+}
+
+.briefing-brand {
+  display: inline-flex;
+  margin: 0 0 18px;
+}
+
+.briefing-brand img {
+  display: block;
+  width: 138px;
+  height: auto;
+}
+
+.logo-sub {
+  display: block;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  color: var(--amber);
+  text-transform: uppercase;
+}
+
+.date-block { text-align: right; flex-shrink: 0; }
+
+.date-info {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0.3px;
+}
+
+.vol-info {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-3);
+  letter-spacing: 0.5px;
+  margin-top: 5px;
+}
+
+.masthead-bottom-rule {
+  width: 100%;
+  height: 1.5px;
+  background: var(--ink);
+}
+
+/* ══════════════════════════════════════════════════════
+   导语 Intro
+   ══════════════════════════════════════════════════════ */
+.intro-box {
+  padding: 26px 30px;
+  border-left: 3px solid var(--amber);
+  background: var(--amber-light);
+  border-radius: 0 14px 14px 0;
+  margin: 32px 0 40px;
+  font-size: 15px;
+  color: var(--ink-2);
+  line-height: 1.84;
+}
+
+.reader-greeting-line {
+  margin: 0 0 10px;
+  color: var(--ink);
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+.reader-greeting-line strong {
+  color: var(--green);
+  font-weight: 800;
+}
+
+.intro-copy > :first-child { margin-top: 0; }
+.intro-copy > :last-child { margin-bottom: 0; }
+
+/* ══════════════════════════════════════════════════════
+   趋势卡 Trend card   (.trend-card 由 generateTrend() 生成)
+   ══════════════════════════════════════════════════════ */
+.trend-card {
+  border: 1.5px solid var(--amber);
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(193, 122, 46, .07) 0%, rgba(193, 122, 46, .02) 100%);
+  padding: 28px 30px;
+  margin-bottom: 48px;
+}
+
+.trend-card h2 {
+  font-family: var(--display);
+  font-size: clamp(18px, 2.8vw, 24px);
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.5px;
+  line-height: 1.22;
+  margin-bottom: 16px;
+}
+
+.trend-card p {
+  font-size: 15px;
+  color: var(--ink-2);
+  line-height: 1.84;
+  margin-bottom: 14px;
+}
+.trend-card p:last-child { margin-bottom: 0; }
+
+/* ══════════════════════════════════════════════════════
+   分区标签 Section tag
+   HTML 结构见模板 body — 使用 spans 分色
+   ══════════════════════════════════════════════════════ */
+.section-tag {
+  display: flex;
+  align-items: center;
+  margin: 60px 0 26px;
+  gap: 0;
+  line-height: 1;
+}
+
+.st-num {
+  font-family: var(--display);
+  font-size: 44px;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--amber);
+  line-height: 1;
+  flex-shrink: 0;
+  margin-right: 14px;
+}
+
+.st-divider {
+  width: 1px;
+  height: 34px;
+  background: var(--border-mid);
+  flex-shrink: 0;
+  margin-right: 14px;
+}
+
+.st-labels {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.st-en {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  line-height: 1;
+}
+
+.st-zh {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-3);
+  letter-spacing: 0.3px;
+  line-height: 1;
+}
+
+.st-rule {
+  flex: 1;
+  height: 1px;
+  background: var(--border-mid);
+  margin-left: 18px;
+}
+
+/* ══════════════════════════════════════════════════════
+   主卡片 .card   (section_1 全球要闻，大卡)
+   由 buildCard(item, isMini=false) 生成
+   ══════════════════════════════════════════════════════ */
+.card {
+  border: 1px solid var(--border-mid);
+  border-radius: 18px;
+  padding: 26px 28px 22px;
+  margin-bottom: 22px;
+  background: #fff;
+  box-shadow: 0 1px 10px rgba(26, 58, 42, .05), 0 4px 18px rgba(26, 58, 42, .04);
+}
+.card:last-child { margin-bottom: 0; }
+
+.card h2 {
+  font-family: var(--display);
+  font-size: clamp(20px, 3.2vw, 26px);
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.5px;
+  line-height: 1.16;
+  margin-bottom: 10px;
+}
+
+.card > p { font-size: 15px; color: var(--ink-2); line-height: 1.80; }
+
+/* ── 图片：保留信息完整，使用 contain ───────────────── */
+/* 高特异度覆盖 injectCoverStyles 注入的 object-fit: cover */
+.card .item-image img,
+.mini-card .item-image img,
+.prediction-box .item-image img,
+.tool-card .item-image img {
+  object-fit: contain !important;
+}
+
+/* ══════════════════════════════════════════════════════
+   小卡片 .mini-card   (section_2/3 模型动态/技术深度)
+   由 buildCard(item, isMini=true) 生成
+   ══════════════════════════════════════════════════════ */
+.mini-card {
+  border: 1px solid var(--border-mid);
+  border-radius: 14px;
+  padding: 20px 22px;
+  background: #fff;
+  box-shadow: 0 1px 8px rgba(26, 58, 42, .04);
+}
+
+.mini-card h3 {
+  font-family: var(--display);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.3px;
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+
+.mini-card > p { font-size: 14px; color: var(--ink-2); line-height: 1.74; }
+
+/* ── 两列网格 (section_2 / section_3) ──────────────── */
+.grid-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+/* ══════════════════════════════════════════════════════
+   Janet 锐评 .critique
+   由 buildCard() 内嵌生成
+   ══════════════════════════════════════════════════════ */
+.critique {
+  margin-top: 18px;
+  padding: 13px 16px;
+  background: var(--signal-dim);
+  border-left: 3px solid var(--signal);
+  border-radius: 0 10px 10px 0;
+}
+
+.critique b {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--green-mid);
+  display: block;
+  margin-bottom: 7px;
+}
+
+.critique span {
+  font-size: 14px;
+  font-style: italic;
+  color: var(--ink-2);
+  line-height: 1.72;
+}
+
+/* ══════════════════════════════════════════════════════
+   投资预测 .prediction-box   (section_4)
+   由 generateInvestment() 生成
+   ══════════════════════════════════════════════════════ */
+.prediction-box {
+  background: var(--green);
+  color: #fff;
+  padding: 32px;
+  border-radius: 20px;
+}
+
+.prediction-box h3 {
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, .92);
+  margin-bottom: 24px;
+  letter-spacing: -0.3px;
+  line-height: 1.2;
+}
+
+.prediction-box > p {
+  color: rgba(255, 255, 255, .82);
+  font-size: 15px;
+  line-height: 1.80;
+  margin-bottom: 14px;
+}
+
+/* 深色背景内的锐评 */
+.prediction-box .critique {
+  background: rgba(24, 226, 153, .12);
+  border-left-color: var(--signal);
+}
+.prediction-box .critique b  { color: var(--signal); }
+.prediction-box .critique span { color: rgba(255, 255, 255, .88); }
+
+/* ══════════════════════════════════════════════════════
+   工具箱 .tools-grid + .tool-card   (section_5)
+   由 generateTools() 生成
+   ══════════════════════════════════════════════════════ */
+.tools-grid {
+  background: var(--surface);
+  border: 1.5px dashed rgba(193, 122, 46, .5);
+  border-radius: 20px;
+  padding: 28px;
+}
+
+.tools-grid > h3 {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 22px;
+}
+
+.tool-card {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 22px;
+  margin-bottom: 14px;
+  background: #fff;
+  box-shadow: 0 1px 6px rgba(26, 58, 42, .04);
+}
+.tool-card:last-child { margin-bottom: 0; }
+
+.tool-card h2 {
+  font-family: var(--display);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.3px;
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+
+.tool-card > p { font-size: 14px; color: var(--ink-2); line-height: 1.74; }
+
+/* ══════════════════════════════════════════════════════
+   页脚 Footer
+   ══════════════════════════════════════════════════════ */
+footer {
+  margin-top: 80px;
+  padding-top: 26px;
+  border-top: 2.5px solid var(--amber);
+  text-align: center;
+  color: var(--ink-3);
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.9;
+}
+
+.footer-brand {
+  display: block;
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 600;
+  font-style: italic;
+  color: var(--green);
+  letter-spacing: -0.5px;
+  margin-bottom: 14px;
+}
+
+footer a { color: var(--green); }
+
+/* ══════════════════════════════════════════════════════
+   响应式
+   ══════════════════════════════════════════════════════ */
+@media (max-width: 680px) {
+  .main-header    { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .date-block     { text-align: left; }
+  .grid-layout    { grid-template-columns: 1fr; }
+  .intro-box      { padding: 20px 22px; }
+  .trend-card     { padding: 22px; }
+  .prediction-box { padding: 24px 22px; }
+  .tools-grid     { padding: 22px; }
+  .card           { padding: 20px; }
+  .mini-card,
+  .tool-card      { padding: 18px; }
+  .st-num         { font-size: 36px; }
+  .section-tag    { margin-top: 48px; }
+}
+
+@media (max-width: 400px) {
+  .container  { padding: 0 16px 72px; }
+  header      { padding-top: 32px; }
+  .logo       { letter-spacing: -2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+  
+ .janet-cover { position: relative; width: 100%; aspect-ratio: 21 / 9; margin: 0 0 34px; overflow: hidden; border: 1px solid rgba(0,0,0,0.12); background: #050706; }
+ .janet-cover-img { width: 100%; height: 100%; display: block; object-fit: cover; filter: contrast(1.05) saturate(0.9); }
+ .janet-cover-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(20px, 4vw, 44px); color: #fff; background: linear-gradient(180deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.68) 100%); }
+ .janet-cover-meta { font-family: var(--mono); font-size: 12px; font-weight: 800; letter-spacing: 0.16em; color: var(--brand); margin-bottom: 10px; text-transform: uppercase; }
+ .janet-cover h1 { margin: 0; max-width: 720px; color: #fff !important; font-size: clamp(30px, 6vw, 58px); line-height: 0.98; font-weight: 950; letter-spacing: 0; }
+ .janet-cover p { margin: 12px 0 0; max-width: 620px; color: rgba(255,255,255,0.88); font-size: clamp(14px, 2.2vw, 18px); font-weight: 650; }
+ .item-image { position: relative; margin: 0 0 16px; border: 1px solid rgba(0,0,0,0.08); border-radius: 14px; overflow: hidden; background: #050706; }
+ .item-image img { width: 100%; aspect-ratio: 16 / 9; display: block; object-fit: cover; }
+ .mini-card .item-image img { max-height: 170px; }
+ .prediction-box .item-image { border-color: rgba(255,255,255,0.12); }
+ .item-image figcaption { position: absolute; right: 10px; bottom: 10px; max-width: calc(100% - 20px); padding: 5px 8px; border-radius: 999px; background: rgba(0,0,0,0.58); color: rgba(255,255,255,0.72); font-size: 10px; line-height: 1; }
+ .item-meta { font-family: var(--mono); font-size: 12px; color: #666; margin: 0 0 12px; }
+ .item-meta a { color: var(--brand); text-decoration: none; font-weight: 700; }
+ .item-meta.inverted { color: rgba(255,255,255,0.62); }
+ @media (max-width: 640px) { .janet-cover { aspect-ratio: 16 / 9; } .janet-cover-overlay { padding: 20px; } }
+
+ </style>
+  <link rel="stylesheet" href="../../styles/brand-system.css?v=brand-20260728-2">
+  <link rel="stylesheet" href="../../styles/experiment-editorial.css?v=experiment-wave-17">
+  <link rel="stylesheet" href="../../styles/material-system-v4.css?v=poster-v4-20260818b">
+  <link rel="stylesheet" href="../../styles/site-audio-v4.css?v=poster-v4-20260818b">
+  <link rel="stylesheet" href="../../styles/potato-center-v4.css?v=poster-v4-20260818b">
+</head>
+<body class="briefing-output-page" data-audio-policy="ambient" data-material-scene="editorial">
+  <div class="potato-center" data-potato-center>
+    <button class="potato-half potato-user-trigger" type="button" aria-label="打开个人中心" aria-expanded="false" data-potato-user-trigger>
+      <span class="potato-user-label" data-potato-user-label data-loading="true">登</span>
+    </button>
+    <button class="potato-half potato-menu-trigger" type="button" aria-label="打开站点菜单" aria-expanded="false" aria-controls="mobile-nav-menu" data-potato-menu-trigger>
+      <span class="potato-menu-icon">☰</span>
+    </button>
+  </div>
+  <div class="mobile-nav-menu" id="mobile-nav-menu">
+    <a href="../../index.html">首页</a>
+    <a href="../../news.html">Janet 快车箱</a>
+    <a href="../../portfolio.html">作品库</a>
+    <a href="../../index.html#about">关于 Janet</a>
+    <a href="../../index.html#contact">联系</a>
+  </div>
+  <div class="container">
+
+    <!-- ══ 报头 ══════════════════════════════════════════ -->
+    <header>
+      <div class="masthead-top-rule"></div>
+      <div class="slogan">中国创作者视角 · 全球 AI 前沿 · 每日信号过滤</div>
+      <div class="main-header">
+        <div>
+          <a class="briefing-brand" href="../../index.html" aria-label="返回 Janet 首页">
+            <img src="../../assets/icons/logo-lockup-horizontal.svg" alt="Janet">
+          </a>
+          <span class="logo">Janet 快车箱</span>
+          <span class="logo-sub">AI Daily Briefing</span>
+        </div>
+        <div class="date-block">
+          <div class="date-info">2026-12-20</div>
+          <div class="vol-info">VOL 446</div>
+        </div>
+      </div>
+      <div class="masthead-bottom-rule"></div>
+    </header>
+
+ <section class="janet-cover" data-janet-cover="true">
+  <img src="cover.png" alt="纸模特的试衣间" class="janet-cover-img">
+  <div class="janet-cover-overlay">
+   <div class="janet-cover-meta">2026-12-20 // VOL_446</div>
+   <h1>纸模特的试衣间</h1>
+   <p>衣服拍了实物，上身效果能信到哪一步</p>
+  </div>
+ </section>
+
+
+    <!-- 封面图由 render-output.mjs 在 </header> 后注入 -->
+    <section data-briefing-audio data-content-url="content.json" aria-label="本期晨报语音播报"></section>
+
+    <!-- ══ 导语 ══════════════════════════════════════════ -->
+    <div class="intro-box">
+      <p class="reader-greeting-line"><strong data-reader-greeting>读者</strong>，早。</p>
+      <div class="intro-copy">一件外套拍过实物，照片里穿着它的人却可能并不存在。今天从 ASOS 商品页上那行模特身高说起，再看看记者请 AI 试妆时，脸上悄悄消失的那颗痣。<br><br>本期包括 5 条全球要闻、4 条模型动态、4 条技术深度，以及投资视角和工具箱推荐。<br><br>保持好奇，保持判断。</div>
+    </div>
+
+    <!-- ══ 今日趋势 ════════════════════════════════════════ -->
+    <div class="trend-card">
+  <h2>今日趋势</h2>
+  <p>试衣镜前，抬一抬胳膊就知道肩膀紧不紧。换成一张商品图，我们只能靠袖口落在哪里、肩线有没有绷住来猜。如今衣服可以实拍，穿衣的人可以生成，旁边再附上一个精确的身高。恰恰是最像证据的那一行字，没告诉我们这件衣服有没有真的穿到这副身材上。</p>
+  <p>一张图要帮人做决定，最好还留着能回头核对的东西。试妆时可以对照原照，看妆容之外改了哪里。读一张图表，还可以把数据逐行列出来。今天有个给盲人读者做的项目，恰好把后面这件事单独拿出来测了。</p>
+</div>
+
+    <!-- ══ 01 全球要闻 ════════════════════════════════════ -->
+    <div class="section-tag">
+      <span class="st-num">01</span>
+      <span class="st-divider"></span>
+      <span class="st-labels">
+        <span class="st-en">Key Intelligence</span>
+        <span class="st-zh">全球要闻</span>
+      </span>
+      <span class="st-rule"></span>
+    </div>
+    <div class="top-stories"><div class="card">
+  <figure class="item-image">
+    <img src="images/studio.jpg" alt="ASOS 给虚拟模特标身高，未注明是生成图" loading="lazy" decoding="async">
+    <figcaption>The Guardian</figcaption>
+  </figure>
+  <h2>ASOS 给虚拟模特标身高，未注明是生成图</h2>
+  <p class="item-meta">来源: The Guardian · 2026-12-20 · <a href="https://www.theguardian.com/technology/2026/dec/19/modelling-agencies-fears-fashion-brands-ai-generated-models" target="_blank" rel="noopener">原文链接</a></p>
+  <p>《卫报》调查发现，英国服装电商 ASOS 的部分商品页使用了 AI 生成的模特，列出身高和身材数据，却没向顾客说明图中人物由电脑生成。多家模特经纪机构呼吁强制披露。ASOS 回应说，每件商品仍会实拍，展示时结合真人和 AI 模特，上线前有人逐张检查。</p>
+  <div class="critique">
+    <b>Janet 锐评：</b>
+    <span>买裤子时，我常跳过模特的脸，直接往下找她有多高、穿几码、裤脚盖没盖住鞋面。那行小字其实替我省了一趟试衣间。现在衣服还进摄影棚，人却可能是合成的。要是把“实物拍摄”和“上身效果模拟”分别写在尺码旁边，我就知道该拿哪张图挑花色，哪张图能帮我决定要不要改裤长。</span>
+  </div>
+</div>
+
+<div class="card">
+  <figure class="item-image">
+    <img src="images/dance.png" alt="《逆水寒》预告双人动作可用文字定制" loading="lazy" decoding="async">
+    <figcaption>IT之家</figcaption>
+  </figure>
+  <h2>《逆水寒》预告双人动作可用文字定制</h2>
+  <p class="item-meta">来源: IT之家 · 2026-12-20 · <a href="https://www.ithome.com/1/044/601.htm" target="_blank" rel="noopener">原文链接</a></p>
+  <p>网易宣布，《逆水寒》手游将在 4.2.3 版本加入双人动作定制。玩家输入描述，生成动作后可以预览、保存，再邀请附近的玩家一起表演。完成指定互动和学习任务还能解锁道具与声音。</p>
+  <div class="critique">
+    <b>Janet 锐评：</b>
+    <span>我喜欢预告里两个人听见打雷，一起跳起来抱头的例子。写一个“害怕”容易，难的是两个人落地时，笑点恰好踩在同一声雷上。</span>
+  </div>
+</div>
+
+<div class="card">
+  <figure class="item-image">
+    <img src="images/council.png" alt="世界人工智能合作组织任命首任秘书长" loading="lazy" decoding="async">
+    <figcaption>中国外交部</figcaption>
+  </figure>
+  <h2>世界人工智能合作组织任命首任秘书长</h2>
+  <p class="item-meta">来源: 中国外交部 · 2026-12-20 · <a href="https://www.mfa.gov.cn/wjbz_673089/xghd_673097/202612/t20261219_12082967.shtml" target="_blank" rel="noopener">原文链接</a></p>
+  <p>中国外交部公布，世界人工智能合作组织理事会全体会议于 12 月 19 日在上海举行。会议任命了首任秘书长，通过理事会议事规则、秘书处工作条例和财务条例等文件，组织正式投入实体化运行。</p>
+  <div class="critique">
+    <b>Janet 锐评：</b>
+    <span>对想参与跨国项目的小团队，最实用的下一份文件可能是一张征集表。什么语言可以申报、数据由谁维护，决定了哪些人能坐下来一起做事。</span>
+  </div>
+</div>
+
+<div class="card">
+  <figure class="item-image">
+    <img src="images/mirror.jpg" alt="记者实测 AI 试妆，脸上的痣也消失了" loading="lazy" decoding="async">
+    <figcaption>The Guardian</figcaption>
+  </figure>
+  <h2>记者实测 AI 试妆，脸上的痣也消失了</h2>
+  <p class="item-meta">来源: The Guardian · 2026-12-20 · <a href="https://www.theguardian.com/lifeandstyle/2026/dec/19/can-ai-give-good-beauty-advice-claude-chatgpt-gemini-chatbots" target="_blank" rel="noopener">原文链接</a></p>
+  <p>《卫报》记者用自拍向 Claude、ChatGPT 和 Gemini 征求妆发等建议。请它们展示预期效果时，她发现 Gemini 缩小了下巴，ChatGPT 的图片则抹掉了脸上的痣。经她追问，两款工具都承认图中有超出妆发的改变。这是一次个人体验。</p>
+  <div class="critique">
+    <b>Janet 锐评：</b>
+    <span>如果有人拿着这张照片去找化妆师，后者得花多少时间解释，一支眼线笔做不到这些？我想在试妆页面上见到一个很朴素的选项，叫“只换口红”。点开以后，眼皮、下巴和那颗痣都留在原处。这样我才有机会弄明白，刚才喜欢上的究竟是那支口红，还是一张被重新画过的脸。</span>
+  </div>
+</div>
+
+<div class="card">
+  <figure class="item-image">
+    <img src="images/mouse.jpg" alt="科大讯飞录音鼠标开启预售，到手价657元" loading="lazy" decoding="async">
+    <figcaption>IT之家</figcaption>
+  </figure>
+  <h2>科大讯飞录音鼠标开启预售，到手价657元</h2>
+  <p class="item-meta">来源: IT之家 · 2026-12-20 · <a href="https://www.ithome.com/1/044/606.htm" target="_blank" rel="noopener">原文链接</a></p>
+  <p>科大讯飞 AM60 将鼠标、录音笔和演示器装进约 59 克的机身，定价 697 元，预售价 657 元。它能吸附在手机背面拾音，也能放在会议桌上录音。录音状态、时长和电量显示在鼠标底部。</p>
+  <div class="critique">
+    <b>Janet 锐评：</b>
+    <span>底部的小屏幕对拿着鼠标的人挺方便。放到会议桌上呢？坐在对面的人也得有个容易看见的提示，知道自己的声音正被录进去。</span>
+  </div>
+</div>
+</div>
+
+    <!-- ══ 02 模型动态 ════════════════════════════════════ -->
+    <div class="section-tag">
+      <span class="st-num">02</span>
+      <span class="st-divider"></span>
+      <span class="st-labels">
+        <span class="st-en">Model Updates</span>
+        <span class="st-zh">模型动态</span>
+      </span>
+      <span class="st-rule"></span>
+    </div>
+    <div class="grid-layout"><div class="mini-card">
+  <figure class="item-image">
+    <img src="images/chart.jpg" alt="图表微调版得分升至89.5，问答提升有限" loading="lazy" decoding="async">
+    <figcaption>frozen0 / Hugging Face</figcaption>
+  </figure>
+  <h3>图表微调版得分升至89.5，问答提升有限</h3>
+  <p class="item-meta">来源: frozen0 / Hugging Face · 2026-12-20 · <a href="https://huggingface.co/frozen0/qwen3vl-2b-chartqa-lora" target="_blank" rel="noopener">原文链接</a></p>
+  <p>开发者 frozen0 发布基于 Qwen3-VL-2B-Instruct 的独立微调适配器，供面向盲人读者的项目将图表还原成表格。作者自报，在 300 张图上，表格还原的 RMS-F1 分数从 64.8 升到 89.5。另测 2500 道题，宽松口径的答题准确率由 79.3% 升至 79.9%，差异不显著。</p>
+  <div class="critique">
+    <b>Janet 锐评：</b>
+    <span>一张折线图，旁白念完“全年总体上升”，读者也许只想知道四月和五月到底差多少。表格能让人自己挑月份，往回读一遍，再决定接不接受那句概括。我会把还原后的表放在自动摘要前面。尤其这次，识别表格的分数涨了这么多，替人回答问题的成绩却几乎没动。</span>
+  </div>
+</div>
+
+<div class="mini-card">
+  <figure class="item-image">
+    <img src="images/talk.jpg" alt="Supra-Talk 支持离线对话，中途能插话" loading="lazy" decoding="async">
+    <figcaption>SupraLabs / Hugging Face</figcaption>
+  </figure>
+  <h3>Supra-Talk 支持离线对话，中途能插话</h3>
+  <p class="item-meta">来源: SupraLabs / Hugging Face · 2026-12-20 · <a href="https://huggingface.co/SupraLabs/Supra-Talk" target="_blank" rel="noopener">原文链接</a></p>
+  <p>SupraLabs 上传英语语音系统 Supra-Talk，组合语音编码器、SmolLM2 和语音合成组件，安装后可离线运行。团队用配有 RTX 3090 的 Windows 台式机测试，内部六次带打断的口头追问中答对四次。</p>
+  <div class="critique">
+    <b>Janet 锐评：</b>
+    <span>聊到巴黎，趁它还没说完就问“哪条河穿城而过”，这是作者给的试法。停嘴和接得上话，耳朵一下就能听出是两件事。</span>
+  </div>
+</div>
+
+<div class="mini-card">
+  <figure class="item-image">
+    <img src="images/muse.jpg" alt="Muse 社区转换版给非方图补了位置修正" loading="lazy" decoding="async">
+    <figcaption>mlx-community / Hugging Face</figcaption>
+  </figure>
+  <h3>Muse 社区转换版给非方图补了位置修正</h3>
+  <p class="item-meta">来源: mlx-community / Hugging Face · 2026-12-20 · <a href="https://huggingface.co/mlx-community/Muse-Glimmer-1.5-30B-MLX-4bit" target="_blank" rel="noopener">原文链接</a></p>
+  <p>mlx-community 发布 Muse Glimmer 1.5 30B 的 MLX 转换版。语言部分采用 4 位量化，视觉层保留 BF16 精度。维护者指出，配套软件 mlx-vlm 0.8.5 会忽略一项位置设置，非正方形图片可能在没有报错的情况下被错误编码，仓库附有补丁。</p>
+  <div class="critique">
+    <b>Janet 锐评：</b>
+    <span>拿正方形头像试一遍，恰好绕开了这处毛病。做杂志的人更容易撞上它，横跨两页的长图和竖版封面，哪一张都不方。</span>
+  </div>
+</div>
+
+<div class="mini-card">
+  <figure class="item-image">
+    <img src="images/slate.jpg" alt="Slate 再训练商务回信模型，作者仍推荐第一版" loading="lazy" decoding="async">
+    <figcaption>arnab3010 / Hugging Face</figcaption>
+  </figure>
+  <h3>Slate 再训练商务回信模型，作者仍推荐第一版</h3>
+  <p class="item-meta">来源: arnab3010 / Hugging Face · 2026-12-20 · <a href="https://huggingface.co/arnab3010/slate-reply-reader-qwen3.5-9b-run2" target="_blank" rel="noopener">原文链接</a></p>
+  <p>开发者 arnab3010 公布 Slate 第二轮独立微调适配器，基于 Qwen3.5 9B，将创作者的商务回复整理成意图、改价等字段。作者自报，两轮与基础模型对比的胜率分别为 83.65% 和 81.01%。测试回复不同，结果只能粗略比较。训练用的是虚构往来，由 AI 评判测试回答，第二版仅供对照。</p>
+  <div class="critique">
+    <b>Janet 锐评：</b>
+    <span>“这个价可以，投流另算。”前半句够填一个同意，后半句却关系到品牌能花多少钱、把视频推给多少人。这样的回信要是只剩一个绿色对勾，创作者就亏大了。作者肯留下成绩稍低的版本，也肯交代两轮考题不一样，比只摆一个最高分更方便别人挑出问题。</span>
+  </div>
+</div>
+</div>
+
+    <!-- ══ 03 技术深度 ════════════════════════════════════ -->
+    <div class="section-tag">
+      <span class="st-num">03</span>
+      <span class="st-divider"></span>
+      <span class="st-labels">
+        <span class="st-en">Tech Insights</span>
+        <span class="st-zh">技术深度</span>
+      </span>
+      <span class="st-rule"></span>
+    </div>
+    <div class="grid-layout"><div class="mini-card">
+  <figure class="item-image">
+    <img src="images/vending.webp" alt="新版售货机评测改算年末企业价值" loading="lazy" decoding="async">
+    <figcaption>IT之家</figcaption>
+  </figure>
+  <h3>新版售货机评测改算年末企业价值</h3>
+  <p class="item-meta">来源: IT之家 · 2026-12-20 · <a href="https://www.ithome.com/1/044/589.htm" target="_blank" rel="noopener">原文链接</a></p>
+  <p>Andon Labs 的 Vending-Bench 3 让两个智能体合营一年的模拟售货机生意。期末计入现金和业务转售价值，再扣除未偿债务。六次模拟取平均，GPT-6.3 Astra 约为 73596 美元，Claude Fable 5.2 约为 12961 美元。这里的金额是模拟估值。</p>
+  <div class="critique">
+    <b>Janet 锐评：</b>
+    <span>如果考完就关门，最后一周当然有理由把饮料打折清仓。换成明天有人来接店，空空的货架能卖个什么价钱？</span>
+  </div>
+</div>
+
+<div class="mini-card">
+  <figure class="item-image">
+    <img src="images/frames.jpg" alt="llama.cpp 调整抽帧，按两端计算位置" loading="lazy" decoding="async">
+    <figcaption>llama.cpp / GitHub</figcaption>
+  </figure>
+  <h3>llama.cpp 调整抽帧，按两端计算位置</h3>
+  <p class="item-meta">来源: llama.cpp / GitHub · 2026-12-20 · <a href="https://github.com/ggml-org/llama.cpp/releases/tag/b13509" target="_blank" rel="noopener">原文链接</a></p>
+  <p>llama.cpp 在 b13509 版调整了 Muse Glimmer 的视频抽帧，目标是与 Transformers 的取样结果一致。新版从两端分别计算前后半段的取样位置，保留精确的末帧索引，也处理了只有一帧的输入。</p>
+  <div class="critique">
+    <b>Janet 锐评：</b>
+    <span>剪辑师在最后一帧才亮出片名，两套工具要是抽到了不同画面，问它们片名是什么，就已经在出两道不同的题了。</span>
+  </div>
+</div>
+
+<div class="mini-card">
+  <figure class="item-image">
+    <img src="images/ollama.jpg" alt="Ollama 加入 Mistral 5 量化权重导入支持" loading="lazy" decoding="async">
+    <figcaption>Ollama / GitHub</figcaption>
+  </figure>
+  <h3>Ollama 加入 Mistral 5 量化权重导入支持</h3>
+  <p class="item-meta">来源: Ollama / GitHub · 2026-12-20 · <a href="https://github.com/ollama/ollama/releases/tag/v0.40.25" target="_blank" rel="noopener">原文链接</a></p>
+  <p>Ollama 0.40.25 的 MLX 运行组件新增对 NemoChonk，也就是 Mistral 5 的支持，可导入量化后的主干权重。命令行也有一处调整，在没有图形桌面的 Linux 环境登录时，程序会跳过自动打开浏览器这一步。</p>
+  <div class="critique">
+    <b>Janet 锐评：</b>
+    <span>远程连上一台机器，等它弹出一个根本看不见的浏览器窗口，挺扫兴。更新日志里这么小的一行，正好替机房里的人解围。</span>
+  </div>
+</div>
+
+<div class="mini-card">
+  <figure class="item-image">
+    <img src="images/guard.jpg" alt="Pydantic AI 给拦截记录加上规则名" loading="lazy" decoding="async">
+    <figcaption>Pydantic AI / GitHub</figcaption>
+  </figure>
+  <h3>Pydantic AI 给拦截记录加上规则名</h3>
+  <p class="item-meta">来源: Pydantic AI / GitHub · 2026-12-20 · <a href="https://github.com/pydantic/pydantic-ai/releases/tag/v2.83.0" target="_blank" rel="noopener">原文链接</a></p>
+  <p>Pydantic AI 在 2.83.0 版中改用通用追踪组件记录防护检查，并注明最终起决定作用的检查器。版本说明还列出一项提醒，在特定会重放调度代码的执行引擎下，代码模式的最长运行时限若被忽略，开发者会收到警告。</p>
+  <div class="critique">
+    <b>Janet 锐评：</b>
+    <span>一份稿子过了好几道检查，最后只收到“未通过”，编辑就得挨个问。知道是哪道检查做的决定，至少可以把那份样稿送对地方。</span>
+  </div>
+</div>
+</div>
+
+    <!-- ══ 04 投资视角 ════════════════════════════════════ -->
+    <div class="section-tag">
+      <span class="st-num">04</span>
+      <span class="st-divider"></span>
+      <span class="st-labels">
+        <span class="st-en">Investment &amp; Business</span>
+        <span class="st-zh">投资与商业</span>
+      </span>
+      <span class="st-rule"></span>
+    </div>
+    <div class="prediction-box">
+  <h3>投资与商业</h3>
+
+  <figure class="item-image">
+    <img src="images/robot.jpg" alt="北京人形推出五年30亿元共生计划" loading="lazy" decoding="async">
+    <figcaption>北京日报客户端</figcaption>
+  </figure>
+  <h3>北京人形推出五年30亿元共生计划</h3>
+  <p class="item-meta inverted">来源: 北京日报客户端 · 2026-12-20 · <a href="https://news.bjd.com.cn/2026/12/19/12073409.shtml" target="_blank" rel="noopener">原文链接</a></p>
+  <p>北京人形机器人创新中心在 12 月 19 日发布“共生计划”，未来五年拟投入 30 亿元生态资源，包括千台机器人本体参与学术共创、10 万个 GPU 小时的算力支持，以及场景悬赏和课题奖励。这里统计的是多类资源的计划投入。</p>
+  <div class="critique" style="background:rgba(255,255,255,0.1);">
+    <b>Janet 锐评：</b>
+    <span>对买不起整机的实验室，能连续借用一台机器人多久，比发布会上的总金额更贴近日常。学生做完第一次实验，下学期还得有机会复现。</span>
+  </div>
+  <figure class="item-image">
+    <img src="images/compute.jpg" alt="大摩估算 Anthropic 内用算力占76%" loading="lazy" decoding="async">
+    <figcaption>IT之家</figcaption>
+  </figure>
+  <h3>大摩估算 Anthropic 内用算力占76%</h3>
+  <p class="item-meta inverted">来源: IT之家 · 2026-12-20 · <a href="https://www.ithome.com/1/044/588.htm" target="_blank" rel="noopener">原文链接</a></p>
+  <p>IT之家当天报道了摩根士丹利对 2026 年底的预测。将模型训练、研发和内部使用合并计算，占各自总算力的比重，Anthropic 约为 76%，Meta 约为 64%，谷歌约为 40%。研报还提到谷歌需为搜索、YouTube 和外部云客户提供推理服务。</p>
+  <div class="critique" style="background:rgba(255,255,255,0.1);">
+    <b>Janet 锐评：</b>
+    <span>同样一批芯片，给搜索用户回一条结果，和留给实验室试下一代模型，在表里分属两栏。单看百分比，推不出哪家的实验室更大。</span>
+  </div>
+  <figure class="item-image">
+    <img src="images/capital.jpg" alt="The Verge 追问 AI 收入能否接上融资" loading="lazy" decoding="async">
+    <figcaption>The Verge</figcaption>
+  </figure>
+  <h3>The Verge 追问 AI 收入能否接上融资</h3>
+  <p class="item-meta inverted">来源: The Verge · 2026-12-20 · <a href="https://www.theverge.com/podcast/1059120/ai-backlash-2026-anthropic-openai-jensen-huang-nvidia-year-end-review" target="_blank" rel="noopener">原文链接</a></p>
+  <p>在新一期 Decoder 年终对谈中，主持人 Nilay Patel 和记者 Hayden Field 讨论了 AI 公司明年的资金压力。两人谈到私人信贷等资金流入减慢的迹象，也提出一个尚无定论的问题，客户付费增长能否赶上外部资金收缩的速度。</p>
+  <div class="critique" style="background:rgba(255,255,255,0.1);">
+    <b>Janet 锐评：</b>
+    <span>做一场产品演示，连台下的人都可能想试试。等到第二年，财务把续费单送到部门主管桌上，还剩多少人愿意签字？这才是我想听的下一集。</span>
+  </div>
+</div>
+
+
+    <!-- ══ 05 创作者工具箱 ══════════════════════════════════ -->
+    <div class="section-tag">
+      <span class="st-num">05</span>
+      <span class="st-divider"></span>
+      <span class="st-labels">
+        <span class="st-en">Creator Toolbox</span>
+        <span class="st-zh">创作者工具箱</span>
+      </span>
+      <span class="st-rule"></span>
+    </div>
+    <div class="tools-grid">
+  <h3>今日工具箱</h3>
+
+<div class="tool-card">
+  <figure class="item-image">
+    <img src="images/keys.jpg" alt="OpenCode 开放快捷键，回车可以只换行" loading="lazy" decoding="async">
+    <figcaption>OpenCode / GitHub</figcaption>
+  </figure>
+  <h2>OpenCode 开放快捷键，回车可以只换行</h2>
+  <p class="item-meta">来源: OpenCode / GitHub · 2026-12-20 · <a href="https://github.com/anomalyco/opencode/releases/tag/v2.6.5" target="_blank" rel="noopener">原文链接</a></p>
+  <p>OpenCode 2.6.5 允许重设五项发送和换行操作。在设置的快捷键页面找到提示词一栏，就能把回车留给换行，改用修饰键加回车发送。Markdown 和 HTML 的渲染预览也可切到全宽，重启后保留选择。</p>
+  <div class="critique">
+    <b>Janet 锐评：</b>
+    <span>写到“请把下面这段改成”就误发出去，眼看它开始替你猜下半句。能安安静静敲个回车，写长稿的人会懂这点快乐。</span>
+  </div>
+</div>
+</div>
+
+
+    <div class="news-card-actions output-engagement engagement-triplet" aria-label="本期反馈">
+      <div class="news-reactions" data-edition-id="2026-12-20" data-edition-title="Janet 快车箱 2026-12-20" aria-label="本期有用反馈">
+        <button class="reaction-btn" type="button" data-reaction-type="like" aria-label="觉得有用">
+          <span class="engagement-symbol" aria-hidden="true">+</span><span>有用</span><span class="reaction-count" data-reaction-count>0</span>
+        </button>
+      </div>
+      <a class="comment-toggle-btn" href="#daily-comments">
+        <span class="engagement-symbol" aria-hidden="true">··</span><span>评论</span><span class="comment-count" data-comment-count data-edition-id="2026-12-20">0</span>
+      </a>
+      <div class="share-wrap">
+        <button class="share-btn" type="button" data-share-toggle aria-haspopup="menu" aria-expanded="false"><span class="engagement-symbol" aria-hidden="true">↗</span><span>转发</span></button>
+        <div class="share-menu" role="menu" hidden>
+          <button class="share-item" type="button" data-share-action="copy">复制链接</button>
+          <button class="share-item" type="button" data-share-action="x">转发到 X</button>
+          <button class="share-item" type="button" data-share-action="weibo">转发到微博</button>
+        </div>
+      </div>
+    </div>
+
+    <section id="daily-comments" class="comments-section" data-edition-id="2026-12-20"></section>
+
+    <!-- ══ 页脚 ══════════════════════════════════════════ -->
+    <footer>
+      <span class="footer-brand">Janet 快车箱</span>
+      DATA SOURCES: The Guardian, IT之家, 中国外交部, frozen0 / Hugging Face, SupraLabs / Hugging Face, mlx-community / Hugging Face, arnab3010 / Hugging Face, llama.cpp / GitHub, Ollama / GitHub, Pydantic AI / GitHub, 北京日报客户端, The Verge, OpenCode / GitHub<br>
+      本报内容由 AI 辅助采编，经原文核验。Janet 独立出品，不构成投资建议。<br>
+      <a href="https://yaojingwen2002.github.io/janet-public-site/">janet-public-site</a> · © 2026 Janet Yao
+    </footer>
+
+  </div>
+  <script src="../../scripts/supabase-config.js"></script>
+  <script src="../../scripts/auth.js"></script>
+  <script src="../../scripts/reader-greeting.js"></script>
+  <script src="../../scripts/potato-center.js?v=potato-roll-20260617"></script>
+  <script src="../../scripts/comments.js"></script>
+  <script src="../../scripts/reactions.js"></script>
+  <script src="../../scripts/nav.js?v=potato-roll-20260617"></script>
+  <script src="../../scripts/site-audio.js?v=poster-v4-20260818b"></script>
+  <script src="../../scripts/briefing-audio.js?v=20261105" defer></script>
+  <script src="../../scripts/media-fallback-v4.js?v=poster-v4-20260818b"></script>
+  <script src="../../scripts/editorial-motion.js?v=experiment-wave-17"></script>
+  <script src="../../scripts/signal-cursor.js?v=experiment-wave-17"></script>
+  <script src="../../scripts/briefing-reading.js" defer></script>
+</body>
+</html>

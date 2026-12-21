@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "date": "2026-12-20",
+  "date": "2026-12-21",
   "timezone": "Asia/Taipei",
-  "generated_at": "2026-12-20T04:48:09.034Z",
+  "generated_at": "2026-12-21T02:42:52.340Z",
   "window": {
-    "start": "2026-12-19T00:01:00.000Z",
-    "end": "2026-12-20T00:00:00.000Z"
+    "start": "2026-12-20T00:01:00.000Z",
+    "end": "2026-12-21T00:00:00.000Z"
   },
   "policy": "采集只生成线索。入选前核验原文、发布时间、事件重复、数字、图片与开放范围；不会自动凑满17条或发布。",
   "source_results": [
@@ -14,56 +14,56 @@
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-20T04:48:08.109Z"
-    },
-    {
-      "id": "github-blog",
-      "status": "ok",
-      "raw_count": 0,
-      "count": 0,
-      "checked_at": "2026-12-20T04:48:08.116Z"
+      "checked_at": "2026-12-21T02:42:51.499Z"
     },
     {
       "id": "hf-blog",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-20T04:48:08.147Z"
+      "checked_at": "2026-12-21T02:42:51.512Z"
     },
     {
       "id": "google",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-20T04:48:08.213Z"
+      "checked_at": "2026-12-21T02:42:51.579Z"
     },
     {
-      "id": "transformers",
+      "id": "github-blog",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-20T04:48:08.472Z"
+      "checked_at": "2026-12-21T02:42:51.584Z"
+    },
+    {
+      "id": "ollama",
+      "status": "ok",
+      "raw_count": 0,
+      "count": 0,
+      "checked_at": "2026-12-21T02:42:51.946Z"
     },
     {
       "id": "langfuse",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-20T04:48:08.530Z"
+      "checked_at": "2026-12-21T02:42:51.952Z"
+    },
+    {
+      "id": "transformers",
+      "status": "ok",
+      "raw_count": 0,
+      "count": 0,
+      "checked_at": "2026-12-21T02:42:51.956Z"
     },
     {
       "id": "claude-code",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-20T04:48:08.532Z"
-    },
-    {
-      "id": "ollama",
-      "status": "ok",
-      "raw_count": 1,
-      "count": 1,
-      "checked_at": "2026-12-20T04:48:08.550Z"
+      "checked_at": "2026-12-21T02:42:51.998Z"
     },
     {
       "id": "anthropic",
@@ -140,103 +140,22 @@
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-20T04:48:08.777Z"
+      "checked_at": "2026-12-21T02:42:52.241Z"
     },
     {
       "id": "litellm",
       "status": "ok",
-      "raw_count": 1,
-      "count": 1,
-      "checked_at": "2026-12-20T04:48:08.838Z"
+      "raw_count": 0,
+      "count": 0,
+      "checked_at": "2026-12-21T02:42:52.267Z"
     },
     {
       "id": "windmill",
       "status": "ok",
-      "raw_count": 3,
-      "count": 3,
-      "checked_at": "2026-12-20T04:48:09.034Z"
+      "raw_count": 0,
+      "count": 0,
+      "checked_at": "2026-12-21T02:42:52.340Z"
     }
   ],
-  "candidates": [
-    {
-      "id": "bbb8c416511fd2aa",
-      "event_key": "ollama/ollama@v0.40.25",
-      "title": "Ollama v0.40.25",
-      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.25",
-      "published_at": "2026-12-19T09:09:59.000Z",
-      "published_raw": "2026-12-19T09:09:59Z",
-      "time_status": "in_window",
-      "source_id": "ollama",
-      "source": "Ollama",
-      "channel": "开源与版本",
-      "tier": "primary",
-      "summary": "## What's Changed * mlxrunner: draft the next block behind a lone verification by @jaingaurav in https://github.com/ollama/ollama/pull/20590 * mlxrunner: add NemoChonk (Mistral 5) with quantized trunk import by @jaingaurav in https://github.com/ollama/ollama/pull/20649 * cmd: skip opening a browser for signin on headless Linux by @BruceMacD in https://github.com/ollama/ollama/pull/20662 * mlxrunner: tokenize message text that spells a control token as text by @jaingaurav in https://github.com/ollama/ollama/pull/20661 * llama.cpp: version bump b13494 by @pdevine in https://github.com/ollama/ollama/pull/20676 * Add muse-glimmer-1.5 by @pdevine in https://github.com/ollama/ollama/pull/20680 **F",
-      "review_status": "unreviewed",
-      "also_seen_in": []
-    },
-    {
-      "id": "46954f81f21093fe",
-      "event_key": "windmill-labs/windmill@1.917.0",
-      "title": "Windmill v1.917.0",
-      "url": "https://github.com/windmill-labs/windmill/releases/tag/v1.917.0",
-      "published_at": "2026-12-19T08:46:06.000Z",
-      "published_raw": "2026-12-19T08:46:06Z",
-      "time_status": "in_window",
-      "source_id": "windmill",
-      "source": "Windmill",
-      "channel": "开源与版本",
-      "tier": "primary",
-      "summary": "## [1.917.0](https://github.com/windmill-labs/windmill/compare/v1.916.0...v1.917.0) (2026-12-19) ### Features * add a bun production mode behind an instance setting, //prod and //dev ([#13336](https://github.com/windmill-labs/windmill/issues/13336)) ([d382703](https://github.com/windmill-labs/windmill/commit/d382703a129138a342a543cfc95f37e374006ab6)) * run bun scripts compiled ahead of time with //aot ([#13331](https://github.com/windmill-labs/windmill/issues/13331)) ([74a39c9](https://github.com/windmill-labs/windmill/commit/74a39c9364c6db2d7e2af831f09461aff7d2057e)) ### Bug Fixes * back-compat for agent workers registered before suffix normalization ([#13338](https://github.com/windmill-la",
-      "review_status": "unreviewed",
-      "also_seen_in": []
-    },
-    {
-      "id": "bb81615563a98a46",
-      "event_key": "windmill-labs/windmill@1.916.0",
-      "title": "Windmill v1.916.0",
-      "url": "https://github.com/windmill-labs/windmill/releases/tag/v1.916.0",
-      "published_at": "2026-12-19T07:17:59.000Z",
-      "published_raw": "2026-12-19T07:17:59Z",
-      "time_status": "in_window",
-      "source_id": "windmill",
-      "source": "Windmill",
-      "channel": "开源与版本",
-      "tier": "primary",
-      "summary": "## [1.916.0](https://github.com/windmill-labs/windmill/compare/v1.915.1...v1.916.0) (2026-12-19) ### Features * upgrade bun to 1.5.0 ([#13335](https://github.com/windmill-labs/windmill/issues/13335)) ([53327d3](https://github.com/windmill-labs/windmill/commit/53327d3ed19f45341c45f0a66c5d8ccb2707e6a7)) --- This PR was generated with [Release Please](https://github.com/googleapis/release-please). See [documentation](https://github.com/googleapis/release-please#release-please).",
-      "review_status": "unreviewed",
-      "also_seen_in": []
-    },
-    {
-      "id": "36ef1a5a770066fd",
-      "event_key": "windmill-labs/windmill@1.915.1",
-      "title": "Windmill v1.915.1",
-      "url": "https://github.com/windmill-labs/windmill/releases/tag/v1.915.1",
-      "published_at": "2026-12-19T06:27:07.000Z",
-      "published_raw": "2026-12-19T06:27:07Z",
-      "time_status": "in_window",
-      "source_id": "windmill",
-      "source": "Windmill",
-      "channel": "开源与版本",
-      "tier": "primary",
-      "summary": "## [1.915.1](https://github.com/windmill-labs/windmill/compare/v1.915.0...v1.915.1) (2026-12-19) ### Bug Fixes * consistent response for unknown workspaces on public app routes ([#13328](https://github.com/windmill-labs/windmill/issues/13328)) ([b387e16](https://github.com/windmill-labs/windmill/commit/b387e16f1dcb0bc3883074fe0ef72b7d517b32ee)) * rate limit sign-in endpoints and stop reset leaking accounts ([#13333](https://github.com/windmill-labs/windmill/issues/13333)) ([7ac07c7](https://github.com/windmill-labs/windmill/commit/7ac07c7d4f1ebd656efaedc4e2284693dc24526e))",
-      "review_status": "unreviewed",
-      "also_seen_in": []
-    },
-    {
-      "id": "b8da3b4897c7beb6",
-      "event_key": "BerriAI/litellm@v1.114.2",
-      "title": "LiteLLM v1.114.2",
-      "url": "https://github.com/BerriAI/litellm/releases/tag/v1.114.2",
-      "published_at": "2026-12-19T02:37:14.000Z",
-      "published_raw": "2026-12-19T02:37:14Z",
-      "time_status": "in_window",
-      "source_id": "litellm",
-      "source": "LiteLLM",
-      "channel": "开源与版本",
-      "tier": "primary",
-      "summary": "## Verify this release ```bash cosign verify \\ --certificate-identity https://github.com/BerriAI/project-releaser/.github/workflows/release.yml@refs/heads/main \\ --certificate-oidc-issuer https://token.actions.githubusercontent.com \\ ghcr.io/berriai/litellm:v1.114.2 ``` Same command for `litellm-database`, `litellm-non_root` and the `docker.io/litellm/*` images ## What's new in 1.114.2 6 PRs. 1 added, 1 fixed, 2 changed. 1 needs action ### Action required - **Cost tracking and pricing:** Set `LITELLM_ENABLE_EXPERIMENTAL_SPEND_RECONCILIATION=true` or `LITELLM_ENABLE_EXPERIMENTAL_PROMPT_CACHE_ALERTS=true` to keep using either feature (#59822) ### Changes - **Vertex AI and Gemini:** Changed Gem",
-      "review_status": "unreviewed",
-      "also_seen_in": []
-    }
-  ]
+  "candidates": []
 }

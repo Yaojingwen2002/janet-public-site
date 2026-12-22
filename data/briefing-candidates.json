@@ -1,69 +1,69 @@
 {
   "schema_version": 1,
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "timezone": "Asia/Taipei",
-  "generated_at": "2026-12-21T05:21:46.438Z",
+  "generated_at": "2026-12-22T04:18:49.357Z",
   "window": {
-    "start": "2026-12-20T00:01:00.000Z",
-    "end": "2026-12-21T00:00:00.000Z"
+    "start": "2026-12-21T00:01:00.000Z",
+    "end": "2026-12-22T00:00:00.000Z"
   },
   "policy": "采集只生成线索。入选前核验原文、发布时间、事件重复、数字、图片与开放范围；不会自动凑满17条或发布。",
   "source_results": [
     {
       "id": "openai",
       "status": "ok",
-      "raw_count": 0,
-      "count": 0,
-      "checked_at": "2026-12-21T05:21:45.615Z"
-    },
-    {
-      "id": "hf-blog",
-      "status": "ok",
-      "raw_count": 0,
-      "count": 0,
-      "checked_at": "2026-12-21T05:21:45.625Z"
+      "raw_count": 5,
+      "count": 5,
+      "checked_at": "2026-12-22T04:18:48.430Z"
     },
     {
       "id": "github-blog",
       "status": "ok",
-      "raw_count": 0,
-      "count": 0,
-      "checked_at": "2026-12-21T05:21:45.630Z"
+      "raw_count": 2,
+      "count": 2,
+      "checked_at": "2026-12-22T04:18:48.451Z"
     },
     {
       "id": "google",
       "status": "ok",
-      "raw_count": 0,
-      "count": 0,
-      "checked_at": "2026-12-21T05:21:45.703Z"
+      "raw_count": 1,
+      "count": 1,
+      "checked_at": "2026-12-22T04:18:48.488Z"
+    },
+    {
+      "id": "hf-blog",
+      "status": "ok",
+      "raw_count": 2,
+      "count": 2,
+      "checked_at": "2026-12-22T04:18:48.512Z"
     },
     {
       "id": "transformers",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-21T05:21:45.955Z"
+      "checked_at": "2026-12-22T04:18:48.882Z"
     },
     {
       "id": "langfuse",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-21T05:21:46.028Z"
-    },
-    {
-      "id": "claude-code",
-      "status": "ok",
-      "raw_count": 0,
-      "count": 0,
-      "checked_at": "2026-12-21T05:21:46.034Z"
+      "checked_at": "2026-12-22T04:18:48.887Z"
     },
     {
       "id": "ollama",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-21T05:21:46.037Z"
+      "checked_at": "2026-12-22T04:18:48.894Z"
+    },
+    {
+      "id": "claude-code",
+      "status": "ok",
+      "raw_count": 1,
+      "count": 1,
+      "checked_at": "2026-12-22T04:18:48.969Z"
     },
     {
       "id": "anthropic",
@@ -138,24 +138,233 @@
     {
       "id": "n8n",
       "status": "ok",
-      "raw_count": 0,
-      "count": 0,
-      "checked_at": "2026-12-21T05:21:46.246Z"
+      "raw_count": 2,
+      "count": 1,
+      "checked_at": "2026-12-22T04:18:49.220Z"
     },
     {
       "id": "litellm",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-21T05:21:46.355Z"
+      "checked_at": "2026-12-22T04:18:49.222Z"
     },
     {
       "id": "windmill",
       "status": "ok",
-      "raw_count": 0,
-      "count": 0,
-      "checked_at": "2026-12-21T05:21:46.438Z"
+      "raw_count": 1,
+      "count": 1,
+      "checked_at": "2026-12-22T04:18:49.357Z"
     }
   ],
-  "candidates": []
+  "candidates": [
+    {
+      "id": "1609549fe24c1d29",
+      "event_key": "anthropics/claude-code@v2.1.354",
+      "title": "Claude Code v2.1.354",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.354",
+      "published_at": "2026-12-21T19:35:06.000Z",
+      "published_raw": "2026-12-21T19:35:06Z",
+      "time_status": "in_window",
+      "source_id": "claude-code",
+      "source": "Claude Code",
+      "channel": "开源与版本",
+      "tier": "primary",
+      "summary": "## What's changed - Added Claude Opus 5.6 (`claude-opus-5-6`), now the default Opus model on most plans and providers — 1M context, $4/$20 per Mtok - Added Claude Sonnet 5.6 (`claude-sonnet-5-6`), now the default Sonnet model on most plans and providers — 1M context, $2/$10 per Mtok - Changed Opus 5.5 and Sonnet 5.5 picks saved to your account to move to 5.6 (on Enterprise, once an admin allows it); model IDs in settings stay. To go back, use `/model claude-opus-5-5` - Changed effort to start at medium on Opus 5.6 and Sonnet 5.6: a level or auto-compact window you saved for Opus 5.5 or Sonnet 5.5 doesn't carry over. Set it again with `/effort` or `/autocompact` - On Enterprise plans, Opus 5.",
+      "review_status": "unreviewed",
+      "also_seen_in": []
+    },
+    {
+      "id": "67626c11204e8ab4",
+      "event_key": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+      "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
+      "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+      "published_at": "2026-12-21T18:12:39.347Z",
+      "published_raw": "2026-12-21T18:12:39.347Z",
+      "time_status": "in_window",
+      "source_id": "hf-blog",
+      "source": "Hugging Face 作者文章",
+      "channel": "论文与研究",
+      "tier": "mixed",
+      "summary": "",
+      "review_status": "unreviewed",
+      "also_seen_in": []
+    },
+    {
+      "id": "48857fa8de9b8c02",
+      "event_key": "https://blog.github.com/open-source/git/highlights-from-git-2-98/",
+      "title": "Highlights from Git 2.98",
+      "url": "https://blog.github.com/open-source/git/highlights-from-git-2-98/",
+      "published_at": "2026-12-21T17:30:16.000Z",
+      "published_raw": "Mon, 21 Dec 2026 17:30:16 +0000",
+      "time_status": "in_window",
+      "source_id": "github-blog",
+      "source": "GitHub Blog",
+      "channel": "官方发布",
+      "tier": "primary",
+      "summary": "Git 2.98 speeds up pushes into large repositories and improves performance for repositories sharing objects through alternates, while the project prepares for Git 3.0. The post Highlights from Git 2.98 appeared first on The GitHub Blog .",
+      "review_status": "unreviewed",
+      "also_seen_in": []
+    },
+    {
+      "id": "52890464b930b8e6",
+      "event_key": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+      "title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
+      "url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+      "published_at": "2026-12-21T17:08:49.530Z",
+      "published_raw": "2026-12-21T17:08:49.530Z",
+      "time_status": "in_window",
+      "source_id": "hf-blog",
+      "source": "Hugging Face 作者文章",
+      "channel": "论文与研究",
+      "tier": "mixed",
+      "summary": "",
+      "review_status": "unreviewed",
+      "also_seen_in": []
+    },
+    {
+      "id": "7b4968b29b556a7c",
+      "event_key": "https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day/",
+      "title": "These are the Copilot skills GitHub employees use every day",
+      "url": "https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day/",
+      "published_at": "2026-12-21T16:00:00.000Z",
+      "published_raw": "Mon, 21 Dec 2026 16:00:00 +0000",
+      "time_status": "in_window",
+      "source_id": "github-blog",
+      "source": "GitHub Blog",
+      "channel": "官方发布",
+      "tier": "primary",
+      "summary": "Five GitHub employees share how they work, what they automate, and how you can build a skill of your own. The post These are the Copilot skills GitHub employees use every day appeared first on The GitHub Blog .",
+      "review_status": "unreviewed",
+      "also_seen_in": []
+    },
+    {
+      "id": "71e961dcc15b7cd5",
+      "event_key": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
+      "title": "70 of our most helpful tips and prompts of 2026",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
+      "published_at": "2026-12-21T16:00:00.000Z",
+      "published_raw": "Mon, 21 Dec 2026 16:00:00 +0000",
+      "time_status": "in_window",
+      "source_id": "google",
+      "source": "Google AI",
+      "channel": "官方发布",
+      "tier": "primary",
+      "summary": "Here are 70 of Google's most helpful AI tips and prompts from 2026 for Gemini, Gemini Notebook, AI Mode in Search, Google Photos, and more.",
+      "review_status": "unreviewed",
+      "also_seen_in": []
+    },
+    {
+      "id": "cbe1239688f878ef",
+      "event_key": "windmill-labs/windmill@1.918.0",
+      "title": "Windmill v1.918.0",
+      "url": "https://github.com/windmill-labs/windmill/releases/tag/v1.918.0",
+      "published_at": "2026-12-21T15:45:45.000Z",
+      "published_raw": "2026-12-21T15:45:45Z",
+      "time_status": "in_window",
+      "source_id": "windmill",
+      "source": "Windmill",
+      "channel": "开源与版本",
+      "tier": "primary",
+      "summary": "## [1.918.0](https://github.com/windmill-labs/windmill/compare/v1.917.0...v1.918.0) (2026-12-21) ### Features * make integrations easier to find in the flow step picker ([#13289](https://github.com/windmill-labs/windmill/issues/13289)) ([4dc8ca0](https://github.com/windmill-labs/windmill/commit/4dc8ca0517b5d4179a67e63ffb2ad36a69e79885)) * Slack Socket Mode for instances Slack cannot reach ([#13353](https://github.com/windmill-labs/windmill/issues/13353)) ([ed7e7c5](https://github.com/windmill-labs/windmill/commit/ed7e7c50fe74d0e1ae3c4d542522c125b4603e8d)) ### Bug Fixes * apply token path scope when toggling the error handler ([#13364](https://github.com/windmill-labs/windmill/issues/13364)) ",
+      "review_status": "unreviewed",
+      "also_seen_in": []
+    },
+    {
+      "id": "9935b53850acd722",
+      "event_key": "https://openai.com/index/voyager",
+      "title": "Introducing OpenAI Voyager",
+      "url": "https://openai.com/index/voyager",
+      "published_at": "2026-12-21T14:00:00.000Z",
+      "published_raw": "Mon, 21 Dec 2026 14:00:00 GMT",
+      "time_status": "in_window",
+      "source_id": "openai",
+      "source": "OpenAI",
+      "channel": "官方发布",
+      "tier": "primary",
+      "summary": "OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve previously impossible results.",
+      "review_status": "unreviewed",
+      "also_seen_in": []
+    },
+    {
+      "id": "8f7a93925ce343d5",
+      "event_key": "n8n-io/n8n@2.50.17",
+      "title": "n8n v2",
+      "url": "https://github.com/n8n-io/n8n/releases/tag/v2",
+      "published_at": "2026-12-21T08:20:31.000Z",
+      "published_raw": "2026-12-21T08:20:31Z",
+      "time_status": "in_window",
+      "source_id": "n8n",
+      "source": "n8n",
+      "channel": "开源与版本",
+      "tier": "primary",
+      "summary": "## [2.50.17](https://github.com/n8n-io/n8n/compare/n8n@2.50.16...n8n@2.50.17) (2026-12-21) ### Bug Fixes * **API:** Stream executions with run data so the main is not blocked ([#48169](https://github.com/n8n-io/n8n/issues/48169)) ([102e52e](https://github.com/n8n-io/n8n/commit/102e52e61b8a6f0e58e2a04f91415a0b217a587c)) * **editor:** Keep the \"Shared with me\" filter when the credentials list loads again ([#48156](https://github.com/n8n-io/n8n/issues/48156)) ([0afffc3](https://github.com/n8n-io/n8n/commit/0afffc3cd7b888b72c118f966ae3ac0ed9c15ba1)) * **editor:** Keep the credential Save button disabled until the credential name loads ([#48178](https://github.com/n8n-io/n8n/issues/48178)) ([1d6b",
+      "review_status": "unreviewed",
+      "also_seen_in": []
+    },
+    {
+      "id": "446ffdd3202a17c5",
+      "event_key": "https://openai.com/index/gpt-ada-physics",
+      "title": "GPT-Ada helps physicists make progress on decades-old problems",
+      "url": "https://openai.com/index/gpt-ada-physics",
+      "published_at": "2026-12-21T06:00:00.000Z",
+      "published_raw": "Mon, 21 Dec 2026 06:00:00 GMT",
+      "time_status": "in_window",
+      "source_id": "openai",
+      "source": "OpenAI",
+      "channel": "官方发布",
+      "tier": "primary",
+      "summary": "In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real time.",
+      "review_status": "unreviewed",
+      "also_seen_in": []
+    },
+    {
+      "id": "7686e777aa8296aa",
+      "event_key": "https://openai.com/index/next-generation-game-development",
+      "title": "The next generation of game development",
+      "url": "https://openai.com/index/next-generation-game-development",
+      "published_at": "2026-12-21T05:44:00.000Z",
+      "published_raw": "Mon, 21 Dec 2026 05:44:00 GMT",
+      "time_status": "in_window",
+      "source_id": "openai",
+      "source": "OpenAI",
+      "channel": "官方发布",
+      "tier": "primary",
+      "summary": "OpenAI used GPT-Ada to build two games in two weeks. We adapted CRITTERZ with the filmmakers and built Bite Size Town from scratch.",
+      "review_status": "unreviewed",
+      "also_seen_in": []
+    },
+    {
+      "id": "8d12fe1fc95325c9",
+      "event_key": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
+      "title": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3",
+      "url": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
+      "published_at": "2026-12-21T00:00:00.000Z",
+      "published_raw": "Mon, 21 Dec 2026 00:00:00 GMT",
+      "time_status": "needs_time_review",
+      "source_id": "openai",
+      "source": "OpenAI",
+      "channel": "官方发布",
+      "tier": "primary",
+      "summary": "With GPT-6.3 Astra, Hebbia helps deal teams spend less time piecing together numbers and more time weighing what they mean.",
+      "review_status": "unreviewed",
+      "also_seen_in": []
+    },
+    {
+      "id": "7bcfd617ed679f32",
+      "event_key": "https://openai.com/index/introducing-gpt-6-2-cyber",
+      "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+      "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+      "published_at": "2026-12-21T00:00:00.000Z",
+      "published_raw": "Mon, 21 Dec 2026 00:00:00 GMT",
+      "time_status": "needs_time_review",
+      "source_id": "openai",
+      "source": "OpenAI",
+      "channel": "官方发布",
+      "tier": "primary",
+      "summary": "Meet GPT-6.2 Cyber, OpenAI’s newest cybersecurity model for vulnerability research and binary reverse engineering, with early access through Daybreak Red.",
+      "review_status": "unreviewed",
+      "also_seen_in": []
+    }
+  ]
 }

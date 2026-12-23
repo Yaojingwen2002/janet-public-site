@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-janet-experiment="signal-wave-17" data-janet-design="poster-v4">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Janet 快车箱 · AI 晨报 · 2026-12-23 · VOL 449</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/icons/logo-mark.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/icons/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../styles/potato-center.css?v=potato-roll-20260617">
+  <link rel="stylesheet" href="../../styles/comments.css">
+  <link rel="stylesheet" href="../../styles/briefing-audio.css?v=20261105">
+  <link rel="stylesheet" href="../../styles/briefing-reading.css?v=reader-20261110-2">
+  <link rel="stylesheet" href="../../styles/signal-cursor.css?v=experiment-wave-17">
+  <style>
+/* ═══════════════════════════════════════════════════
+   Janet 快车箱 · 晨报模板
+   项目内模板 · codex-briefing-system/templates/template.html
+   色彩: 纸白 / 深墨绿 / 琥珀金 / 信号绿
+   字体: Avenir / SF Pro (标题) · SF Pro Text (正文) · SF Mono (元数据)
+   ═══════════════════════════════════════════════════ */
+
+/* ── Variables ──────────────────────────────────────── */
+:root {
+  /* 品牌色 */
+  --green:        #1A3A2A;
+  --green-mid:    #2D5A40;
+  --green-light:  rgba(26, 58, 42, .09);
+  --amber:        #C17A2E;
+  --amber-mid:    #A36424;
+  --amber-light:  rgba(193, 122, 46, .10);
+  --signal:       #18E299;
+  --signal-dim:   rgba(24, 226, 153, .10);
+  --signal-bdr:   rgba(24, 226, 153, .28);
+  /* 文字 */
+  --ink:          #0d0d0d;
+  --ink-2:        #3D3D38;
+  --ink-3:        #7A7A72;
+  --ink-4:        #B0B0A8;
+  /* 纸面 */
+  --paper:        #FAFAF7;
+  --surface:      #F2EDE6;
+  --surface-2:    #EAE4DC;
+  --border:       rgba(0, 0, 0, .08);
+  --border-mid:   rgba(0, 0, 0, .13);
+  /* 字体 */
+  --mono:         'SF Mono', 'SFMono-Regular', ui-monospace, Menlo, monospace;
+  --sans:         'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+  --display:      'Avenir Next', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+  /* render-output.mjs injectCoverStyles 依赖 --brand / --brand-sub */
+  --brand:        var(--signal);
+  --brand-sub:    var(--signal-dim);
+}
+
+/* ── Reset ──────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; }
+body {
+  background: var(--paper);
+  color: var(--ink-2);
+  font-family: var(--sans);
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+img { display: block; max-width: 100%; }
+a { color: var(--green); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 2px; }
+
+/* ── 容器 ────────────────────────────────────────────── */
+.container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 24px 96px;
+}
+
+/* ══════════════════════════════════════════════════════
+   报头 Masthead
+   ══════════════════════════════════════════════════════ */
+header {
+  padding-top: 44px;
+  margin-bottom: 36px;
+}
+
+.masthead-top-rule {
+  width: 100%;
+  height: 3px;
+  background: var(--green);
+  margin-bottom: 14px;
+}
+
+.slogan {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  padding-bottom: 13px;
+  border-bottom: 1px solid var(--border-mid);
+  margin-bottom: 20px;
+}
+
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  padding-bottom: 18px;
+}
+
+.logo {
+  display: block;
+  font-family: var(--display);
+  font-size: clamp(40px, 7.5vw, 66px);
+  font-weight: 600;
+  letter-spacing: -2.5px;
+  color: var(--ink);
+  line-height: 0.93;
+  margin-bottom: 9px;
+}
+
+.briefing-brand {
+  display: inline-flex;
+  margin: 0 0 18px;
+}
+
+.briefing-brand img {
+  display: block;
+  width: 138px;
+  height: auto;
+}
+
+.logo-sub {
+  display: block;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  color: var(--amber);
+  text-transform: uppercase;
+}
+
+.date-block { text-align: right; flex-shrink: 0; }
+
+.date-info {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0.3px;
+}
+
+.vol-info {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-3);
+  letter-spacing: 0.5px;
+  margin-top: 5px;
+}
+
+.masthead-bottom-rule {
+  width: 100%;
+  height: 1.5px;
+  background: var(--ink);
+}
+
+/* ══════════════════════════════════════════════════════
+   导语 Intro
+   ══════════════════════════════════════════════════════ */
+.intro-box {
+  padding: 26px 30px;
+  border-left: 3px solid var(--amber);
+  background: var(--amber-light);
+  border-radius: 0 14px 14px 0;
+  margin: 32px 0 40px;
+  font-size: 15px;
+  color: var(--ink-2);
+  line-height: 1.84;
+}
+
+.reader-greeting-line {
+  margin: 0 0 10px;
+  color: var(--ink);
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+.reader-greeting-line strong {
+  color: var(--green);
+  font-weight: 800;
+}
+
+.intro-copy > :first-child { margin-top: 0; }
+.intro-copy > :last-child { margin-bottom: 0; }
+
+/* ══════════════════════════════════════════════════════
+   趋势卡 Trend card   (.trend-card 由 generateTrend() 生成)
+   ══════════════════════════════════════════════════════ */
+.trend-card {
+  border: 1.5px solid var(--amber);
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(193, 122, 46, .07) 0%, rgba(193, 122, 46, .02) 100%);
+  padding: 28px 30px;
+  margin-bottom: 48px;
+}
+
+.trend-card h2 {
+  font-family: var(--display);
+  font-size: clamp(18px, 2.8vw, 24px);
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.5px;
+  line-height: 1.22;
+  margin-bottom: 16px;
+}
+
+.trend-card p {
+  font-size: 15px;
+  color: var(--ink-2);
+  line-height: 1.84;
+  margin-bottom: 14px;
+}
+.trend-card p:last-child { margin-bottom: 0; }
+
+/* ══════════════════════════════════════════════════════
+   分区标签 Section tag
+   HTML 结构见模板 body — 使用 spans 分色
+   ══════════════════════════════════════════════════════ */
+.section-tag {
+  display: flex;
+  align-items: center;
+  margin: 60px 0 26px;
+  gap: 0;
+  line-height: 1;
+}
+
+.st-num {
+  font-family: var(--display);
+  font-size: 44px;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--amber);
+  line-height: 1;
+  flex-shrink: 0;
+  margin-right: 14px;
+}
+
+.st-divider {
+  width: 1px;
+  height: 34px;
+  background: var(--border-mid);
+  flex-shrink: 0;
+  margin-right: 14px;
+}
+
+.st-labels {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.st-en {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  line-height: 1;
+}
+
+.st-zh {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-3);
+  letter-spacing: 0.3px;
+  line-height: 1;
+}
+
+.st-rule {
+  flex: 1;
+  height: 1px;
+  background: var(--border-mid);
+  margin-left: 18px;
+}
+
+/* ══════════════════════════════════════════════════════
+   主卡片 .card   (section_1 全球要闻，大卡)
+   由 buildCard(item, isMini=false) 生成
+   ══════════════════════════════════════════════════════ */
+.card {
+  border: 1px solid var(--border-mid);
+  border-radius: 18px;
+  padding: 26px 28px 22px;
+  margin-bottom: 22px;
+  background: #fff;
+  box-shadow: 0 1px 10px rgba(26, 58, 42, .05), 0 4px 18px rgba(26, 58, 42, .04);
+}
+.card:last-child { margin-bottom: 0; }
+
+.card h2 {
+  font-family: var(--display);
+  font-size: clamp(20px, 3.2vw, 26px);
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.5px;
+  line-height: 1.16;
+  margin-bottom: 10px;
+}
+
+.card > p { font-size: 15px; color: var(--ink-2); line-height: 1.80; }
+
+/* ── 图片：保留信息完整，使用 contain ───────────────── */
+/* 高特异度覆盖 injectCoverStyles 注入的 object-fit: cover */
+.card .item-image img,
+.mini-card .item-image img,
+.prediction-box .item-image img,
+.tool-card .item-image img {
+  object-fit: contain !important;
+}
+
+/* ══════════════════════════════════════════════════════
+   小卡片 .mini-card   (section_2/3 模型动态/技术深度)
+   由 buildCard(item, isMini=true) 生成
+   ══════════════════════════════════════════════════════ */
+.mini-card {
+  border: 1px solid var(--border-mid);
+  border-radius: 14px;
+  padding: 20px 22px;
+  background: #fff;
+  box-shadow: 0 1px 8px rgba(26, 58, 42, .04);
+}
+
+.mini-card h3 {
+  font-family: var(--display);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.3px;
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+
+.mini-card > p { font-size: 14px; color: var(--ink-2); line-height: 1.74; }
+
+/* ── 两列网格 (section_2 / section_3) ──────────────── */
+.grid-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+/* ══════════════════════════════════════════════════════
+   Janet 锐评 .critique
+   由 buildCard() 内嵌生成
+   ══════════════════════════════════════════════════════ */
+.critique {
+  margin-top: 18px;
+  padding: 13px 16px;
+  background: var(--signal-dim);
+  border-left: 3px solid var(--signal);
+  border-radius: 0 10px 10px 0;
+}
+
+.critique b {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--green-mid);
+  display: block;
+  margin-bottom: 7px;
+}
+
+.critique span {
+  font-size: 14px;
+  font-style: italic;
+  color: var(--ink-2);
+  line-height: 1.72;
+}
+
+/* ══════════════════════════════════════════════════════
+   投资预测 .prediction-box   (section_4)
+   由 generateInvestment() 生成
+   ══════════════════════════════════════════════════════ */
+.prediction-box {
+  background: var(--green);
+  color: #fff;
+  padding: 32px;
+  border-radius: 20px;
+}
+
+.prediction-box h3 {
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, .92);
+  margin-bottom: 24px;
+  letter-spacing: -0.3px;
+  line-height: 1.2;
+}
+
+.prediction-box > p {
+  color: rgba(255, 255, 255, .82);
+  font-size: 15px;
+  line-height: 1.80;
+  margin-bottom: 14px;
+}
+
+/* 深色背景内的锐评 */
+.prediction-box .critique {
+  background: rgba(24, 226, 153, .12);
+  border-left-color: var(--signal);
+}
+.prediction-box .critique b  { color: var(--signal); }
+.prediction-box .critique span { color: rgba(255, 255, 255, .88); }
+
+/* ══════════════════════════════════════════════════════
+   工具箱 .tools-grid + .tool-card   (section_5)
+   由 generateTools() 生成
+   ══════════════════════════════════════════════════════ */
+.tools-grid {
+  background: var(--surface);
+  border: 1.5px dashed rgba(193, 122, 46, .5);
+  border-radius: 20px;
+  padding: 28px;
+}
+
+.tools-grid > h3 {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 22px;
+}
+
+.tool-card {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 22px;
+  margin-bottom: 14px;
+  background: #fff;
+  box-shadow: 0 1px 6px rgba(26, 58, 42, .04);
+}
+.tool-card:last-child { margin-bottom: 0; }
+
+.tool-card h2 {
+  font-family: var(--display);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.3px;
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+
+.tool-card > p { font-size: 14px; color: var(--ink-2); line-height: 1.74; }
+
+/* ══════════════════════════════════════════════════════
+   页脚 Footer
+   ══════════════════════════════════════════════════════ */
+footer {
+  margin-top: 80px;
+  padding-top: 26px;
+  border-top: 2.5px solid var(--amber);
+  text-align: center;
+  color: var(--ink-3);
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.9;
+}
+
+.footer-brand {
+  display: block;
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 600;
+  font-style: italic;
+  color: var(--green);
+  letter-spacing: -0.5px;
+  margin-bottom: 14px;
+}
+
+footer a { color: var(--green); }
+
+/* ══════════════════════════════════════════════════════
+   响应式
+   ══════════════════════════════════════════════════════ */
+@media (max-width: 680px) {
+  .main-header    { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .date-block     { text-align: left; }
+  .grid-layout    { grid-template-columns: 1fr; }
+  .intro-box      { padding: 20px 22px; }
+  .trend-card     { padding: 22px; }
+  .prediction-box { padding: 24px 22px; }
+  .tools-grid     { padding: 22px; }
+  .card           { padding: 20px; }
+  .mini-card,
+  .tool-card      { padding: 18px; }
+  .st-num         { font-size: 36px; }
+  .section-tag    { margin-top: 48px; }
+}
+
+@media (max-width: 400px) {
+  .container  { padding: 0 16px 72px; }
+  header      { padding-top: 32px; }
+  .logo       { letter-spacing: -2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+  
+ .janet-cover { position: relative; width: 100%; aspect-ratio: 21 / 9; margin: 0 0 34px; overflow: hidden; border: 1px solid rgba(0,0,0,0.12); background: #050706; }
+ .janet-cover-img { width: 100%; height: 100%; display: block; object-fit: cover; filter: contrast(1.05) saturate(0.9); }
+ .janet-cover-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(20px, 4vw, 44px); color: #fff; background: linear-gradient(180deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.68) 100%); }
+ .janet-cover-meta { font-family: var(--mono); font-size: 12px; font-weight: 800; letter-spacing: 0.16em; color: var(--brand); margin-bottom: 10px; text-transform: uppercase; }
+ .janet-cover h1 { margin: 0; max-width: 720px; color: #fff !important; font-size: clamp(30px, 6vw, 58px); line-height: 0.98; font-weight: 950; letter-spacing: 0; }
+ .janet-cover p { margin: 12px 0 0; max-width: 620px; color: rgba(255,255,255,0.88); font-size: clamp(14px, 2.2vw, 18px); font-weight: 650; }
+ .item-image { position: relative; margin: 0 0 16px; border: 1px solid rgba(0,0,0,0.08); border-radius: 14px; overflow: hidden; background: #050706; }
+ .item-image img { width: 100%; aspect-ratio: 16 / 9; display: block; object-fit: cover; }
+ .mini-card .item-image img { max-height: 170px; }
+ .prediction-box .item-image { border-color: rgba(255,255,255,0.12); }
+ .item-image figcaption { position: absolute; right: 10px; bottom: 10px; max-width: calc(100% - 20px); padding: 5px 8px; border-radius: 999px; background: rgba(0,0,0,0.58); color: rgba(255,255,255,0.72); font-size: 10px; line-height: 1; }
+ .item-meta { font-family: var(--mono); font-size: 12px; color: #666; margin: 0 0 12px; }
+ .item-meta a { color: var(--brand); text-decoration: none; font-weight: 700; }
+ .item-meta.inverted { color: rgba(255,255,255,0.62); }
+ @media (max-width: 640px) { .janet-cover { aspect-ratio: 16 / 9; } .janet-cover-overlay { padding: 20px; } }
+
+ </style>
+  <link rel="stylesheet" href="../../styles/brand-system.css?v=brand-20260728-2">
+  <link rel="stylesheet" href="../../styles/experiment-editorial.css?v=experiment-wave-17">
+  <link rel="stylesheet" href="../../styles/material-system-v4.css?v=poster-v4-20260818b">
+  <link rel="stylesheet" href="../../styles/site-audio-v4.css?v=poster-v4-20260818b">
+  <link rel="stylesheet" href="../../styles/potato-center-v4.css?v=poster-v4-20260818b">
+</head>
+<body class="briefing-output-page" data-audio-policy="ambient" data-material-scene="editorial">
+  <div class="potato-center" data-potato-center>
+    <button class="potato-half potato-user-trigger" type="button" aria-label="打开个人中心" aria-expanded="false" data-potato-user-trigger>
+      <span class="potato-user-label" data-potato-user-label data-loading="true">登</span>
+    </button>
+    <button class="potato-half potato-menu-trigger" type="button" aria-label="打开站点菜单" aria-expanded="false" aria-controls="mobile-nav-menu" data-potato-menu-trigger>
+      <span class="potato-menu-icon">☰</span>
+    </button>
+  </div>
+  <div class="mobile-nav-menu" id="mobile-nav-menu">
+    <a href="../../index.html">首页</a>
+    <a href="../../news.html">Janet 快车箱</a>
+    <a href="../../portfolio.html">作品库</a>
+    <a href="../../index.html#about">关于 Janet</a>
+    <a href="../../index.html#contact">联系</a>
+  </div>
+  <div class="container">
+
+    <!-- ══ 报头 ══════════════════════════════════════════ -->
+    <header>
+      <div class="masthead-top-rule"></div>
+      <div class="slogan">中国创作者视角 · 全球 AI 前沿 · 每日信号过滤</div>
+      <div class="main-header">
+        <div>
+          <a class="briefing-brand" href="../../index.html" aria-label="返回 Janet 首页">
+            <img src="../../assets/icons/logo-lockup-horizontal.svg" alt="Janet">
+          </a>
+          <span class="logo">Janet 快车箱</span>
+          <span class="logo-sub">AI Daily Briefing</span>
+        </div>
+        <div class="date-block">
+          <div class="date-info">2026-12-23</div>
+          <div class="vol-info">VOL 449</div>
+        </div>
+      </div>
+      <div class="masthead-bottom-rule"></div>
+    </header>
+
+ <section class="janet-cover" data-janet-cover="true">
+  <img src="cover.png" alt="挂在脖子上的月租" class="janet-cover-img">
+  <div class="janet-cover-overlay">
+   <div class="janet-cover-meta">2026-12-23 // VOL_449</div>
+   <h1>挂在脖子上的月租</h1>
+   <p>一条 AI 吊坠，按新价戴一年要花 11988 美元</p>
+  </div>
+ </section>
+
+
+    <!-- 封面图由 render-output.mjs 在 </header> 后注入 -->
+    <section data-briefing-audio data-content-url="content.json" aria-label="本期晨报语音播报"></section>
+
+    <!-- ══ 导语 ══════════════════════════════════════════ -->
+    <div class="intro-box">
+      <p class="reader-greeting-line"><strong data-reader-greeting>读者</strong>，早。</p>
+      <div class="intro-copy">每月 999 美元，按月付满一年就是 11988 美元。Friend 给挂在脖子上的 AI 朋友开出了新价。另一边，Grammarly 母公司同意就写作建议旁的专家署名问题付费和解。今天还有两份很适合对着看的成绩单，一份给发票打分，一份给有声书挑语气。<br><br>本期包括 5 条全球要闻、4 条模型动态、4 条技术深度，以及投资视角和工具箱推荐。<br><br>保持好奇，保持判断。</div>
+    </div>
+
+    <!-- ══ 今日趋势 ════════════════════════════════════════ -->
+    <div class="trend-card">
+  <h2>今日趋势</h2>
+  <p>同样是给一段对话标价，Friend 算的是陪一个人聊上一个月要用多少算力。Grammarly 的和解条款里，另有一项得坐下来谈的费用。如果一条修改意见旁边要放上某位作者的姓名，往后得先问本人愿不愿意，再谈报酬。</p>
+  <p>做有声书和读发票的两个小项目，倒像出了一对考题。一个能给每句台词填好情绪栏，却只猜对了约一半的情绪。另一个读完每张测试发票都能交出格式正确的文件，五张里仍有约一张没能全对。软件能顺利收下这份作业，校对的人还有得忙。</p>
+</div>
+
+    <!-- ══ 01 全球要闻 ════════════════════════════════════ -->
+    <div class="section-tag">
+      <span class="st-num">01</span>
+      <span class="st-divider"></span>
+      <span class="st-labels">
+        <span class="st-en">Key Intelligence</span>
+        <span class="st-zh">全球要闻</span>
+      </span>
+      <span class="st-rule"></span>
+    </div>
+    <div class="top-stories"><div class="card">
+  <figure class="item-image">
+    <img src="images/friend.jpg" alt="Friend 推出吊坠套餐，月费999美元" loading="lazy" decoding="async">
+    <figcaption>TechCrunch</figcaption>
+  </figure>
+  <h2>Friend 推出吊坠套餐，月费999美元</h2>
+  <p class="item-meta">来源: TechCrunch · 2026-12-23 · <a href="https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month/" target="_blank" rel="noopener">原文链接</a></p>
+  <p>Friend 创始人阿维·希夫曼向 TechCrunch 确认，新款 AI 吊坠连同软件每月收费 999 美元，按需提供免费换新和升级。助手除了聊天，还能浏览网页、代为购物。网页版每月有 50 条免费消息，超出后订阅价为每月 199 美元。创始人预计下周开始发货，报道发出时官网尚未开售。</p>
+  <div class="critique">
+    <b>Janet 锐评：</b>
+    <span>如果一个月只戴了三个早晨，这条项链还是收你 999 美元。希夫曼说，活跃用户每月的模型推理成本就有 500 到 900 美元，这是他给出的估算。可一个人聊得越久，厂商的账单就越长，使用者那边怎么算呢？有时候朋友最贴心的举动，是听见你说累了，安静地陪你走完那段路。</span>
+  </div>
+</div>
+
+<div class="card">
+  <figure class="item-image">
+    <img src="images/expert.jpg" alt="Grammarly 母公司将用300万至350万美元和解" loading="lazy" decoding="async">
+    <figcaption>The Verge</figcaption>
+  </figure>
+  <h2>Grammarly 母公司将用300万至350万美元和解</h2>
+  <p class="item-meta">来源: The Verge · 2026-12-23 · <a href="https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement" target="_blank" rel="noopener">原文链接</a></p>
+  <p>据 The Verge 报道，Superhuman 同意支付 300 万至 350 万美元，就 Grammarly 的专家审阅功能与原告达成和解。该功能今年 3 月已停用。原告律师称，按和解条款，至少三年内，若公司在相关商业功能中具名展示专家意见，需取得同意、说明姓名用途并按约付费。</p>
+  <div class="critique">
+    <b>Janet 锐评：</b>
+    <span>编辑说“我请她看过这篇稿子”，我会立刻坐直一点，翻回去找她在哪儿画了线。名字出现在批注旁边，读者会很自然地补出一个场景，有人花了时间读完这段话，觉得这里不妥。即便机器恰好也挑出了同一个毛病，它借来的那份人情，仍然没有发生过。</span>
+  </div>
+</div>
+
+<div class="card">
+  <figure class="item-image">
+    <img src="images/photo.jpg" alt="苹果开放图片检查页，可查 AI 编辑标记" loading="lazy" decoding="async">
+    <figcaption>IT之家</figcaption>
+  </figure>
+  <h2>苹果开放图片检查页，可查 AI 编辑标记</h2>
+  <p class="item-meta">来源: IT之家 · 2026-12-23 · <a href="https://www.ithome.com/1/046/014.htm" target="_blank" rel="noopener">原文链接</a></p>
+  <p>IT之家报道，苹果在 iOS 27.3 等系统中为部分由苹果智能生成或编辑的图像加入签名元数据，包含创建或更新时间和 AI 处理标记。苹果的检查页列举了图乐园和照片清理等功能，并说明检查在本机浏览器完成，图片不会上传给苹果。</p>
+  <div class="critique">
+    <b>Janet 锐评：</b>
+    <span>旅行照里抹掉半只闯进画面的背包，和凭空画出整座雪山，读者大概会有两种感受。查到标记之后，仍然有必要问问摄影师具体改了哪里。</span>
+  </div>
+</div>
+
+<div class="card">
+  <figure class="item-image">
+    <img src="images/devin.jpg" alt="Devin 上线苹果商店，手机可合并代码" loading="lazy" decoding="async">
+    <figcaption>TechCrunch</figcaption>
+  </figure>
+  <h2>Devin 上线苹果商店，手机可合并代码</h2>
+  <p class="item-meta">来源: TechCrunch · 2026-12-23 · <a href="https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/" target="_blank" rel="noopener">原文链接</a></p>
+  <p>Cognition 的编程助手 Devin 结束候补测试，向 iPhone 和 iPad 用户开放下载。开发者可以发起云端任务、查看待决定事项，审阅并合并代码改动。关掉应用后任务仍会继续。安卓版目前在 Google Play 公开测试。</p>
+  <div class="critique">
+    <b>Janet 锐评：</b>
+    <span>坐地铁时收到一条需要拍板的通知，顺手就能点开对应的改动。我倒希望待办列表里也能看出这次改了几百行，好决定要不要等到工位再看。</span>
+  </div>
+</div>
+
+<div class="card">
+  <figure class="item-image">
+    <img src="images/ride.jpg" alt="文远知行将与优步在伦敦开展路测" loading="lazy" decoding="async">
+    <figcaption>TechCrunch</figcaption>
+  </figure>
+  <h2>文远知行将与优步在伦敦开展路测</h2>
+  <p class="item-meta">来源: TechCrunch · 2026-12-23 · <a href="https://techcrunch.com/2026/12/22/uber-and-weride-expand-self-driving-vehicle-partnership-to-london/" target="_blank" rel="noopener">原文链接</a></p>
+  <p>优步宣布，文远知行预计未来几周将 GXR 自动驾驶汽车带到伦敦，先进行道路测绘和车辆测试。英国政府已于今年 5 月开放自动驾驶试点申请。截至报道发布，伦敦尚无商业运营的无人出租车服务。</p>
+  <div class="critique">
+    <b>Janet 锐评：</b>
+    <span>同一条街，车能沿着地图开过去，和乘客能在剧院散场后从人群里找到车，中间还差一次很具体的路边会合。</span>
+  </div>
+</div>
+</div>
+
+    <!-- ══ 02 模型动态 ════════════════════════════════════ -->
+    <div class="section-tag">
+      <span class="st-num">02</span>
+      <span class="st-divider"></span>
+      <span class="st-labels">
+        <span class="st-en">Model Updates</span>
+        <span class="st-zh">模型动态</span>
+      </span>
+      <span class="st-rule"></span>
+    </div>
+    <div class="grid-layout"><div class="mini-card">
+  <figure class="item-image">
+    <img src="images/kimi.webp" alt="月之暗面推出首款 Flash，权重稍后开放" loading="lazy" decoding="async">
+    <figcaption>SiliconANGLE</figcaption>
+  </figure>
+  <h3>月之暗面推出首款 Flash，权重稍后开放</h3>
+  <p class="item-meta">来源: SiliconANGLE · 2026-12-23 · <a href="https://siliconangle.com/2026/12/22/moonshot-launches-kimi-k3-2-flash-the-companys-first-small-model-for-everyday-work/" target="_blank" rel="noopener">原文链接</a></p>
+  <p>Kimi K3.2 Flash 支持 100 万词元上下文，可接收图片和视频。月之暗面称，该模型正陆续进入 Kimi 应用、网页、Kimi Work 和 Kimi Code，复杂任务上仍落后于 K3.1 Pro。接口和权重计划在未来几周开放，接口每百万非缓存输入词元定价 0.30 美元，输出 1.20 美元。</p>
+  <div class="critique">
+    <b>Janet 锐评：</b>
+    <span>读一大摞材料只回一页摘要，和拿三行提纲扩写一整套脚本，账单的重头刚好倒过来。输出单价是普通输入的四倍，这个差别比名字里的“快”好算。</span>
+  </div>
+</div>
+
+<div class="mini-card">
+  <figure class="item-image">
+    <img src="images/book.jpg" alt="有声书微调模型给台词标情绪，命中约55%" loading="lazy" decoding="async">
+    <figcaption>heyanzhuo / Hugging Face</figcaption>
+  </figure>
+  <h3>有声书微调模型给台词标情绪，命中约55%</h3>
+  <p class="item-meta">来源: heyanzhuo / Hugging Face · 2026-12-23 · <a href="https://huggingface.co/heyanzhuo/qwen-audiobook-director-lora" target="_blank" rel="noopener">原文链接</a></p>
+  <p>开发者 heyanzhuo 发布基于 Qwen3.5 的 20 亿参数模型独立微调的适配器，逐句给出情绪和演绎提示，供后续配音使用。作者自报，在单独留出的两章共 494 句验证文本中，所有输出均符合格式，12 类情绪判断准确率为 54.66%。</p>
+  <div class="critique">
+    <b>Janet 锐评：</b>
+    <span>“你可算来了”能读出如释重负，也能读出一肚子火。配音演员可能翻到上一页才敢开口，这个工具给的提示，正好可以当排练时的第一种读法。</span>
+  </div>
+</div>
+
+<div class="mini-card">
+  <figure class="item-image">
+    <img src="images/bill.jpg" alt="发票识别微调版整张答对率升至79.3%" loading="lazy" decoding="async">
+    <figcaption>arpandeb / Hugging Face</figcaption>
+  </figure>
+  <h3>发票识别微调版整张答对率升至79.3%</h3>
+  <p class="item-meta">来源: arpandeb / Hugging Face · 2026-12-23 · <a href="https://huggingface.co/arpandeb/indian-gst-invoice-reader-lora" target="_blank" rel="noopener">原文链接</a></p>
+  <p>开发者 arpandeb 发布针对印度商品和服务税发票的独立微调适配器，底座为 Qwen3-VL 8B。训练只用合成发票。按作者自报，在三种未见版式的 300 张合成测试图中，所有字段和明细均通过的比例从 26.7% 升至 79.3%。金额允许相差 1 卢比，约半数票面没有单列评分要求的纳税人识别码。</p>
+  <div class="critique">
+    <b>Janet 锐评：</b>
+    <span>一张发票上有个号码没单独印出来，答案却要求填上。熟悉当地票据的人知道它藏在另一个编号里，基础模型收到的提示里没这句解释。我很想看多做一次对照，把这条规则明明白白写进题目，两边再各读一遍，原来五十多个百分点的差距还能剩多少？</span>
+  </div>
+</div>
+
+<div class="mini-card">
+  <figure class="item-image">
+    <img src="images/supra.jpg" alt="SupraLabs 用单卡训练约1亿参数模型" loading="lazy" decoding="async">
+    <figcaption>SupraLabs / Hugging Face</figcaption>
+  </figure>
+  <h3>SupraLabs 用单卡训练约1亿参数模型</h3>
+  <p class="item-meta">来源: SupraLabs / Hugging Face · 2026-12-23 · <a href="https://huggingface.co/SupraLabs/Supra2.7-M3-Base" target="_blank" rel="noopener">原文链接</a></p>
+  <p>SupraLabs 公开 Supra2.7 M3 基础模型，采用 12 层 Mamba 3 架构，不含注意力层。作者自报，使用一张 96 GB 显存的 RTX PRO 6000 显卡，按每个窗口 262144 个词元训练，总计约 241 亿词元。该版本没有接受指令微调。</p>
+  <div class="critique">
+    <b>Janet 锐评：</b>
+    <span>这个模型最适合摆在实验台上。训练窗口能铺得很长，隔着几十页自然文本还能不能准确找回一串数字，又是另一道考题。</span>
+  </div>
+</div>
+</div>
+
+    <!-- ══ 03 技术深度 ════════════════════════════════════ -->
+    <div class="section-tag">
+      <span class="st-num">03</span>
+      <span class="st-divider"></span>
+      <span class="st-labels">
+        <span class="st-en">Tech Insights</span>
+        <span class="st-zh">技术深度</span>
+      </span>
+      <span class="st-rule"></span>
+    </div>
+    <div class="grid-layout"><div class="mini-card">
+  <figure class="item-image">
+    <img src="images/nice.jpg" alt="Nice One 改写阿拉伯语搜索词，互动增一成" loading="lazy" decoding="async">
+    <figcaption>AWS</figcaption>
+  </figure>
+  <h3>Nice One 改写阿拉伯语搜索词，互动增一成</h3>
+  <p class="item-meta">来源: AWS · 2026-12-23 · <a href="https://aws.amazon.com/blogs/machine-learning/from-keywords-to-intent-how-nice-one-built-ai-powered-arabic-product-search-on-amazon-bedrock/" target="_blank" rel="noopener">原文链接</a></p>
+  <p>据 AWS 发布的案例，美妆零售商 Nice One 用 Claude Haiku 处理阿拉伯语方言和拼写错误，再结合关键词和语义检索，从两万多种商品中找出匹配项。团队自报，与原来的关键词搜索相比，涵盖点击、加购和购买等行为的用户互动指标提高了 10%。</p>
+  <div class="critique">
+    <b>Janet 锐评：</b>
+    <span>顾客进门说“我想买个下午脸上不泛油光的东西”，店员听得懂，搜索框未必。能接住这句话就很实用，至于多卖了多少瓶，还得另看成交数据。</span>
+  </div>
+</div>
+
+<div class="mini-card">
+  <figure class="item-image">
+    <img src="images/oversight.webp" alt="谷歌试推智能体执行前检查" loading="lazy" decoding="async">
+    <figcaption>Google DeepMind</figcaption>
+  </figure>
+  <h3>谷歌试推智能体执行前检查</h3>
+  <p class="item-meta">来源: Google DeepMind · 2026-12-23 · <a href="https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/" target="_blank" rel="noopener">原文链接</a></p>
+  <p>谷歌 DeepMind 公布智能体监督系统的初步评估。系统在操作执行前结合规则、检测工具和模型判断风险，遇到向陌生站点发送数据等动作，可暂停等候批准或直接拦截。首批应用包括 Antigravity 自动模式下的部分命令和链接访问，以及 Gemini 应用中的代码执行。</p>
+  <div class="critique">
+    <b>Janet 锐评：</b>
+    <span>天天问“能不能继续”，人很快会练出闭着眼点同意的本领。把打扰留到文件即将发往陌生地址的那一刻，弹窗才有机会被读完。</span>
+  </div>
+</div>
+
+<div class="mini-card">
+  <figure class="item-image">
+    <img src="images/qubot.jpg" alt="GitHub 每周回看重试记录，查出过期文档" loading="lazy" decoding="async">
+    <figcaption>GitHub</figcaption>
+  </figure>
+  <h3>GitHub 每周回看重试记录，查出过期文档</h3>
+  <p class="item-meta">来源: GitHub · 2026-12-23 · <a href="https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/" target="_blank" rel="noopener">原文链接</a></p>
+  <p>GitHub 披露内部数据助手 Qubot 的两项改动。系统每晚整理员工实际用过的查询，每周检查助手的会话日志，提出修改建议。有一次，助手反复访问数据目录中一条过期的表路径，每次最终都能查到结果。系统汇总日志后定位了旧文档，并提交了修订请求。</p>
+  <div class="critique">
+    <b>Janet 锐评：</b>
+    <span>想知道这张表的地址写错了多久，光看最后那一列绿油油的“成功”，怎么也看不出来。新同事碰上这种事，往往在群里吼一声，下一位就少绕一圈。助手脾气太好，回回都愿意从头找，回回都悄悄找着了。我喜欢这份周报挑出来的麻烦，哪怕只改一行说明，也能替所有人省时间。</span>
+  </div>
+</div>
+
+<div class="mini-card">
+  <figure class="item-image">
+    <img src="images/abap.png" alt="SAP 测试微调模型，单次通过率升至6%" loading="lazy" decoding="async">
+    <figcaption>AWS</figcaption>
+  </figure>
+  <h3>SAP 测试微调模型，单次通过率升至6%</h3>
+  <p class="item-meta">来源: AWS · 2026-12-23 · <a href="https://aws.amazon.com/blogs/machine-learning/how-sap-post-trained-amazon-nova-for-abap-and-proprietary-enterprise-code-with-amazon-nova-forge/" target="_blank" rel="noopener">原文链接</a></p>
+  <p>SAP 团队在 AWS 博文中介绍了用企业代码继续预训练和微调 Amazon Nova 的结果。在 HumanEval ABAP 编程测试中，按团队自报，单次通过率从 0.6% 升至 6.0%。允许根据编译器反馈修正时，通过率从 4.9% 上升到 16.5%。</p>
+  <div class="critique">
+    <b>Janet 锐评：</b>
+    <span>“提高十倍”和“一百道题过六道”说的是同一组结果。负责安排代码复核的人，听到后一句才知道日历上还得空出多少时间。</span>
+  </div>
+</div>
+</div>
+
+    <!-- ══ 04 投资视角 ════════════════════════════════════ -->
+    <div class="section-tag">
+      <span class="st-num">04</span>
+      <span class="st-divider"></span>
+      <span class="st-labels">
+        <span class="st-en">Investment &amp; Business</span>
+        <span class="st-zh">投资与商业</span>
+      </span>
+      <span class="st-rule"></span>
+    </div>
+    <div class="prediction-box">
+  <h3>投资与商业</h3>
+
+  <figure class="item-image">
+    <img src="images/mujin.png" alt="Mujin 追加融资1.68亿美元，债务占过半" loading="lazy" decoding="async">
+    <figcaption>Pulse 2.0</figcaption>
+  </figure>
+  <h3>Mujin 追加融资1.68亿美元，债务占过半</h3>
+  <p class="item-meta inverted">来源: Pulse 2.0 · 2026-12-23 · <a href="https://pulse2.com/mujin-raises-168-million-in-series-d-extension-to-expand-physical-ai-and-robotics/" target="_blank" rel="noopener">原文链接</a></p>
+  <p>工业机器人公司 Mujin 宣布完成 D 轮追加融资，包含 7000 万美元股权融资和 9800 万美元债务融资，累计融资约 5.79 亿美元。公司计划继续开发 MujinOS，扩大机器人、搬运设备和自动仓储系统在工厂及仓库中的协同应用。</p>
+  <div class="critique" style="background:rgba(255,255,255,0.1);">
+    <b>Janet 锐评：</b>
+    <span>拿到这笔钱之后，仓库里第一条产线哪天验收、客户哪天回款，就和新签了多少家客户一样要紧。毕竟其中过半的钱有还款日。</span>
+  </div>
+  <figure class="item-image">
+    <img src="images/sap.jpg" alt="SAP 拟收购 Pigment，进入独家洽谈" loading="lazy" decoding="async">
+    <figcaption>SAP</figcaption>
+  </figure>
+  <h3>SAP 拟收购 Pigment，进入独家洽谈</h3>
+  <p class="item-meta inverted">来源: SAP · 2026-12-23 · <a href="https://news.sap.com/2026/12/sap-to-acquire-pigment-deliver-autonomous-enterprise-planning/" target="_blank" rel="noopener">原文链接</a></p>
+  <p>SAP 与企业规划软件公司 Pigment 宣布进入独家收购谈判，双方未披露交易条款。按公告，交易仍需征询员工委员会意见并取得监管批准等。若条件满足，双方预计在 2027 年上半年完成交割。</p>
+  <div class="critique" style="background:rgba(255,255,255,0.1);">
+    <b>Janet 锐评：</b>
+    <span>销售刚改完季度预测，工厂能否同时看到备料缺口，取决于两边用的产品编号能不能对上。即使交易谈成，这件细活仍得有人干。</span>
+  </div>
+  <figure class="item-image">
+    <img src="images/xios.png" alt="瑞典 XIOS/3 获1200万欧元支持" loading="lazy" decoding="async">
+    <figcaption>SiliconANGLE</figcaption>
+  </figure>
+  <h3>瑞典 XIOS/3 获1200万欧元支持</h3>
+  <p class="item-meta inverted">来源: SiliconANGLE · 2026-12-23 · <a href="https://siliconangle.com/2026/12/22/swedish-startup-xios-3-gets-e12m-in-backing-to-reimagine-vibe-coding-outputs/" target="_blank" rel="noopener">原文链接</a></p>
+  <p>瑞典创业公司 XIOS/3 称，获得包括 Xcerion 和 M2 Asset Management 在内的多方支持，总额为 1200 万欧元。该数字计入了 Xcerion 持有的前期研发成果和专利。公司尝试用紧凑的格式描述应用界面、数据和权限，减少 AI 生成的代码量。</p>
+  <div class="critique" style="background:rgba(255,255,255,0.1);">
+    <b>Janet 锐评：</b>
+    <span>专利可以省掉从头研发的几年工夫，却不能直接拿来发下个月的工资。用这笔总额推算团队还能运转多久，会高估可用现金。</span>
+  </div>
+</div>
+
+
+    <!-- ══ 05 创作者工具箱 ══════════════════════════════════ -->
+    <div class="section-tag">
+      <span class="st-num">05</span>
+      <span class="st-divider"></span>
+      <span class="st-labels">
+        <span class="st-en">Creator Toolbox</span>
+        <span class="st-zh">创作者工具箱</span>
+      </span>
+      <span class="st-rule"></span>
+    </div>
+    <div class="tools-grid">
+  <h3>今日工具箱</h3>
+
+<div class="tool-card">
+  <figure class="item-image">
+    <img src="images/office.png" alt="ChatGPT 更新 Office 插件，三款应用共享对话" loading="lazy" decoding="async">
+    <figcaption>OpenAI</figcaption>
+  </figure>
+  <h2>ChatGPT 更新 Office 插件，三款应用共享对话</h2>
+  <p class="item-meta">来源: OpenAI · 2026-12-23 · <a href="https://openai.com/index/chatgpt-financial-services-updates" target="_blank" rel="noopener">原文链接</a></p>
+  <p>OpenAI 宣布更新 Excel、Word 和 PowerPoint 加载项，让它们与 ChatGPT 共享聊天记录、技能、插件和账户记忆。按官方演示场景，分析师可以先在 ChatGPT 研究一家公司，再到 Excel 试算收入增速变化的影响，最后转到 PowerPoint 准备演示。</p>
+  <div class="critique">
+    <b>Janet 锐评：</b>
+    <span>我会在换到幻灯片之前回头翻一句，“假如增长放慢”是当时拿来试算的假设。图表从表格跟过来了，最好连这两个字也一起带上。</span>
+  </div>
+</div>
+</div>
+
+
+    <div class="news-card-actions output-engagement engagement-triplet" aria-label="本期反馈">
+      <div class="news-reactions" data-edition-id="2026-12-23" data-edition-title="Janet 快车箱 2026-12-23" aria-label="本期有用反馈">
+        <button class="reaction-btn" type="button" data-reaction-type="like" aria-label="觉得有用">
+          <span class="engagement-symbol" aria-hidden="true">+</span><span>有用</span><span class="reaction-count" data-reaction-count>0</span>
+        </button>
+      </div>
+      <a class="comment-toggle-btn" href="#daily-comments">
+        <span class="engagement-symbol" aria-hidden="true">··</span><span>评论</span><span class="comment-count" data-comment-count data-edition-id="2026-12-23">0</span>
+      </a>
+      <div class="share-wrap">
+        <button class="share-btn" type="button" data-share-toggle aria-haspopup="menu" aria-expanded="false"><span class="engagement-symbol" aria-hidden="true">↗</span><span>转发</span></button>
+        <div class="share-menu" role="menu" hidden>
+          <button class="share-item" type="button" data-share-action="copy">复制链接</button>
+          <button class="share-item" type="button" data-share-action="x">转发到 X</button>
+          <button class="share-item" type="button" data-share-action="weibo">转发到微博</button>
+        </div>
+      </div>
+    </div>
+
+    <section id="daily-comments" class="comments-section" data-edition-id="2026-12-23"></section>
+
+    <!-- ══ 页脚 ══════════════════════════════════════════ -->
+    <footer>
+      <span class="footer-brand">Janet 快车箱</span>
+      DATA SOURCES: TechCrunch, The Verge, IT之家, SiliconANGLE, heyanzhuo / Hugging Face, arpandeb / Hugging Face, SupraLabs / Hugging Face, AWS, Google DeepMind, GitHub, Pulse 2.0, SAP, OpenAI<br>
+      本报内容由 AI 辅助采编，经原文核验。Janet 独立出品，不构成投资建议。<br>
+      <a href="https://yaojingwen2002.github.io/janet-public-site/">janet-public-site</a> · © 2026 Janet Yao
+    </footer>
+
+  </div>
+  <script src="../../scripts/supabase-config.js"></script>
+  <script src="../../scripts/auth.js"></script>
+  <script src="../../scripts/reader-greeting.js"></script>
+  <script src="../../scripts/potato-center.js?v=potato-roll-20260617"></script>
+  <script src="../../scripts/comments.js"></script>
+  <script src="../../scripts/reactions.js"></script>
+  <script src="../../scripts/nav.js?v=potato-roll-20260617"></script>
+  <script src="../../scripts/site-audio.js?v=poster-v4-20260818b"></script>
+  <script src="../../scripts/briefing-audio.js?v=20261105" defer></script>
+  <script src="../../scripts/media-fallback-v4.js?v=poster-v4-20260818b"></script>
+  <script src="../../scripts/editorial-motion.js?v=experiment-wave-17"></script>
+  <script src="../../scripts/signal-cursor.js?v=experiment-wave-17"></script>
+  <script src="../../scripts/briefing-reading.js" defer></script>
+</body>
+</html>

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "date": "2026-12-24",
   "timezone": "Asia/Taipei",
-  "generated_at": "2026-12-24T03:43:42.321Z",
+  "generated_at": "2026-12-24T05:55:05.000Z",
   "window": {
     "start": "2026-12-23T00:01:00.000Z",
     "end": "2026-12-24T00:00:00.000Z"
@@ -10,60 +10,60 @@
   "policy": "采集只生成线索。入选前核验原文、发布时间、事件重复、数字、图片与开放范围；不会自动凑满17条或发布。",
   "source_results": [
     {
+      "id": "github-blog",
+      "status": "ok",
+      "raw_count": 0,
+      "count": 0,
+      "checked_at": "2026-12-24T05:55:04.101Z"
+    },
+    {
       "id": "openai",
       "status": "ok",
       "raw_count": 2,
       "count": 2,
-      "checked_at": "2026-12-24T03:43:41.383Z"
+      "checked_at": "2026-12-24T05:55:04.149Z"
     },
     {
       "id": "hf-blog",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-24T03:43:41.389Z"
+      "checked_at": "2026-12-24T05:55:04.154Z"
     },
     {
       "id": "google",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-24T03:43:41.479Z"
-    },
-    {
-      "id": "github-blog",
-      "status": "ok",
-      "raw_count": 0,
-      "count": 0,
-      "checked_at": "2026-12-24T03:43:41.505Z"
-    },
-    {
-      "id": "ollama",
-      "status": "ok",
-      "raw_count": 0,
-      "count": 0,
-      "checked_at": "2026-12-24T03:43:41.850Z"
-    },
-    {
-      "id": "langfuse",
-      "status": "ok",
-      "raw_count": 1,
-      "count": 1,
-      "checked_at": "2026-12-24T03:43:41.883Z"
+      "checked_at": "2026-12-24T05:55:04.204Z"
     },
     {
       "id": "transformers",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-24T03:43:41.914Z"
+      "checked_at": "2026-12-24T05:55:04.564Z"
+    },
+    {
+      "id": "langfuse",
+      "status": "ok",
+      "raw_count": 1,
+      "count": 1,
+      "checked_at": "2026-12-24T05:55:04.577Z"
+    },
+    {
+      "id": "ollama",
+      "status": "ok",
+      "raw_count": 0,
+      "count": 0,
+      "checked_at": "2026-12-24T05:55:04.607Z"
     },
     {
       "id": "claude-code",
       "status": "ok",
       "raw_count": 1,
       "count": 1,
-      "checked_at": "2026-12-24T03:43:41.916Z"
+      "checked_at": "2026-12-24T05:55:04.611Z"
     },
     {
       "id": "anthropic",
@@ -136,25 +136,25 @@
       "count": 0
     },
     {
-      "id": "n8n",
-      "status": "ok",
-      "raw_count": 7,
-      "count": 4,
-      "checked_at": "2026-12-24T03:43:42.137Z"
-    },
-    {
       "id": "litellm",
       "status": "ok",
       "raw_count": 3,
       "count": 3,
-      "checked_at": "2026-12-24T03:43:42.278Z"
+      "checked_at": "2026-12-24T05:55:04.968Z"
     },
     {
       "id": "windmill",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-24T03:43:42.321Z"
+      "checked_at": "2026-12-24T05:55:04.977Z"
+    },
+    {
+      "id": "n8n",
+      "status": "ok",
+      "raw_count": 7,
+      "count": 4,
+      "checked_at": "2026-12-24T05:55:05.000Z"
     }
   ],
   "candidates": [

@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "timezone": "Asia/Taipei",
-  "generated_at": "2026-12-25T05:48:13.899Z",
+  "generated_at": "2026-12-26T03:24:37.417Z",
   "window": {
-    "start": "2026-12-24T00:01:00.000Z",
-    "end": "2026-12-25T00:00:00.000Z"
+    "start": "2026-12-25T00:01:00.000Z",
+    "end": "2026-12-26T00:00:00.000Z"
   },
   "policy": "采集只生成线索。入选前核验原文、发布时间、事件重复、数字、图片与开放范围；不会自动凑满17条或发布。",
   "source_results": [
@@ -14,56 +14,56 @@
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-25T05:48:12.820Z"
+      "checked_at": "2026-12-26T03:24:36.510Z"
     },
     {
       "id": "github-blog",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-25T05:48:12.834Z"
+      "checked_at": "2026-12-26T03:24:36.544Z"
     },
     {
       "id": "hf-blog",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-25T05:48:12.901Z"
+      "checked_at": "2026-12-26T03:24:36.573Z"
     },
     {
       "id": "google",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-25T05:48:12.935Z"
-    },
-    {
-      "id": "ollama",
-      "status": "ok",
-      "raw_count": 1,
-      "count": 1,
-      "checked_at": "2026-12-25T05:48:13.452Z"
-    },
-    {
-      "id": "langfuse",
-      "status": "ok",
-      "raw_count": 1,
-      "count": 1,
-      "checked_at": "2026-12-25T05:48:13.456Z"
+      "checked_at": "2026-12-26T03:24:36.719Z"
     },
     {
       "id": "transformers",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-25T05:48:13.482Z"
+      "checked_at": "2026-12-26T03:24:36.956Z"
     },
     {
       "id": "claude-code",
       "status": "ok",
-      "raw_count": 1,
-      "count": 1,
-      "checked_at": "2026-12-25T05:48:13.532Z"
+      "raw_count": 0,
+      "count": 0,
+      "checked_at": "2026-12-26T03:24:36.978Z"
+    },
+    {
+      "id": "ollama",
+      "status": "ok",
+      "raw_count": 0,
+      "count": 0,
+      "checked_at": "2026-12-26T03:24:36.990Z"
+    },
+    {
+      "id": "langfuse",
+      "status": "ok",
+      "raw_count": 0,
+      "count": 0,
+      "checked_at": "2026-12-26T03:24:37.112Z"
     },
     {
       "id": "anthropic",
@@ -138,151 +138,103 @@
     {
       "id": "n8n",
       "status": "ok",
-      "raw_count": 6,
-      "count": 3,
-      "checked_at": "2026-12-25T05:48:13.761Z"
-    },
-    {
-      "id": "windmill",
-      "status": "ok",
-      "raw_count": 2,
-      "count": 2,
-      "checked_at": "2026-12-25T05:48:13.870Z"
+      "raw_count": 0,
+      "count": 0,
+      "checked_at": "2026-12-26T03:24:37.298Z"
     },
     {
       "id": "litellm",
       "status": "ok",
-      "raw_count": 0,
-      "count": 0,
-      "checked_at": "2026-12-25T05:48:13.899Z"
+      "raw_count": 2,
+      "count": 2,
+      "checked_at": "2026-12-26T03:24:37.414Z"
+    },
+    {
+      "id": "windmill",
+      "status": "ok",
+      "raw_count": 3,
+      "count": 3,
+      "checked_at": "2026-12-26T03:24:37.417Z"
     }
   ],
   "candidates": [
     {
-      "id": "acd68e8e8b3040e7",
-      "event_key": "windmill-labs/windmill@1.919.1",
-      "title": "Windmill v1.919.1",
-      "url": "https://github.com/windmill-labs/windmill/releases/tag/v1.919.1",
-      "published_at": "2026-12-24T15:44:36.000Z",
-      "published_raw": "2026-12-24T15:44:36Z",
+      "id": "db603ae2c0efa452",
+      "event_key": "windmill-labs/windmill@1.921.1",
+      "title": "Windmill v1.921.1",
+      "url": "https://github.com/windmill-labs/windmill/releases/tag/v1.921.1",
+      "published_at": "2026-12-25T15:33:02.000Z",
+      "published_raw": "2026-12-25T15:33:02Z",
       "time_status": "in_window",
       "source_id": "windmill",
       "source": "Windmill",
       "channel": "开源与版本",
       "tier": "primary",
-      "summary": "## [1.919.1](https://github.com/windmill-labs/windmill/compare/v1.919.0...v1.919.1) (2026-12-24) ### Bug Fixes * unbreak the windows worker release build ([#13422](https://github.com/windmill-labs/windmill/issues/13422)) ([9e11a0b](https://github.com/windmill-labs/windmill/commit/9e11a0b5374187bf3e444f6b7f802c62031be79a)) --- This PR was generated with [Release Please](https://github.com/googleapis/release-please). See [documentation](https://github.com/googleapis/release-please#release-please).",
+      "summary": "## [1.921.1](https://github.com/windmill-labs/windmill/compare/v1.921.0...v1.921.1) (2026-12-25) ### Bug Fixes * install Claude Code on first use instead of shipping it ([#13446](https://github.com/windmill-labs/windmill/issues/13446)) ([250ac8b](https://github.com/windmill-labs/windmill/commit/250ac8bb1ea598a6fbef68566ca7612586b5600e)) --- This PR was generated with [Release Please](https://github.com/googleapis/release-please). See [documentation](https://github.com/googleapis/release-please#release-please).",
       "review_status": "unreviewed",
       "also_seen_in": []
     },
     {
-      "id": "16cf8c5ec8850e11",
-      "event_key": "windmill-labs/windmill@1.919.0",
-      "title": "Windmill v1.919.0",
-      "url": "https://github.com/windmill-labs/windmill/releases/tag/v1.919.0",
-      "published_at": "2026-12-24T15:00:21.000Z",
-      "published_raw": "2026-12-24T15:00:21Z",
+      "id": "3f8adee1a44a27a6",
+      "event_key": "windmill-labs/windmill@1.921.0",
+      "title": "Windmill v1.921.0",
+      "url": "https://github.com/windmill-labs/windmill/releases/tag/v1.921.0",
+      "published_at": "2026-12-25T12:02:09.000Z",
+      "published_raw": "2026-12-25T12:02:09Z",
       "time_status": "in_window",
       "source_id": "windmill",
       "source": "Windmill",
       "channel": "开源与版本",
       "tier": "primary",
-      "summary": "## [1.919.0](https://github.com/windmill-labs/windmill/compare/v1.918.0...v1.919.0) (2026-12-24) ### Features * add a try/catch step to flows ([#13391](https://github.com/windmill-labs/windmill/issues/13391)) ([2e09f2a](https://github.com/windmill-labs/windmill/commit/2e09f2a808690b07c7567315b4181ea858e2cc0b)) * azure workload identity for azure openai and foundry ([#13365](https://github.com/windmill-labs/windmill/issues/13365)) ([1b141ec](https://github.com/windmill-labs/windmill/commit/1b141ecf885a8ed17d8ecd7fca8d88acdcb0c111)) * leave MCP servers to their own sharing, not the role MCP setting ([#13388](https://github.com/windmill-labs/windmill/issues/13388)) ([4737c41](https://github.com",
+      "summary": "## [1.921.0](https://github.com/windmill-labs/windmill/compare/v1.920.0...v1.921.0) (2026-12-25) ### Features * Codex and OpenCode templates, and more agents for bin: ([#13433](https://github.com/windmill-labs/windmill/issues/13433)) ([dd6f72a](https://github.com/windmill-labs/windmill/commit/dd6f72a8da592c69d2115a2cab8a799d5e1a14ac)) * install command-line tools once per worker with bin: ([#13440](https://github.com/windmill-labs/windmill/issues/13440)) ([9df4eb0](https://github.com/windmill-labs/windmill/commit/9df4eb0afe205f50a74203f909fcd464e58a3671)) ### Bug Fixes * group other users' spaces in the flow workspace picker ([#13437](https://github.com/windmill-labs/windmill/issues/13437)) ",
       "review_status": "unreviewed",
       "also_seen_in": []
     },
     {
-      "id": "b29787667152b7ca",
-      "event_key": "langfuse/langfuse@v4.105.0",
-      "title": "Langfuse v4.105.0",
-      "url": "https://github.com/langfuse/langfuse/releases/tag/v4.105.0",
-      "published_at": "2026-12-24T10:26:34.000Z",
-      "published_raw": "2026-12-24T10:26:34Z",
+      "id": "0844b5ca49d4c350",
+      "event_key": "BerriAI/litellm@v1.115.1",
+      "title": "LiteLLM v1.115.1",
+      "url": "https://github.com/BerriAI/litellm/releases/tag/v1.115.1",
+      "published_at": "2026-12-25T02:10:08.000Z",
+      "published_raw": "2026-12-25T02:10:08Z",
       "time_status": "in_window",
-      "source_id": "langfuse",
-      "source": "Langfuse",
+      "source_id": "litellm",
+      "source": "LiteLLM",
       "channel": "开源与版本",
       "tier": "primary",
-      "summary": "## What's Changed * fix(web): show ClickHouse progress on multi-query charts by @nkabardin in https://github.com/langfuse/langfuse/pull/22868 * feat(web): persist environment filter selection in the URL by @nkabardin in https://github.com/langfuse/langfuse/pull/22871 * fix(dashboards): top lists use one colour by @nmtrang29 in https://github.com/langfuse/langfuse/pull/22873 * fix(charts): label each day once under hourly bars, in local time by @nmtrang29 in https://github.com/langfuse/langfuse/pull/22614 * feat(home): at a glance chart, time range and jump back in by @nmtrang29 in https://github.com/langfuse/langfuse/pull/22617 * feat(home): find dashboards, prompts and evaluators from the a",
+      "summary": "## Verify this release ```bash cosign verify \\ --certificate-identity https://github.com/BerriAI/project-releaser/.github/workflows/release.yml@refs/heads/main \\ --certificate-oidc-issuer https://token.actions.githubusercontent.com \\ ghcr.io/berriai/litellm:v1.115.1 ``` Same command for `docker.io/litellm/litellm:v1.115.1` ## What's new in 1.115.1 16 PRs. 2 added, 6 fixed, 1 changed, 1 improved. 1 needs action ### Action required - **Deployments with the spend-log collector sidecar and built-in PgBouncer:** Default deployments without this feature turned on are not affected. Make sure the database `DATABASE_URL` points to has a password and the URL includes it. This is an upstream change, si",
       "review_status": "unreviewed",
       "also_seen_in": []
     },
     {
-      "id": "650cf0271ec966b9",
-      "event_key": "n8n-io/n8n@3.7.6",
-      "title": "n8n stable",
-      "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.7.6",
-      "published_at": "2026-12-24T08:27:23.000Z",
-      "published_raw": "2026-12-24T08:27:23Z",
+      "id": "41657a2b0364bc05",
+      "event_key": "windmill-labs/windmill@1.920.0",
+      "title": "Windmill v1.920.0",
+      "url": "https://github.com/windmill-labs/windmill/releases/tag/v1.920.0",
+      "published_at": "2026-12-25T01:56:45.000Z",
+      "published_raw": "2026-12-25T01:56:45Z",
       "time_status": "in_window",
-      "source_id": "n8n",
-      "source": "n8n",
+      "source_id": "windmill",
+      "source": "Windmill",
       "channel": "开源与版本",
       "tier": "primary",
-      "summary": "## [3.7.6](https://github.com/n8n-io/n8n/compare/n8n@3.7.5...n8n@3.7.6) (2026-12-24) ### Bug Fixes * **core:** Name the n8n version when a promotion branch has no manifest.json ([#48495](https://github.com/n8n-io/n8n/issues/48495)) ([5436579](https://github.com/n8n-io/n8n/commit/5436579d2bdf22c8794e91826e62eea86f8900ed)) * **core:** Remove SSO project access when the project roles claim is missing ([#48595](https://github.com/n8n-io/n8n/issues/48595)) ([d93aecb](https://github.com/n8n-io/n8n/commit/d93aecbe0a5ff45a928723fbd18caee45a9a2df3))",
+      "summary": "## [1.920.0](https://github.com/windmill-labs/windmill/compare/v1.919.1...v1.920.0) (2026-12-25) ### Features * **cli:** warn in wmill lint about YAML comments sync drops ([#13425](https://github.com/windmill-labs/windmill/issues/13425)) ([cd60695](https://github.com/windmill-labs/windmill/commit/cd6069587f06f874dc2ab51175248ad8504657e3)) * reorder flow insert menu and expand short submenus ([#13431](https://github.com/windmill-labs/windmill/issues/13431)) ([3c2af3a](https://github.com/windmill-labs/windmill/commit/3c2af3a6d46ddfe57c9ab33957a3268440fb429f)) ### Bug Fixes * **cli:** keep the checkout's inline script names on sync pull ([#13420](https://github.com/windmill-labs/windmill/issues",
       "review_status": "unreviewed",
       "also_seen_in": []
     },
     {
-      "id": "02ee84ceee231fbb",
-      "event_key": "n8n-io/n8n@3.8.2",
-      "title": "n8n n8n@3.8.2",
-      "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.8.2",
-      "published_at": "2026-12-24T08:19:23.000Z",
-      "published_raw": "2026-12-24T08:19:23Z",
+      "id": "a753a4a0020a17c7",
+      "event_key": "BerriAI/litellm@v1.114.3",
+      "title": "LiteLLM v1.114.3",
+      "url": "https://github.com/BerriAI/litellm/releases/tag/v1.114.3",
+      "published_at": "2026-12-25T01:55:02.000Z",
+      "published_raw": "2026-12-25T01:55:02Z",
       "time_status": "in_window",
-      "source_id": "n8n",
-      "source": "n8n",
+      "source_id": "litellm",
+      "source": "LiteLLM",
       "channel": "开源与版本",
       "tier": "primary",
-      "summary": "## [3.8.2](https://github.com/n8n-io/n8n/compare/n8n@3.8.1...n8n@3.8.2) (2026-12-24) ### Bug Fixes * **core:** Remove SSO project access when the project roles claim is missing ([#48594](https://github.com/n8n-io/n8n/issues/48594)) ([617b8a2](https://github.com/n8n-io/n8n/commit/617b8a265501fe6b7f2dab3be4fad20ca5616d5e))",
-      "review_status": "unreviewed",
-      "also_seen_in": []
-    },
-    {
-      "id": "8f7a93925ce343d5",
-      "event_key": "n8n-io/n8n@2.50.20",
-      "title": "n8n v2",
-      "url": "https://github.com/n8n-io/n8n/releases/tag/v2",
-      "published_at": "2026-12-24T08:18:58.000Z",
-      "published_raw": "2026-12-24T08:18:58Z",
-      "time_status": "in_window",
-      "source_id": "n8n",
-      "source": "n8n",
-      "channel": "开源与版本",
-      "tier": "primary",
-      "summary": "## [2.50.20](https://github.com/n8n-io/n8n/compare/n8n@2.50.19...n8n@2.50.20) (2026-12-24) ### Bug Fixes * **core:** Send Content-MD5 on S3 DeleteObjects requests ([#48492](https://github.com/n8n-io/n8n/issues/48492)) ([e03db37](https://github.com/n8n-io/n8n/commit/e03db3720deebce03ef37aebf4291b87d4a58d26)) * **Linear Node:** Mark the API key as required ([#48624](https://github.com/n8n-io/n8n/issues/48624)) ([e81b24f](https://github.com/n8n-io/n8n/commit/e81b24f9aa5c176bd9149d2d20eac4f5c491b367))",
-      "review_status": "unreviewed",
-      "also_seen_in": []
-    },
-    {
-      "id": "ef6d24433fd1899a",
-      "event_key": "ollama/ollama@v0.40.26",
-      "title": "Ollama v0.40.26",
-      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.26",
-      "published_at": "2026-12-24T04:43:37.000Z",
-      "published_raw": "2026-12-24T04:43:37Z",
-      "time_status": "in_window",
-      "source_id": "ollama",
-      "source": "Ollama",
-      "channel": "开源与版本",
-      "tier": "primary",
-      "summary": "## What's Changed * More reliable tool calling with Muse Glimmer 1.0 and 1.5 (#20728, #20855) * Faster responses in Claude Code on the MLX runner: the prompt cache is now kept when a client edits a reply before sending it back (#20855) * Faster streaming of long responses through the OpenAI-compatible Responses API (#20733) * `/v1/chat/completions` no longer returns an error when an earlier tool call has empty arguments (#20595) * Fixed the macOS install script failing to launch Ollama on some systems (#16640) * Clearer docs on cloud model authentication (#20763) ## New Contributors * @BeauDevCode made their first contribution in https://github.com/ollama/ollama/pull/16640 **Full Changelog**",
-      "review_status": "unreviewed",
-      "also_seen_in": []
-    },
-    {
-      "id": "cf480c31f40ebb28",
-      "event_key": "anthropics/claude-code@v2.1.358",
-      "title": "Claude Code v2.1.358",
-      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.358",
-      "published_at": "2026-12-24T03:55:01.000Z",
-      "published_raw": "2026-12-24T03:55:01Z",
-      "time_status": "in_window",
-      "source_id": "claude-code",
-      "source": "Claude Code",
-      "channel": "开源与版本",
-      "tier": "primary",
-      "summary": "## What's changed - Windows: Improved auto mode to check an `rm` in Git Bash whose target isn't written out, such as `cd out && rm -rf *`, instead of asking or refusing",
+      "summary": "## Verify this release ```bash cosign verify \\ --certificate-identity https://github.com/BerriAI/project-releaser/.github/workflows/release.yml@refs/heads/main \\ --certificate-oidc-issuer https://token.actions.githubusercontent.com \\ ghcr.io/berriai/litellm:v1.114.3 ``` Same command for `docker.io/litellm/litellm:v1.114.3` ## What's new in 1.114.3 20 PRs. 3 added, 6 fixed, 1 changed, 1 improved. 1 needs action ### Action required - **Deployments with the spend-log collector sidecar and built-in PgBouncer:** Default deployments without this feature turned on are not affected. Make sure the database `DATABASE_URL` points to has a password and the URL includes it. This is an upstream change, si",
       "review_status": "unreviewed",
       "also_seen_in": []
     }

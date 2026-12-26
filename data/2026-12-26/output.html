@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-janet-experiment="signal-wave-17" data-janet-design="poster-v4">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Janet 快车箱 · AI 晨报 · 2026-12-26 · VOL 452</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/icons/logo-mark.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/icons/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../styles/potato-center.css?v=potato-roll-20260617">
+  <link rel="stylesheet" href="../../styles/comments.css">
+  <link rel="stylesheet" href="../../styles/briefing-audio.css?v=20261105">
+  <link rel="stylesheet" href="../../styles/briefing-reading.css?v=reader-20261110-2">
+  <link rel="stylesheet" href="../../styles/signal-cursor.css?v=experiment-wave-17">
+  <style>
+/* ═══════════════════════════════════════════════════
+   Janet 快车箱 · 晨报模板
+   项目内模板 · codex-briefing-system/templates/template.html
+   色彩: 纸白 / 深墨绿 / 琥珀金 / 信号绿
+   字体: Avenir / SF Pro (标题) · SF Pro Text (正文) · SF Mono (元数据)
+   ═══════════════════════════════════════════════════ */
+
+/* ── Variables ──────────────────────────────────────── */
+:root {
+  /* 品牌色 */
+  --green:        #1A3A2A;
+  --green-mid:    #2D5A40;
+  --green-light:  rgba(26, 58, 42, .09);
+  --amber:        #C17A2E;
+  --amber-mid:    #A36424;
+  --amber-light:  rgba(193, 122, 46, .10);
+  --signal:       #18E299;
+  --signal-dim:   rgba(24, 226, 153, .10);
+  --signal-bdr:   rgba(24, 226, 153, .28);
+  /* 文字 */
+  --ink:          #0d0d0d;
+  --ink-2:        #3D3D38;
+  --ink-3:        #7A7A72;
+  --ink-4:        #B0B0A8;
+  /* 纸面 */
+  --paper:        #FAFAF7;
+  --surface:      #F2EDE6;
+  --surface-2:    #EAE4DC;
+  --border:       rgba(0, 0, 0, .08);
+  --border-mid:   rgba(0, 0, 0, .13);
+  /* 字体 */
+  --mono:         'SF Mono', 'SFMono-Regular', ui-monospace, Menlo, monospace;
+  --sans:         'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+  --display:      'Avenir Next', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+  /* render-output.mjs injectCoverStyles 依赖 --brand / --brand-sub */
+  --brand:        var(--signal);
+  --brand-sub:    var(--signal-dim);
+}
+
+/* ── Reset ──────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; }
+body {
+  background: var(--paper);
+  color: var(--ink-2);
+  font-family: var(--sans);
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+img { display: block; max-width: 100%; }
+a { color: var(--green); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 2px; }
+
+/* ── 容器 ────────────────────────────────────────────── */
+.container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 24px 96px;
+}
+
+/* ══════════════════════════════════════════════════════
+   报头 Masthead
+   ══════════════════════════════════════════════════════ */
+header {
+  padding-top: 44px;
+  margin-bottom: 36px;
+}
+
+.masthead-top-rule {
+  width: 100%;
+  height: 3px;
+  background: var(--green);
+  margin-bottom: 14px;
+}
+
+.slogan {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  padding-bottom: 13px;
+  border-bottom: 1px solid var(--border-mid);
+  margin-bottom: 20px;
+}
+
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  padding-bottom: 18px;
+}
+
+.logo {
+  display: block;
+  font-family: var(--display);
+  font-size: clamp(40px, 7.5vw, 66px);
+  font-weight: 600;
+  letter-spacing: -2.5px;
+  color: var(--ink);
+  line-height: 0.93;
+  margin-bottom: 9px;
+}
+
+.briefing-brand {
+  display: inline-flex;
+  margin: 0 0 18px;
+}
+
+.briefing-brand img {
+  display: block;
+  width: 138px;
+  height: auto;
+}
+
+.logo-sub {
+  display: block;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  color: var(--amber);
+  text-transform: uppercase;
+}
+
+.date-block { text-align: right; flex-shrink: 0; }
+
+.date-info {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0.3px;
+}
+
+.vol-info {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-3);
+  letter-spacing: 0.5px;
+  margin-top: 5px;
+}
+
+.masthead-bottom-rule {
+  width: 100%;
+  height: 1.5px;
+  background: var(--ink);
+}
+
+/* ══════════════════════════════════════════════════════
+   导语 Intro
+   ══════════════════════════════════════════════════════ */
+.intro-box {
+  padding: 26px 30px;
+  border-left: 3px solid var(--amber);
+  background: var(--amber-light);
+  border-radius: 0 14px 14px 0;
+  margin: 32px 0 40px;
+  font-size: 15px;
+  color: var(--ink-2);
+  line-height: 1.84;
+}
+
+.reader-greeting-line {
+  margin: 0 0 10px;
+  color: var(--ink);
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+.reader-greeting-line strong {
+  color: var(--green);
+  font-weight: 800;
+}
+
+.intro-copy > :first-child { margin-top: 0; }
+.intro-copy > :last-child { margin-bottom: 0; }
+
+/* ══════════════════════════════════════════════════════
+   趋势卡 Trend card   (.trend-card 由 generateTrend() 生成)
+   ══════════════════════════════════════════════════════ */
+.trend-card {
+  border: 1.5px solid var(--amber);
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(193, 122, 46, .07) 0%, rgba(193, 122, 46, .02) 100%);
+  padding: 28px 30px;
+  margin-bottom: 48px;
+}
+
+.trend-card h2 {
+  font-family: var(--display);
+  font-size: clamp(18px, 2.8vw, 24px);
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.5px;
+  line-height: 1.22;
+  margin-bottom: 16px;
+}
+
+.trend-card p {
+  font-size: 15px;
+  color: var(--ink-2);
+  line-height: 1.84;
+  margin-bottom: 14px;
+}
+.trend-card p:last-child { margin-bottom: 0; }
+
+/* ══════════════════════════════════════════════════════
+   分区标签 Section tag
+   HTML 结构见模板 body — 使用 spans 分色
+   ══════════════════════════════════════════════════════ */
+.section-tag {
+  display: flex;
+  align-items: center;
+  margin: 60px 0 26px;
+  gap: 0;
+  line-height: 1;
+}
+
+.st-num {
+  font-family: var(--display);
+  font-size: 44px;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--amber);
+  line-height: 1;
+  flex-shrink: 0;
+  margin-right: 14px;
+}
+
+.st-divider {
+  width: 1px;
+  height: 34px;
+  background: var(--border-mid);
+  flex-shrink: 0;
+  margin-right: 14px;
+}
+
+.st-labels {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.st-en {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  line-height: 1;
+}
+
+.st-zh {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-3);
+  letter-spacing: 0.3px;
+  line-height: 1;
+}
+
+.st-rule {
+  flex: 1;
+  height: 1px;
+  background: var(--border-mid);
+  margin-left: 18px;
+}
+
+/* ══════════════════════════════════════════════════════
+   主卡片 .card   (section_1 全球要闻，大卡)
+   由 buildCard(item, isMini=false) 生成
+   ══════════════════════════════════════════════════════ */
+.card {
+  border: 1px solid var(--border-mid);
+  border-radius: 18px;
+  padding: 26px 28px 22px;
+  margin-bottom: 22px;
+  background: #fff;
+  box-shadow: 0 1px 10px rgba(26, 58, 42, .05), 0 4px 18px rgba(26, 58, 42, .04);
+}
+.card:last-child { margin-bottom: 0; }
+
+.card h2 {
+  font-family: var(--display);
+  font-size: clamp(20px, 3.2vw, 26px);
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.5px;
+  line-height: 1.16;
+  margin-bottom: 10px;
+}
+
+.card > p { font-size: 15px; color: var(--ink-2); line-height: 1.80; }
+
+/* ── 图片：保留信息完整，使用 contain ───────────────── */
+/* 高特异度覆盖 injectCoverStyles 注入的 object-fit: cover */
+.card .item-image img,
+.mini-card .item-image img,
+.prediction-box .item-image img,
+.tool-card .item-image img {
+  object-fit: contain !important;
+}
+
+/* ══════════════════════════════════════════════════════
+   小卡片 .mini-card   (section_2/3 模型动态/技术深度)
+   由 buildCard(item, isMini=true) 生成
+   ══════════════════════════════════════════════════════ */
+.mini-card {
+  border: 1px solid var(--border-mid);
+  border-radius: 14px;
+  padding: 20px 22px;
+  background: #fff;
+  box-shadow: 0 1px 8px rgba(26, 58, 42, .04);
+}
+
+.mini-card h3 {
+  font-family: var(--display);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.3px;
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+
+.mini-card > p { font-size: 14px; color: var(--ink-2); line-height: 1.74; }
+
+/* ── 两列网格 (section_2 / section_3) ──────────────── */
+.grid-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+/* ══════════════════════════════════════════════════════
+   Janet 锐评 .critique
+   由 buildCard() 内嵌生成
+   ══════════════════════════════════════════════════════ */
+.critique {
+  margin-top: 18px;
+  padding: 13px 16px;
+  background: var(--signal-dim);
+  border-left: 3px solid var(--signal);
+  border-radius: 0 10px 10px 0;
+}
+
+.critique b {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--green-mid);
+  display: block;
+  margin-bottom: 7px;
+}
+
+.critique span {
+  font-size: 14px;
+  font-style: italic;
+  color: var(--ink-2);
+  line-height: 1.72;
+}
+
+/* ══════════════════════════════════════════════════════
+   投资预测 .prediction-box   (section_4)
+   由 generateInvestment() 生成
+   ══════════════════════════════════════════════════════ */
+.prediction-box {
+  background: var(--green);
+  color: #fff;
+  padding: 32px;
+  border-radius: 20px;
+}
+
+.prediction-box h3 {
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, .92);
+  margin-bottom: 24px;
+  letter-spacing: -0.3px;
+  line-height: 1.2;
+}
+
+.prediction-box > p {
+  color: rgba(255, 255, 255, .82);
+  font-size: 15px;
+  line-height: 1.80;
+  margin-bottom: 14px;
+}
+
+/* 深色背景内的锐评 */
+.prediction-box .critique {
+  background: rgba(24, 226, 153, .12);
+  border-left-color: var(--signal);
+}
+.prediction-box .critique b  { color: var(--signal); }
+.prediction-box .critique span { color: rgba(255, 255, 255, .88); }
+
+/* ══════════════════════════════════════════════════════
+   工具箱 .tools-grid + .tool-card   (section_5)
+   由 generateTools() 生成
+   ══════════════════════════════════════════════════════ */
+.tools-grid {
+  background: var(--surface);
+  border: 1.5px dashed rgba(193, 122, 46, .5);
+  border-radius: 20px;
+  padding: 28px;
+}
+
+.tools-grid > h3 {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 22px;
+}
+
+.tool-card {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 22px;
+  margin-bottom: 14px;
+  background: #fff;
+  box-shadow: 0 1px 6px rgba(26, 58, 42, .04);
+}
+.tool-card:last-child { margin-bottom: 0; }
+
+.tool-card h2 {
+  font-family: var(--display);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.3px;
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+
+.tool-card > p { font-size: 14px; color: var(--ink-2); line-height: 1.74; }
+
+/* ══════════════════════════════════════════════════════
+   页脚 Footer
+   ══════════════════════════════════════════════════════ */
+footer {
+  margin-top: 80px;
+  padding-top: 26px;
+  border-top: 2.5px solid var(--amber);
+  text-align: center;
+  color: var(--ink-3);
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.9;
+}
+
+.footer-brand {
+  display: block;
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 600;
+  font-style: italic;
+  color: var(--green);
+  letter-spacing: -0.5px;
+  margin-bottom: 14px;
+}
+
+footer a { color: var(--green); }
+
+/* ══════════════════════════════════════════════════════
+   响应式
+   ══════════════════════════════════════════════════════ */
+@media (max-width: 680px) {
+  .main-header    { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .date-block     { text-align: left; }
+  .grid-layout    { grid-template-columns: 1fr; }
+  .intro-box      { padding: 20px 22px; }
+  .trend-card     { padding: 22px; }
+  .prediction-box { padding: 24px 22px; }
+  .tools-grid     { padding: 22px; }
+  .card           { padding: 20px; }
+  .mini-card,
+  .tool-card      { padding: 18px; }
+  .st-num         { font-size: 36px; }
+  .section-tag    { margin-top: 48px; }
+}
+
+@media (max-width: 400px) {
+  .container  { padding: 0 16px 72px; }
+  header      { padding-top: 32px; }
+  .logo       { letter-spacing: -2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+  
+ .janet-cover { position: relative; width: 100%; aspect-ratio: 21 / 9; margin: 0 0 34px; overflow: hidden; border: 1px solid rgba(0,0,0,0.12); background: #050706; }
+ .janet-cover-img { width: 100%; height: 100%; display: block; object-fit: cover; filter: contrast(1.05) saturate(0.9); }
+ .janet-cover-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(20px, 4vw, 44px); color: #fff; background: linear-gradient(180deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.68) 100%); }
+ .janet-cover-meta { font-family: var(--mono); font-size: 12px; font-weight: 800; letter-spacing: 0.16em; color: var(--brand); margin-bottom: 10px; text-transform: uppercase; }
+ .janet-cover h1 { margin: 0; max-width: 720px; color: #fff !important; font-size: clamp(30px, 6vw, 58px); line-height: 0.98; font-weight: 950; letter-spacing: 0; }
+ .janet-cover p { margin: 12px 0 0; max-width: 620px; color: rgba(255,255,255,0.88); font-size: clamp(14px, 2.2vw, 18px); font-weight: 650; }
+ .item-image { position: relative; margin: 0 0 16px; border: 1px solid rgba(0,0,0,0.08); border-radius: 14px; overflow: hidden; background: #050706; }
+ .item-image img { width: 100%; aspect-ratio: 16 / 9; display: block; object-fit: cover; }
+ .mini-card .item-image img { max-height: 170px; }
+ .prediction-box .item-image { border-color: rgba(255,255,255,0.12); }
+ .item-image figcaption { position: absolute; right: 10px; bottom: 10px; max-width: calc(100% - 20px); padding: 5px 8px; border-radius: 999px; background: rgba(0,0,0,0.58); color: rgba(255,255,255,0.72); font-size: 10px; line-height: 1; }
+ .item-meta { font-family: var(--mono); font-size: 12px; color: #666; margin: 0 0 12px; }
+ .item-meta a { color: var(--brand); text-decoration: none; font-weight: 700; }
+ .item-meta.inverted { color: rgba(255,255,255,0.62); }
+ @media (max-width: 640px) { .janet-cover { aspect-ratio: 16 / 9; } .janet-cover-overlay { padding: 20px; } }
+
+ </style>
+  <link rel="stylesheet" href="../../styles/brand-system.css?v=brand-20260728-2">
+  <link rel="stylesheet" href="../../styles/experiment-editorial.css?v=experiment-wave-17">
+  <link rel="stylesheet" href="../../styles/material-system-v4.css?v=poster-v4-20260818b">
+  <link rel="stylesheet" href="../../styles/site-audio-v4.css?v=poster-v4-20260818b">
+  <link rel="stylesheet" href="../../styles/potato-center-v4.css?v=poster-v4-20260818b">
+</head>
+<body class="briefing-output-page" data-audio-policy="ambient" data-material-scene="editorial">
+  <div class="potato-center" data-potato-center>
+    <button class="potato-half potato-user-trigger" type="button" aria-label="打开个人中心" aria-expanded="false" data-potato-user-trigger>
+      <span class="potato-user-label" data-potato-user-label data-loading="true">登</span>
+    </button>
+    <button class="potato-half potato-menu-trigger" type="button" aria-label="打开站点菜单" aria-expanded="false" aria-controls="mobile-nav-menu" data-potato-menu-trigger>
+      <span class="potato-menu-icon">☰</span>
+    </button>
+  </div>
+  <div class="mobile-nav-menu" id="mobile-nav-menu">
+    <a href="../../index.html">首页</a>
+    <a href="../../news.html">Janet 快车箱</a>
+    <a href="../../portfolio.html">作品库</a>
+    <a href="../../index.html#about">关于 Janet</a>
+    <a href="../../index.html#contact">联系</a>
+  </div>
+  <div class="container">
+
+    <!-- ══ 报头 ══════════════════════════════════════════ -->
+    <header>
+      <div class="masthead-top-rule"></div>
+      <div class="slogan">中国创作者视角 · 全球 AI 前沿 · 每日信号过滤</div>
+      <div class="main-header">
+        <div>
+          <a class="briefing-brand" href="../../index.html" aria-label="返回 Janet 首页">
+            <img src="../../assets/icons/logo-lockup-horizontal.svg" alt="Janet">
+          </a>
+          <span class="logo">Janet 快车箱</span>
+          <span class="logo-sub">AI Daily Briefing</span>
+        </div>
+        <div class="date-block">
+          <div class="date-info">2026-12-26</div>
+          <div class="vol-info">VOL 452</div>
+        </div>
+      </div>
+      <div class="masthead-bottom-rule"></div>
+    </header>
+
+ <section class="janet-cover" data-janet-cover="true">
+  <img src="cover.png" alt="聊天框里坐着一个人" class="janet-cover-img">
+  <div class="janet-cover-overlay">
+   <div class="janet-cover-meta">2026-12-26 // VOL_452</div>
+   <h1>聊天框里坐着一个人</h1>
+   <p>每小时五千个问题，真人回复得找多少帮手？</p>
+  </div>
+ </section>
+
+
+    <!-- 封面图由 render-output.mjs 在 </header> 后注入 -->
+    <section data-briefing-audio data-content-url="content.json" aria-label="本期晨报语音播报"></section>
+
+    <!-- ══ 导语 ══════════════════════════════════════════ -->
+    <div class="intro-box">
+      <p class="reader-greeting-line"><strong data-reader-greeting>读者</strong>，早。</p>
+      <div class="intro-copy">一个模仿聊天机器人的网站，高峰时每小时收到五千个问题。回答的人得吃饭、洗澡、睡觉，提问的人却看不见屏幕后排了多长的队。今天从这场真人问答实验说起，也看看一种濒危语言怎样教给翻译模型，以及一段语音读到末尾，怎样还像开头那个人。<br><br>本期包括 5 条全球要闻、4 条模型动态、4 条技术深度，以及投资视角和工具箱推荐。<br><br>保持好奇，保持判断。</div>
+    </div>
+
+    <!-- ══ 今日趋势 ════════════════════════════════════════ -->
+    <div class="trend-card">
+  <h2>今日趋势</h2>
+  <p>在 ChatTJB，创办人收到通知就想赶紧回话，后来连洗澡都顾不上。屏幕上那个小小的输入框，看起来跟任何一个随时在线的助手差不多。要是旁边写着“今晚只有三个人值班”，你还会一口气连发十条吗？</p>
+  <p>英国前内阁秘书奥唐纳今天谈到另一支队伍。他希望用 AI 帮缓刑监督人员写记录，好把时间还给等着面谈的人。一个故事里，提问的人看不见队伍。另一个故事里，队伍能不能变短，恰好是检验工具有没有用的办法。</p>
+</div>
+
+    <!-- ══ 01 全球要闻 ════════════════════════════════════ -->
+    <div class="section-tag">
+      <span class="st-num">01</span>
+      <span class="st-divider"></span>
+      <span class="st-labels">
+        <span class="st-en">Key Intelligence</span>
+        <span class="st-zh">全球要闻</span>
+      </span>
+      <span class="st-rule"></span>
+    </div>
+    <div class="top-stories"><div class="card">
+  <figure class="item-image">
+    <img src="images/human.jpg" alt="真人接管聊天框，每小时涌来五千个问题" loading="lazy" decoding="async">
+    <figcaption>The Guardian</figcaption>
+  </figure>
+  <h2>真人接管聊天框，每小时涌来五千个问题</h2>
+  <p class="item-meta">来源: The Guardian · 2026-12-26 · <a href="https://www.theguardian.com/lifeandstyle/2026/dec/25/experience-i-turned-myself-into-a-human-chatbot" target="_blank" rel="noopener">原文链接</a></p>
+  <p>《卫报》12 月 25 日刊出 ChatTJB 创办人的自述，回顾此前已结束的实验。他仿照聊天机器人的界面做了个网站，亲自回答提问。旧金山的广告牌在社交媒体走红后，高峰期每小时收到约 5000 个问题。他说，约两万人报名帮忙，他挑了几百名志愿者。一个月的广告租期结束，网站也关了。</p>
+  <div class="critique">
+    <b>Janet 锐评：</b>
+    <span>他写的一个小细节让我读了两遍，有人发来消息，先问能不能聊聊自己的烦恼。对方甚至还没说出问题，就已经在确认屏幕另一头有没有人愿意听。五千个问题除以三千六百秒，一个人连读完这句开场白的工夫都没有，下一条就到了。换我值班，大概也舍不得关掉那个窗口。</span>
+  </div>
+</div>
+
+<div class="card">
+  <figure class="item-image">
+    <img src="images/reset.jpg" alt="OpenAI 预告第二次重置使用额度" loading="lazy" decoding="async">
+    <figcaption>IT之家</figcaption>
+  </figure>
+  <h2>OpenAI 预告第二次重置使用额度</h2>
+  <p class="item-meta">来源: IT之家 · 2026-12-26 · <a href="https://www.ithome.com/1/047/771.htm" target="_blank" rel="noopener">原文链接</a></p>
+  <p>据 IT 之家报道，OpenAI 产品负责人蒂博·索蒂奥表示，首轮使用额度重置于台北时间 12 月 26 日凌晨 5 点进行，第二次预计最晚在 27 日上午 8 点前完成。重置只恢复公告覆盖的用量，套餐本身的限额维持不变。</p>
+  <div class="critique">
+    <b>Janet 锐评：</b>
+    <span>对卡在项目收尾的人，最实用的是知道下一次什么时候能接着做。要安排一整周的工作，预算还是得照平时的额度来算。</span>
+  </div>
+</div>
+
+<div class="card">
+  <figure class="item-image">
+    <img src="images/poll.jpg" alt="英国民调发现六成受访者对智能眼镜不安" loading="lazy" decoding="async">
+    <figcaption>The Guardian</figcaption>
+  </figure>
+  <h2>英国民调发现六成受访者对智能眼镜不安</h2>
+  <p class="item-meta">来源: The Guardian · 2026-12-26 · <a href="https://www.theguardian.com/world/2026/dec/25/most-britons-uncomfortable-over-use-of-smart-glasses-poll-finds" target="_blank" rel="noopener">原文链接</a></p>
+  <p>益普索在 12 月访问了英国大不列颠地区超过 2100 名成年人。《卫报》公布的调查显示，60% 的受访者对身边使用智能眼镜感到不自在，担忧包括不知是否正在录制、未经同意入镜。换成警察佩戴时，54% 的受访者认为可以接受。</p>
+  <div class="critique">
+    <b>Janet 锐评：</b>
+    <span>同一颗镜头，戴在邻居和执勤警察脸上，得到的回答差得挺远。讨论这种设备能不能进一家店，店员和顾客的意见也值得分开问。</span>
+  </div>
+</div>
+
+<div class="card">
+  <figure class="item-image">
+    <img src="images/errands.jpg" alt="纽约创作者用 AI 写跑腿应用，自报用量约四十万次" loading="lazy" decoding="async">
+    <figcaption>IT之家</figcaption>
+  </figure>
+  <h2>纽约创作者用 AI 写跑腿应用，自报用量约四十万次</h2>
+  <p class="item-meta">来源: IT之家 · 2026-12-26 · <a href="https://www.ithome.com/1/047/681.htm" target="_blank" rel="noopener">原文链接</a></p>
+  <p>据 IT 之家转述《商业内幕》当天的采访，纽约创作者 Jess Yin 用 AI 做了一个给伴侣派任务的网页，选好地点、填上要求，再附一到三颗爱心当奖励。她 12 月 8 日已发帖介绍应用，这次披露的是使用数据。按她上次查看时的统计，应用累计使用约 40 万次，独立用户数未知。</p>
+  <div class="critique">
+    <b>Janet 锐评：</b>
+    <span>组装家具和顺路买杯咖啡都只值三颗心，迟早得有一场家庭谈判。我喜欢它把地点附在链接里，少问一句“你说的是哪家店”，比多一颗心管用。</span>
+  </div>
+</div>
+
+<div class="card">
+  <figure class="item-image">
+    <img src="images/king.jpg" alt="查尔斯三世在圣诞致辞中谈 AI 的限度" loading="lazy" decoding="async">
+    <figcaption>The Guardian</figcaption>
+  </figure>
+  <h2>查尔斯三世在圣诞致辞中谈 AI 的限度</h2>
+  <p class="item-meta">来源: The Guardian · 2026-12-26 · <a href="https://www.theguardian.com/uk-news/2026/dec/25/kings-christmas-address-warns-against-letting-white-heat-of-ai-eclipse-light-of-humanity" target="_blank" rel="noopener">原文链接</a></p>
+  <p>英国国王查尔斯三世在 12 月 25 日的圣诞致辞中谈到，人工智能既能带来很大益处，也可能造成严重伤害。他讲起出访途中见到的人如何向有需要的陌生人伸出援手，提醒听众，技术进步不应盖过人与人之间的关照。</p>
+  <div class="critique">
+    <b>Janet 锐评：</b>
+    <span>这段话跟今天的真人聊天网站放在一起读，倒有个很实际的问题。一个人说自己需要帮助时，谁愿意腾出接下来的半小时？</span>
+  </div>
+</div>
+</div>
+
+    <!-- ══ 02 模型动态 ════════════════════════════════════ -->
+    <div class="section-tag">
+      <span class="st-num">02</span>
+      <span class="st-divider"></span>
+      <span class="st-labels">
+        <span class="st-en">Model Updates</span>
+        <span class="st-zh">模型动态</span>
+      </span>
+      <span class="st-rule"></span>
+    </div>
+    <div class="grid-layout"><div class="mini-card">
+  <figure class="item-image">
+    <img src="images/greek.jpg" alt="希腊语翻译模型再训练，生词还认得吗" loading="lazy" decoding="async">
+    <figcaption>jgchaparro / Hugging Face</figcaption>
+  </figure>
+  <h3>希腊语翻译模型再训练，生词还认得吗</h3>
+  <p class="item-meta">来源: jgchaparro / Hugging Face · 2026-12-26 · <a href="https://huggingface.co/jgchaparro/Leonida-Micro-2" target="_blank" rel="noopener">原文链接</a></p>
+  <p>开发者 jgchaparro 发布 Leonida Micro 2，在 NLLB-200 的 13 亿参数版本上独立微调，用于现代希腊语和察科尼亚语双向翻译。按作者自报，在单独的词汇验证集里，模型写出训练时教过的指定词的比例从前版的 10% 升至 48.5%，没教过的词变化很小。</p>
+  <div class="critique">
+    <b>Janet 锐评：</b>
+    <span>同一本词典，可以考出两种很不一样的成绩。把教过的词藏进新句子里，考的是学生会不会用。再翻到没教过的一页，才知道他能不能自己猜出词义。对想给家乡话留下一份记录的人，第一种进步也很珍贵，至少辛苦整理出来的词条，终于有机会在整句话里重新出现。</span>
+  </div>
+</div>
+
+<div class="mini-card">
+  <figure class="item-image">
+    <img src="images/ocr.jpg" alt="ByteAI 给阿拉伯语表格加上二次识别" loading="lazy" decoding="async">
+    <figcaption>ByteAI / Hugging Face</figcaption>
+  </figure>
+  <h3>ByteAI 给阿拉伯语表格加上二次识别</h3>
+  <p class="item-meta">来源: ByteAI / Hugging Face · 2026-12-26 · <a href="https://huggingface.co/byte-ai-sa/byteai-ocr-pro" target="_blank" rel="noopener">原文链接</a></p>
+  <p>ByteAI 发布 OCR Pro 文档识别组件，提供基于 Nuqta Arabic OCR 4B 的独立微调适配器和版面分析模型。系统先读整页，发现跨行单元格等结构异常后，再放大局部表格重读。团队自报，该方案在 ArabicDocBench 公开集上综合得分为 77.8。</p>
+  <div class="critique">
+    <b>Janet 锐评：</b>
+    <span>双栏论文里，一个负号丢了很刺眼，一列数据悄悄向右错一格却很难看出来。把识别结果叠回原表，核对空格留在哪里，能省下不少校对时间。空白也占一个位置。</span>
+  </div>
+</div>
+
+<div class="mini-card">
+  <figure class="item-image">
+    <img src="images/music.jpg" alt="Cantis 用小模型补高频，测试结果随频段变化" loading="lazy" decoding="async">
+    <figcaption>Team AER / Hugging Face</figcaption>
+  </figure>
+  <h3>Cantis 用小模型补高频，测试结果随频段变化</h3>
+  <p class="item-meta">来源: Team AER / Hugging Face · 2026-12-26 · <a href="https://huggingface.co/Team-AER/cantis-subband-lbm-1.76m" target="_blank" rel="noopener">原文链接</a></p>
+  <p>Team AER 发布 176 万参数的 Cantis 模型，能在本机 CPU 上估算立体声录音缺失的高频。作者自报，对 38 段留出录音做人工低通处理后，在 16 千赫截点上，新版有 33 段的客观评分高于旧版。在 12 千赫截点上，旧版平均分略高。测试未衡量听众偏好。</p>
+  <div class="critique">
+    <b>Janet 锐评：</b>
+    <span>同一副耳机里，镲片亮一点或许很讨喜，齿音重一点就容易累。真要修一段采访，我会多听几遍说话人念“谢谢”的地方。</span>
+  </div>
+</div>
+
+<div class="mini-card">
+  <figure class="item-image">
+    <img src="images/viet.jpg" alt="越南语语音模型推出安卓量化转换版" loading="lazy" decoding="async">
+    <figcaption>BachDaThan / Hugging Face</figcaption>
+  </figure>
+  <h3>越南语语音模型推出安卓量化转换版</h3>
+  <p class="item-meta">来源: BachDaThan / Hugging Face · 2026-12-26 · <a href="https://huggingface.co/BachDaThan/ViZipVoice-ONNX-INT8" target="_blank" rel="noopener">原文链接</a></p>
+  <p>社区开发者 BachDaThan 将 contextboxai 的 ViZipVoice 打包为 ONNX INT8 转换版，目标是在搭载 ARM64 处理器的安卓设备上用 CPU 运行。仓库列出了文本编码器、解码器及 30 份越南语示例声音。模型卡没有给出不同手机上的实测延迟。</p>
+  <div class="critique">
+    <b>Janet 锐评：</b>
+    <span>手机端读一条消息，最怕等了半天才蹦出第一个字。三十种声音可以慢慢挑，我更想知道一部用了三年的手机要等多久才开口。</span>
+  </div>
+</div>
+</div>
+
+    <!-- ══ 03 技术深度 ════════════════════════════════════ -->
+    <div class="section-tag">
+      <span class="st-num">03</span>
+      <span class="st-divider"></span>
+      <span class="st-labels">
+        <span class="st-en">Tech Insights</span>
+        <span class="st-zh">技术深度</span>
+      </span>
+      <span class="st-rule"></span>
+    </div>
+    <div class="grid-layout"><div class="mini-card">
+  <figure class="item-image">
+    <img src="images/voice.jpg" alt="LAION 给长语音加一道音色检查" loading="lazy" decoding="async">
+    <figcaption>LAION / Hugging Face</figcaption>
+  </figure>
+  <h3>LAION 给长语音加一道音色检查</h3>
+  <p class="item-meta">来源: LAION / Hugging Face · 2026-12-26 · <a href="https://huggingface.co/laion/Humaneness-Voice-1.8-Streaming-GRPO-v3h-FullFT" target="_blank" rel="noopener">原文链接</a></p>
+  <p>LAION 在 Humaneness Voice 1.8 流式语音模型的 v3h 微调版中调整了说话人相似度的计算。原始录音占七成，上一段占两成，生成的首段占一成。团队自报，在 SWITCH-10 测试中，编号为 5 的片段与原声的相似度得分从 0.7133 升至 0.7387。</p>
+  <div class="critique">
+    <b>Janet 锐评：</b>
+    <span>我剪长采访时，会把结尾拖到开头旁边听一遍。逐句往下听，耳朵会慢慢适应变化，等两段一挨着，才发现后半段的声音已经薄了一层。这个实验最有意思的地方，是每一段都得回头跟原始录音比一次。要知道听众能不能听出这点分差，还得请人蒙着文件名挑一挑。</span>
+  </div>
+</div>
+
+<div class="mini-card">
+  <figure class="item-image">
+    <img src="images/grok.jpg" alt="马斯克估算训练新模型约需二十天" loading="lazy" decoding="async">
+    <figcaption>IT之家</figcaption>
+  </figure>
+  <h3>马斯克估算训练新模型约需二十天</h3>
+  <p class="item-meta">来源: IT之家 · 2026-12-26 · <a href="https://www.ithome.com/1/047/767.htm" target="_blank" rel="noopener">原文链接</a></p>
+  <p>马斯克称，SpaceX 已开始训练一个 3.6 万亿参数的循环模型，使用约 22 万块英伟达 GB300，循环次数设为两次。他预计约 20 天完成训练。上述配置和工期均为其本人披露，截至截稿尚无这次训练完成后的实测结果。</p>
+  <div class="critique">
+    <b>Janet 锐评：</b>
+    <span>二十天是日历上的时间，二十二万块芯片是同时动用的设备。只盯着前一个数字，很容易漏掉压缩工期需要调动多大一座机房。</span>
+  </div>
+</div>
+
+<div class="mini-card">
+  <figure class="item-image">
+    <img src="images/pace.webp" alt="AI 研究者离职，有人加入独立评估机构" loading="lazy" decoding="async">
+    <figcaption>TechCrunch</figcaption>
+  </figure>
+  <h3>AI 研究者离职，有人加入独立评估机构</h3>
+  <p class="item-meta">来源: TechCrunch · 2026-12-26 · <a href="https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/" target="_blank" rel="noopener">原文链接</a></p>
+  <p>TechCrunch 年度回顾统计，自 2 月以来，至少 16 名研究者和工程师主动或被动离开原来的岗位，其中多人担心 AI 研发速度超过安全保障能力。报道追踪到，有人加入 METR 等独立评估机构，也有人参与推动第三方测试等立法安排。各人的离职原因并不完全相同。</p>
+  <div class="critique">
+    <b>Janet 锐评：</b>
+    <span>从实验室出来，换到外部评估机构，手里的问题可能一个都没变。变化在于研究者能看到哪些内部记录，又有多少结论可以公开发表。</span>
+  </div>
+</div>
+
+<div class="mini-card">
+  <figure class="item-image">
+    <img src="images/service.jpg" alt="英国前内阁秘书提议用 AI 缩短等候时间" loading="lazy" decoding="async">
+    <figcaption>The Guardian</figcaption>
+  </figure>
+  <h3>英国前内阁秘书提议用 AI 缩短等候时间</h3>
+  <p class="item-meta">来源: The Guardian · 2026-12-26 · <a href="https://www.theguardian.com/politics/2026/dec/25/gus-o-donnell-whitehall-civil-service-ai" target="_blank" rel="noopener">原文链接</a></p>
+  <p>英国前内阁秘书格斯·奥唐纳在《卫报》新刊出的采访中提出，缓刑监督部门可尝试用 AI 整理面谈笔记和起草报告。他认为，在人手不足的部门，省出的工时适合用来减少等候。这是他举出的应用设想，报道没有给出实际缩短的天数。</p>
+  <div class="critique">
+    <b>Janet 锐评：</b>
+    <span>一份报告从两小时缩到二十分钟，余下的一百分钟会去哪儿？看一眼下周的预约表，排在队尾的人有没有提前见到工作人员，就有答案了。</span>
+  </div>
+</div>
+</div>
+
+    <!-- ══ 04 投资视角 ════════════════════════════════════ -->
+    <div class="section-tag">
+      <span class="st-num">04</span>
+      <span class="st-divider"></span>
+      <span class="st-labels">
+        <span class="st-en">Investment &amp; Business</span>
+        <span class="st-zh">投资与商业</span>
+      </span>
+      <span class="st-rule"></span>
+    </div>
+    <div class="prediction-box">
+  <h3>投资与商业</h3>
+
+  <figure class="item-image">
+    <img src="images/europe.webp" alt="欧洲一年新增五十七家独角兽，怎么算的？" loading="lazy" decoding="async">
+    <figcaption>TechCrunch</figcaption>
+  </figure>
+  <h3>欧洲一年新增五十七家独角兽，怎么算的？</h3>
+  <p class="item-meta inverted">来源: TechCrunch · 2026-12-26 · <a href="https://techcrunch.com/2026/12/25/meet-the-new-european-unicorns-of-2026/" target="_blank" rel="noopener">原文链接</a></p>
+  <p>TechCrunch 在年度盘点中统计，2026 年有 57 家具有欧洲背景的企业新跻身独角兽行列，平均每周超过一家。名单也收录了总部设在其他地区的企业。例如，一家由克罗地亚创业者创办、总部位于美国的智能体云服务商，10 月完成 6000 万美元 B 轮融资，估值达到 10 亿美元。</p>
+  <div class="critique" style="background:rgba(255,255,255,0.1);">
+    <b>Janet 锐评：</b>
+    <span>同一家公司，按创办人来自哪里、总部设在哪里、工程师在哪儿领工资来分，可能出现在三份不同的地区榜单上。问欧洲培养了多少创业者，我会留下这家公司。要替一座城市判断明年能多出多少技术岗位，我会另开一张表，去找它最近发出的招聘启事。</span>
+  </div>
+  <figure class="item-image">
+    <img src="images/founder.jpg" alt="英伟达换帅争议引发创始人控制权讨论" loading="lazy" decoding="async">
+    <figcaption>The Verge</figcaption>
+  </figure>
+  <h3>英伟达换帅争议引发创始人控制权讨论</h3>
+  <p class="item-meta inverted">来源: The Verge · 2026-12-26 · <a href="https://www.theverge.com/ai-artificial-intelligence/1057707/jensen-huang-founder-myth" target="_blank" rel="noopener">原文链接</a></p>
+  <p>The Verge 当天刊出伊丽莎白·洛帕托的评论，借黄仁勋重掌英伟达的争议，回顾硅谷投资机构如何争取创始人。她指出，部分风投通过给予创始人更多董事席位和投票权来竞争项目，并质疑公司过度依赖个人声望的代价。相关人事变动发生在此前。</p>
+  <div class="critique" style="background:rgba(255,255,255,0.1);">
+    <b>Janet 锐评：</b>
+    <span>投资人常问创始人，假如最大的客户明天走了怎么办。把这道题里的客户换成创始人本人，董事会也该有一份答得出来的预案。</span>
+  </div>
+  <figure class="item-image">
+    <img src="images/chip.jpg" alt="沐曦高管预计明年芯片供应仍吃紧" loading="lazy" decoding="async">
+    <figcaption>IT之家</figcaption>
+  </figure>
+  <h3>沐曦高管预计明年芯片供应仍吃紧</h3>
+  <p class="item-meta inverted">来源: IT之家 · 2026-12-26 · <a href="https://www.ithome.com/1/047/741.htm" target="_blank" rel="noopener">原文链接</a></p>
+  <p>沐曦股份高级副总裁孙国梁在《科创板日报》采访中判断，2027 年半导体供应链将非常紧张。他举例说，交付一台算力一体机，除了 GPU，还得备齐处理器、网卡、交换芯片、硬盘和散热部件。这是企业对来年供货的预判。</p>
+  <div class="critique" style="background:rgba(255,255,255,0.1);">
+    <b>Janet 锐评：</b>
+    <span>整机厂的仓库里，最贵的零件可能已经躺了一个月，发货日期却写在一张普通网卡的采购单上。看订单兑现速度，缺件清单比库存总额更有用。</span>
+  </div>
+</div>
+
+
+    <!-- ══ 05 创作者工具箱 ══════════════════════════════════ -->
+    <div class="section-tag">
+      <span class="st-num">05</span>
+      <span class="st-divider"></span>
+      <span class="st-labels">
+        <span class="st-en">Creator Toolbox</span>
+        <span class="st-zh">创作者工具箱</span>
+      </span>
+      <span class="st-rule"></span>
+    </div>
+    <div class="tools-grid">
+  <h3>今日工具箱</h3>
+
+<div class="tool-card">
+  <figure class="item-image">
+    <img src="images/spark.jpg" alt="Datasette 插件给表格单元格添上折线图" loading="lazy" decoding="async">
+    <figcaption>Simon Willison</figcaption>
+  </figure>
+  <h2>Datasette 插件给表格单元格添上折线图</h2>
+  <p class="item-meta">来源: Simon Willison · 2026-12-26 · <a href="https://simonwillison.net/2026/Dec/25/building-datasette-plugins/" target="_blank" rel="noopener">原文链接</a></p>
+  <p>西蒙·威利森在 12 月 25 日发布的教程里，演示了怎样借助 Claude Code、插件模板和 GitHub Actions 开发并发布 datasette-sparklines。插件能把单元格中的 JSON 数字数组显示成小型折线图。读者可在 Datasette Lite 中试用，也可从 PyPI 安装。</p>
+  <div class="critique">
+    <b>Janet 锐评：</b>
+    <span>同样是七天卖出七十杯咖啡，一家店每天十杯，另一家全靠周六。把这一小段折线放在总数旁边，排班的人扫一眼就知道该问哪家店。</span>
+  </div>
+</div>
+</div>
+
+
+    <div class="news-card-actions output-engagement engagement-triplet" aria-label="本期反馈">
+      <div class="news-reactions" data-edition-id="2026-12-26" data-edition-title="Janet 快车箱 2026-12-26" aria-label="本期有用反馈">
+        <button class="reaction-btn" type="button" data-reaction-type="like" aria-label="觉得有用">
+          <span class="engagement-symbol" aria-hidden="true">+</span><span>有用</span><span class="reaction-count" data-reaction-count>0</span>
+        </button>
+      </div>
+      <a class="comment-toggle-btn" href="#daily-comments">
+        <span class="engagement-symbol" aria-hidden="true">··</span><span>评论</span><span class="comment-count" data-comment-count data-edition-id="2026-12-26">0</span>
+      </a>
+      <div class="share-wrap">
+        <button class="share-btn" type="button" data-share-toggle aria-haspopup="menu" aria-expanded="false"><span class="engagement-symbol" aria-hidden="true">↗</span><span>转发</span></button>
+        <div class="share-menu" role="menu" hidden>
+          <button class="share-item" type="button" data-share-action="copy">复制链接</button>
+          <button class="share-item" type="button" data-share-action="x">转发到 X</button>
+          <button class="share-item" type="button" data-share-action="weibo">转发到微博</button>
+        </div>
+      </div>
+    </div>
+
+    <section id="daily-comments" class="comments-section" data-edition-id="2026-12-26"></section>
+
+    <!-- ══ 页脚 ══════════════════════════════════════════ -->
+    <footer>
+      <span class="footer-brand">Janet 快车箱</span>
+      DATA SOURCES: The Guardian, IT之家, jgchaparro / Hugging Face, ByteAI / Hugging Face, Team AER / Hugging Face, BachDaThan / Hugging Face, LAION / Hugging Face, TechCrunch, The Verge, Simon Willison<br>
+      本报内容由 AI 辅助采编，经原文核验。Janet 独立出品，不构成投资建议。<br>
+      <a href="https://yaojingwen2002.github.io/janet-public-site/">janet-public-site</a> · © 2026 Janet Yao
+    </footer>
+
+  </div>
+  <script src="../../scripts/supabase-config.js"></script>
+  <script src="../../scripts/auth.js"></script>
+  <script src="../../scripts/reader-greeting.js"></script>
+  <script src="../../scripts/potato-center.js?v=potato-roll-20260617"></script>
+  <script src="../../scripts/comments.js"></script>
+  <script src="../../scripts/reactions.js"></script>
+  <script src="../../scripts/nav.js?v=potato-roll-20260617"></script>
+  <script src="../../scripts/site-audio.js?v=poster-v4-20260818b"></script>
+  <script src="../../scripts/briefing-audio.js?v=20261105" defer></script>
+  <script src="../../scripts/media-fallback-v4.js?v=poster-v4-20260818b"></script>
+  <script src="../../scripts/editorial-motion.js?v=experiment-wave-17"></script>
+  <script src="../../scripts/signal-cursor.js?v=experiment-wave-17"></script>
+  <script src="../../scripts/briefing-reading.js" defer></script>
+</body>
+</html>

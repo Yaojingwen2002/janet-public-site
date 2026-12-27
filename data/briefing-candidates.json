@@ -1,69 +1,69 @@
 {
   "schema_version": 1,
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "timezone": "Asia/Taipei",
-  "generated_at": "2026-12-26T05:41:35.769Z",
+  "generated_at": "2026-12-27T02:53:12.748Z",
   "window": {
-    "start": "2026-12-25T00:01:00.000Z",
-    "end": "2026-12-26T00:00:00.000Z"
+    "start": "2026-12-26T00:01:00.000Z",
+    "end": "2026-12-27T00:00:00.000Z"
   },
   "policy": "采集只生成线索。入选前核验原文、发布时间、事件重复、数字、图片与开放范围；不会自动凑满17条或发布。",
   "source_results": [
     {
-      "id": "github-blog",
+      "id": "openai",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-26T05:41:34.595Z"
+      "checked_at": "2026-12-27T02:53:11.981Z"
     },
     {
       "id": "hf-blog",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-26T05:41:34.617Z"
+      "checked_at": "2026-12-27T02:53:11.989Z"
     },
     {
-      "id": "openai",
+      "id": "github-blog",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-26T05:41:34.689Z"
+      "checked_at": "2026-12-27T02:53:12.009Z"
     },
     {
       "id": "google",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-26T05:41:34.709Z"
-    },
-    {
-      "id": "ollama",
-      "status": "ok",
-      "raw_count": 0,
-      "count": 0,
-      "checked_at": "2026-12-26T05:41:35.242Z"
-    },
-    {
-      "id": "claude-code",
-      "status": "ok",
-      "raw_count": 0,
-      "count": 0,
-      "checked_at": "2026-12-26T05:41:35.257Z"
-    },
-    {
-      "id": "langfuse",
-      "status": "ok",
-      "raw_count": 0,
-      "count": 0,
-      "checked_at": "2026-12-26T05:41:35.265Z"
+      "checked_at": "2026-12-27T02:53:12.117Z"
     },
     {
       "id": "transformers",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-26T05:41:35.287Z"
+      "checked_at": "2026-12-27T02:53:12.299Z"
+    },
+    {
+      "id": "claude-code",
+      "status": "ok",
+      "raw_count": 0,
+      "count": 0,
+      "checked_at": "2026-12-27T02:53:12.357Z"
+    },
+    {
+      "id": "langfuse",
+      "status": "ok",
+      "raw_count": 0,
+      "count": 0,
+      "checked_at": "2026-12-27T02:53:12.424Z"
+    },
+    {
+      "id": "ollama",
+      "status": "ok",
+      "raw_count": 0,
+      "count": 0,
+      "checked_at": "2026-12-27T02:53:12.439Z"
     },
     {
       "id": "anthropic",
@@ -140,101 +140,37 @@
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-26T05:41:35.588Z"
-    },
-    {
-      "id": "windmill",
-      "status": "ok",
-      "raw_count": 3,
-      "count": 3,
-      "checked_at": "2026-12-26T05:41:35.767Z"
+      "checked_at": "2026-12-27T02:53:12.577Z"
     },
     {
       "id": "litellm",
       "status": "ok",
-      "raw_count": 2,
-      "count": 2,
-      "checked_at": "2026-12-26T05:41:35.769Z"
+      "raw_count": 0,
+      "count": 0,
+      "checked_at": "2026-12-27T02:53:12.740Z"
+    },
+    {
+      "id": "windmill",
+      "status": "ok",
+      "raw_count": 1,
+      "count": 1,
+      "checked_at": "2026-12-27T02:53:12.748Z"
     }
   ],
   "candidates": [
     {
-      "id": "db603ae2c0efa452",
-      "event_key": "windmill-labs/windmill@1.921.1",
-      "title": "Windmill v1.921.1",
-      "url": "https://github.com/windmill-labs/windmill/releases/tag/v1.921.1",
-      "published_at": "2026-12-25T15:33:02.000Z",
-      "published_raw": "2026-12-25T15:33:02Z",
+      "id": "ec8bf87c1340b08c",
+      "event_key": "windmill-labs/windmill@1.921.2",
+      "title": "Windmill v1.921.2",
+      "url": "https://github.com/windmill-labs/windmill/releases/tag/v1.921.2",
+      "published_at": "2026-12-26T09:14:20.000Z",
+      "published_raw": "2026-12-26T09:14:20Z",
       "time_status": "in_window",
       "source_id": "windmill",
       "source": "Windmill",
       "channel": "开源与版本",
       "tier": "primary",
-      "summary": "## [1.921.1](https://github.com/windmill-labs/windmill/compare/v1.921.0...v1.921.1) (2026-12-25) ### Bug Fixes * install Claude Code on first use instead of shipping it ([#13446](https://github.com/windmill-labs/windmill/issues/13446)) ([250ac8b](https://github.com/windmill-labs/windmill/commit/250ac8bb1ea598a6fbef68566ca7612586b5600e)) --- This PR was generated with [Release Please](https://github.com/googleapis/release-please). See [documentation](https://github.com/googleapis/release-please#release-please).",
-      "review_status": "unreviewed",
-      "also_seen_in": []
-    },
-    {
-      "id": "3f8adee1a44a27a6",
-      "event_key": "windmill-labs/windmill@1.921.0",
-      "title": "Windmill v1.921.0",
-      "url": "https://github.com/windmill-labs/windmill/releases/tag/v1.921.0",
-      "published_at": "2026-12-25T12:02:09.000Z",
-      "published_raw": "2026-12-25T12:02:09Z",
-      "time_status": "in_window",
-      "source_id": "windmill",
-      "source": "Windmill",
-      "channel": "开源与版本",
-      "tier": "primary",
-      "summary": "## [1.921.0](https://github.com/windmill-labs/windmill/compare/v1.920.0...v1.921.0) (2026-12-25) ### Features * Codex and OpenCode templates, and more agents for bin: ([#13433](https://github.com/windmill-labs/windmill/issues/13433)) ([dd6f72a](https://github.com/windmill-labs/windmill/commit/dd6f72a8da592c69d2115a2cab8a799d5e1a14ac)) * install command-line tools once per worker with bin: ([#13440](https://github.com/windmill-labs/windmill/issues/13440)) ([9df4eb0](https://github.com/windmill-labs/windmill/commit/9df4eb0afe205f50a74203f909fcd464e58a3671)) ### Bug Fixes * group other users' spaces in the flow workspace picker ([#13437](https://github.com/windmill-labs/windmill/issues/13437)) ",
-      "review_status": "unreviewed",
-      "also_seen_in": []
-    },
-    {
-      "id": "0844b5ca49d4c350",
-      "event_key": "BerriAI/litellm@v1.115.1",
-      "title": "LiteLLM v1.115.1",
-      "url": "https://github.com/BerriAI/litellm/releases/tag/v1.115.1",
-      "published_at": "2026-12-25T02:10:08.000Z",
-      "published_raw": "2026-12-25T02:10:08Z",
-      "time_status": "in_window",
-      "source_id": "litellm",
-      "source": "LiteLLM",
-      "channel": "开源与版本",
-      "tier": "primary",
-      "summary": "## Verify this release ```bash cosign verify \\ --certificate-identity https://github.com/BerriAI/project-releaser/.github/workflows/release.yml@refs/heads/main \\ --certificate-oidc-issuer https://token.actions.githubusercontent.com \\ ghcr.io/berriai/litellm:v1.115.1 ``` Same command for `docker.io/litellm/litellm:v1.115.1` ## What's new in 1.115.1 16 PRs. 2 added, 6 fixed, 1 changed, 1 improved. 1 needs action ### Action required - **Deployments with the spend-log collector sidecar and built-in PgBouncer:** Default deployments without this feature turned on are not affected. Make sure the database `DATABASE_URL` points to has a password and the URL includes it. This is an upstream change, si",
-      "review_status": "unreviewed",
-      "also_seen_in": []
-    },
-    {
-      "id": "41657a2b0364bc05",
-      "event_key": "windmill-labs/windmill@1.920.0",
-      "title": "Windmill v1.920.0",
-      "url": "https://github.com/windmill-labs/windmill/releases/tag/v1.920.0",
-      "published_at": "2026-12-25T01:56:45.000Z",
-      "published_raw": "2026-12-25T01:56:45Z",
-      "time_status": "in_window",
-      "source_id": "windmill",
-      "source": "Windmill",
-      "channel": "开源与版本",
-      "tier": "primary",
-      "summary": "## [1.920.0](https://github.com/windmill-labs/windmill/compare/v1.919.1...v1.920.0) (2026-12-25) ### Features * **cli:** warn in wmill lint about YAML comments sync drops ([#13425](https://github.com/windmill-labs/windmill/issues/13425)) ([cd60695](https://github.com/windmill-labs/windmill/commit/cd6069587f06f874dc2ab51175248ad8504657e3)) * reorder flow insert menu and expand short submenus ([#13431](https://github.com/windmill-labs/windmill/issues/13431)) ([3c2af3a](https://github.com/windmill-labs/windmill/commit/3c2af3a6d46ddfe57c9ab33957a3268440fb429f)) ### Bug Fixes * **cli:** keep the checkout's inline script names on sync pull ([#13420](https://github.com/windmill-labs/windmill/issues",
-      "review_status": "unreviewed",
-      "also_seen_in": []
-    },
-    {
-      "id": "a753a4a0020a17c7",
-      "event_key": "BerriAI/litellm@v1.114.3",
-      "title": "LiteLLM v1.114.3",
-      "url": "https://github.com/BerriAI/litellm/releases/tag/v1.114.3",
-      "published_at": "2026-12-25T01:55:02.000Z",
-      "published_raw": "2026-12-25T01:55:02Z",
-      "time_status": "in_window",
-      "source_id": "litellm",
-      "source": "LiteLLM",
-      "channel": "开源与版本",
-      "tier": "primary",
-      "summary": "## Verify this release ```bash cosign verify \\ --certificate-identity https://github.com/BerriAI/project-releaser/.github/workflows/release.yml@refs/heads/main \\ --certificate-oidc-issuer https://token.actions.githubusercontent.com \\ ghcr.io/berriai/litellm:v1.114.3 ``` Same command for `docker.io/litellm/litellm:v1.114.3` ## What's new in 1.114.3 20 PRs. 3 added, 6 fixed, 1 changed, 1 improved. 1 needs action ### Action required - **Deployments with the spend-log collector sidecar and built-in PgBouncer:** Default deployments without this feature turned on are not affected. Make sure the database `DATABASE_URL` points to has a password and the URL includes it. This is an upstream change, si",
+      "summary": "## [1.921.2](https://github.com/windmill-labs/windmill/compare/v1.921.1...v1.921.2) (2026-12-26) ### Bug Fixes * drop R's graphics recommends and node's unused headers from the images ([#13453](https://github.com/windmill-labs/windmill/issues/13453)) ([77ece9e](https://github.com/windmill-labs/windmill/commit/77ece9ee445992a5cb7496247583439890de63fa)) * **python-client:** only return None from get_state when the state is not found ([#13452](https://github.com/windmill-labs/windmill/issues/13452)) ([375a45e](https://github.com/windmill-labs/windmill/commit/375a45e40440b202dcf8c7fa06bd6051ac94aff9)) * skip the session refresh in no-auth mode ([#13448](https://github.com/windmill-labs/windmill/",
       "review_status": "unreviewed",
       "also_seen_in": []
     }

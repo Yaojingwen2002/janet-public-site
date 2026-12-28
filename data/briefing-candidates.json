@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "timezone": "Asia/Taipei",
-  "generated_at": "2026-12-27T05:31:45.700Z",
+  "generated_at": "2026-12-28T03:23:40.391Z",
   "window": {
-    "start": "2026-12-26T00:01:00.000Z",
-    "end": "2026-12-27T00:00:00.000Z"
+    "start": "2026-12-27T00:01:00.000Z",
+    "end": "2026-12-28T00:00:00.000Z"
   },
   "policy": "采集只生成线索。入选前核验原文、发布时间、事件重复、数字、图片与开放范围；不会自动凑满17条或发布。",
   "source_results": [
@@ -14,56 +14,56 @@
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-27T05:31:44.884Z"
+      "checked_at": "2026-12-28T03:23:39.508Z"
     },
     {
       "id": "github-blog",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-27T05:31:44.889Z"
+      "checked_at": "2026-12-28T03:23:39.531Z"
     },
     {
       "id": "hf-blog",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-27T05:31:44.923Z"
+      "checked_at": "2026-12-28T03:23:39.544Z"
     },
     {
       "id": "google",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-27T05:31:45.000Z"
+      "checked_at": "2026-12-28T03:23:39.616Z"
     },
     {
       "id": "transformers",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-27T05:31:45.228Z"
-    },
-    {
-      "id": "claude-code",
-      "status": "ok",
-      "raw_count": 0,
-      "count": 0,
-      "checked_at": "2026-12-27T05:31:45.309Z"
+      "checked_at": "2026-12-28T03:23:39.904Z"
     },
     {
       "id": "ollama",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-27T05:31:45.322Z"
+      "checked_at": "2026-12-28T03:23:39.926Z"
+    },
+    {
+      "id": "claude-code",
+      "status": "ok",
+      "raw_count": 0,
+      "count": 0,
+      "checked_at": "2026-12-28T03:23:39.955Z"
     },
     {
       "id": "langfuse",
       "status": "ok",
-      "raw_count": 0,
-      "count": 0,
-      "checked_at": "2026-12-27T05:31:45.363Z"
+      "raw_count": 2,
+      "count": 2,
+      "checked_at": "2026-12-28T03:23:40.107Z"
     },
     {
       "id": "anthropic",
@@ -140,37 +140,53 @@
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-27T05:31:45.517Z"
+      "checked_at": "2026-12-28T03:23:40.243Z"
     },
     {
       "id": "litellm",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-27T05:31:45.618Z"
+      "checked_at": "2026-12-28T03:23:40.253Z"
     },
     {
       "id": "windmill",
       "status": "ok",
-      "raw_count": 1,
-      "count": 1,
-      "checked_at": "2026-12-27T05:31:45.700Z"
+      "raw_count": 0,
+      "count": 0,
+      "checked_at": "2026-12-28T03:23:40.391Z"
     }
   ],
   "candidates": [
     {
-      "id": "ec8bf87c1340b08c",
-      "event_key": "windmill-labs/windmill@1.921.2",
-      "title": "Windmill v1.921.2",
-      "url": "https://github.com/windmill-labs/windmill/releases/tag/v1.921.2",
-      "published_at": "2026-12-26T09:14:20.000Z",
-      "published_raw": "2026-12-26T09:14:20Z",
+      "id": "ff2adf8aeea4b81c",
+      "event_key": "langfuse/langfuse@v3.227.3",
+      "title": "Langfuse v3.227.3",
+      "url": "https://github.com/langfuse/langfuse/releases/tag/v3.227.3",
+      "published_at": "2026-12-27T10:42:46.000Z",
+      "published_raw": "2026-12-27T10:42:46Z",
       "time_status": "in_window",
-      "source_id": "windmill",
-      "source": "Windmill",
+      "source_id": "langfuse",
+      "source": "Langfuse",
       "channel": "开源与版本",
       "tier": "primary",
-      "summary": "## [1.921.2](https://github.com/windmill-labs/windmill/compare/v1.921.1...v1.921.2) (2026-12-26) ### Bug Fixes * drop R's graphics recommends and node's unused headers from the images ([#13453](https://github.com/windmill-labs/windmill/issues/13453)) ([77ece9e](https://github.com/windmill-labs/windmill/commit/77ece9ee445992a5cb7496247583439890de63fa)) * **python-client:** only return None from get_state when the state is not found ([#13452](https://github.com/windmill-labs/windmill/issues/13452)) ([375a45e](https://github.com/windmill-labs/windmill/commit/375a45e40440b202dcf8c7fa06bd6051ac94aff9)) * skip the session refresh in no-auth mode ([#13448](https://github.com/windmill-labs/windmill/",
+      "summary": "## What's Changed * fix(storage): retire idle S3 connections on v3 by @sumerman in https://github.com/langfuse/langfuse/pull/20535 * chore: update field mapping by @Steffen911 in https://github.com/langfuse/langfuse/pull/22974 * fix(release): cut v3 releases through the release GitHub App by @Steffen911 in https://github.com/langfuse/langfuse/pull/22976 **Full Changelog**: https://github.com/langfuse/langfuse/compare/v3.227.1...v3.227.3",
+      "review_status": "unreviewed",
+      "also_seen_in": []
+    },
+    {
+      "id": "e078129b11e237a8",
+      "event_key": "langfuse/langfuse@v4.106.0",
+      "title": "Langfuse v4.106.0",
+      "url": "https://github.com/langfuse/langfuse/releases/tag/v4.106.0",
+      "published_at": "2026-12-27T07:14:49.000Z",
+      "published_raw": "2026-12-27T07:14:49Z",
+      "time_status": "in_window",
+      "source_id": "langfuse",
+      "source": "Langfuse",
+      "channel": "开源与版本",
+      "tier": "primary",
+      "summary": "## What's Changed * refactor(datasets): decouple web router and tests from dataset service strategy flags by @marliessophie in https://github.com/langfuse/langfuse/pull/22892 * feat(worker): match session rules and buffer session activity at ingestion by @marliessophie in https://github.com/langfuse/langfuse/pull/22404 * test(mcp): cover missing-scope and cross-project denials for task reads by @wochinge in https://github.com/langfuse/langfuse/pull/22940 * test(llm-connections): cover foreign connections and private endpoints in model discovery by @wochinge in https://github.com/langfuse/langfuse/pull/22941 * test(topics): cover cross-organization access to organization Topics settings by @w",
       "review_status": "unreviewed",
       "also_seen_in": []
     }

@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "timezone": "Asia/Taipei",
-  "generated_at": "2026-12-28T06:04:59.061Z",
+  "generated_at": "2026-12-29T04:58:40.542Z",
   "window": {
-    "start": "2026-12-27T00:01:00.000Z",
-    "end": "2026-12-28T00:00:00.000Z"
+    "start": "2026-12-28T00:01:00.000Z",
+    "end": "2026-12-29T00:00:00.000Z"
   },
   "policy": "采集只生成线索。入选前核验原文、发布时间、事件重复、数字、图片与开放范围；不会自动凑满17条或发布。",
   "source_results": [
@@ -14,56 +14,56 @@
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-28T06:04:58.214Z"
+      "checked_at": "2026-12-29T04:58:39.631Z"
     },
     {
       "id": "hf-blog",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-28T06:04:58.233Z"
+      "checked_at": "2026-12-29T04:58:39.679Z"
     },
     {
       "id": "github-blog",
       "status": "ok",
-      "raw_count": 0,
-      "count": 0,
-      "checked_at": "2026-12-28T06:04:58.284Z"
+      "raw_count": 1,
+      "count": 1,
+      "checked_at": "2026-12-29T04:58:39.729Z"
     },
     {
       "id": "google",
       "status": "ok",
-      "raw_count": 0,
-      "count": 0,
-      "checked_at": "2026-12-28T06:04:58.352Z"
+      "raw_count": 1,
+      "count": 1,
+      "checked_at": "2026-12-29T04:58:39.769Z"
     },
     {
       "id": "claude-code",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-28T06:04:58.670Z"
+      "checked_at": "2026-12-29T04:58:40.094Z"
     },
     {
       "id": "transformers",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-28T06:04:58.710Z"
+      "checked_at": "2026-12-29T04:58:40.149Z"
     },
     {
       "id": "ollama",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-28T06:04:58.740Z"
+      "checked_at": "2026-12-29T04:58:40.170Z"
     },
     {
       "id": "langfuse",
       "status": "ok",
-      "raw_count": 2,
-      "count": 2,
-      "checked_at": "2026-12-28T06:04:58.884Z"
+      "raw_count": 0,
+      "count": 0,
+      "checked_at": "2026-12-29T04:58:40.198Z"
     },
     {
       "id": "anthropic",
@@ -140,53 +140,53 @@
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-28T06:04:58.982Z"
+      "checked_at": "2026-12-29T04:58:40.403Z"
     },
     {
       "id": "litellm",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-28T06:04:59.056Z"
+      "checked_at": "2026-12-29T04:58:40.501Z"
     },
     {
       "id": "windmill",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-28T06:04:59.061Z"
+      "checked_at": "2026-12-29T04:58:40.542Z"
     }
   ],
   "candidates": [
     {
-      "id": "ff2adf8aeea4b81c",
-      "event_key": "langfuse/langfuse@v3.227.3",
-      "title": "Langfuse v3.227.3",
-      "url": "https://github.com/langfuse/langfuse/releases/tag/v3.227.3",
-      "published_at": "2026-12-27T10:42:46.000Z",
-      "published_raw": "2026-12-27T10:42:46Z",
+      "id": "4ce32e5154aa2fd7",
+      "event_key": "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/",
+      "title": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+      "url": "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/",
+      "published_at": "2026-12-28T16:00:00.000Z",
+      "published_raw": "Mon, 28 Dec 2026 16:00:00 +0000",
       "time_status": "in_window",
-      "source_id": "langfuse",
-      "source": "Langfuse",
-      "channel": "开源与版本",
+      "source_id": "github-blog",
+      "source": "GitHub Blog",
+      "channel": "官方发布",
       "tier": "primary",
-      "summary": "## What's Changed * fix(storage): retire idle S3 connections on v3 by @sumerman in https://github.com/langfuse/langfuse/pull/20535 * chore: update field mapping by @Steffen911 in https://github.com/langfuse/langfuse/pull/22974 * fix(release): cut v3 releases through the release GitHub App by @Steffen911 in https://github.com/langfuse/langfuse/pull/22976 **Full Changelog**: https://github.com/langfuse/langfuse/compare/v3.227.1...v3.227.3",
+      "summary": "When an internal DNS lookup failed at GitHub, identifying the root cause wasn't always straightforward. A problem in the resolver, authoritative DNS server, or record synchronization system could pro… The post Re-architecting GitHub’s DNS: Building a simpler, more resilient stack appeared first on The GitHub Blog .",
       "review_status": "unreviewed",
       "also_seen_in": []
     },
     {
-      "id": "e078129b11e237a8",
-      "event_key": "langfuse/langfuse@v4.106.0",
-      "title": "Langfuse v4.106.0",
-      "url": "https://github.com/langfuse/langfuse/releases/tag/v4.106.0",
-      "published_at": "2026-12-27T07:14:49.000Z",
-      "published_raw": "2026-12-27T07:14:49Z",
+      "id": "bb655b0433d72ed2",
+      "event_key": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/",
+      "title": "6 ways to stick to your 2027 resolutions with Search",
+      "url": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/",
+      "published_at": "2026-12-28T16:00:00.000Z",
+      "published_raw": "Mon, 28 Dec 2026 16:00:00 +0000",
       "time_status": "in_window",
-      "source_id": "langfuse",
-      "source": "Langfuse",
-      "channel": "开源与版本",
+      "source_id": "google",
+      "source": "Google AI",
+      "channel": "官方发布",
       "tier": "primary",
-      "summary": "## What's Changed * refactor(datasets): decouple web router and tests from dataset service strategy flags by @marliessophie in https://github.com/langfuse/langfuse/pull/22892 * feat(worker): match session rules and buffer session activity at ingestion by @marliessophie in https://github.com/langfuse/langfuse/pull/22404 * test(mcp): cover missing-scope and cross-project denials for task reads by @wochinge in https://github.com/langfuse/langfuse/pull/22940 * test(llm-connections): cover foreign connections and private endpoints in model discovery by @wochinge in https://github.com/langfuse/langfuse/pull/22941 * test(topics): cover cross-organization access to organization Topics settings by @w",
+      "summary": "See how AI Mode, Search Live, Personal Intelligence and Google Flights can help you tackle New Year’s resolutions in 2027.",
       "review_status": "unreviewed",
       "also_seen_in": []
     }

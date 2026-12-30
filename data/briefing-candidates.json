@@ -1,69 +1,69 @@
 {
   "schema_version": 1,
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "timezone": "Asia/Taipei",
-  "generated_at": "2026-12-29T06:57:20.498Z",
+  "generated_at": "2026-12-30T03:45:46.120Z",
   "window": {
-    "start": "2026-12-28T00:01:00.000Z",
-    "end": "2026-12-29T00:00:00.000Z"
+    "start": "2026-12-29T00:01:00.000Z",
+    "end": "2026-12-30T00:00:00.000Z"
   },
   "policy": "采集只生成线索。入选前核验原文、发布时间、事件重复、数字、图片与开放范围；不会自动凑满17条或发布。",
   "source_results": [
-    {
-      "id": "openai",
-      "status": "ok",
-      "raw_count": 0,
-      "count": 0,
-      "checked_at": "2026-12-29T06:57:19.461Z"
-    },
     {
       "id": "hf-blog",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-29T06:57:19.549Z"
+      "checked_at": "2026-12-30T03:45:45.329Z"
+    },
+    {
+      "id": "openai",
+      "status": "ok",
+      "raw_count": 0,
+      "count": 0,
+      "checked_at": "2026-12-30T03:45:45.362Z"
+    },
+    {
+      "id": "google",
+      "status": "ok",
+      "raw_count": 2,
+      "count": 2,
+      "checked_at": "2026-12-30T03:45:45.380Z"
     },
     {
       "id": "github-blog",
       "status": "ok",
       "raw_count": 1,
       "count": 1,
-      "checked_at": "2026-12-29T06:57:19.553Z"
+      "checked_at": "2026-12-30T03:45:45.406Z"
     },
     {
-      "id": "google",
+      "id": "langfuse",
       "status": "ok",
       "raw_count": 1,
       "count": 1,
-      "checked_at": "2026-12-29T06:57:19.623Z"
+      "checked_at": "2026-12-30T03:45:45.760Z"
     },
     {
       "id": "transformers",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-29T06:57:20.065Z"
+      "checked_at": "2026-12-30T03:45:45.776Z"
     },
     {
       "id": "claude-code",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-29T06:57:20.085Z"
+      "checked_at": "2026-12-30T03:45:45.781Z"
     },
     {
       "id": "ollama",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-29T06:57:20.131Z"
-    },
-    {
-      "id": "langfuse",
-      "status": "ok",
-      "raw_count": 0,
-      "count": 0,
-      "checked_at": "2026-12-29T06:57:20.138Z"
+      "checked_at": "2026-12-30T03:45:45.784Z"
     },
     {
       "id": "anthropic",
@@ -138,55 +138,183 @@
     {
       "id": "n8n",
       "status": "ok",
-      "raw_count": 0,
-      "count": 0,
-      "checked_at": "2026-12-29T06:57:20.393Z"
-    },
-    {
-      "id": "windmill",
-      "status": "ok",
-      "raw_count": 0,
-      "count": 0,
-      "checked_at": "2026-12-29T06:57:20.461Z"
+      "raw_count": 3,
+      "count": 2,
+      "checked_at": "2026-12-30T03:45:46.077Z"
     },
     {
       "id": "litellm",
       "status": "ok",
-      "raw_count": 0,
-      "count": 0,
-      "checked_at": "2026-12-29T06:57:20.498Z"
+      "raw_count": 1,
+      "count": 1,
+      "checked_at": "2026-12-30T03:45:46.103Z"
+    },
+    {
+      "id": "windmill",
+      "status": "ok",
+      "raw_count": 3,
+      "count": 3,
+      "checked_at": "2026-12-30T03:45:46.120Z"
     }
   ],
   "candidates": [
     {
-      "id": "4ce32e5154aa2fd7",
-      "event_key": "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/",
-      "title": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
-      "url": "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/",
-      "published_at": "2026-12-28T16:00:00.000Z",
-      "published_raw": "Mon, 28 Dec 2026 16:00:00 +0000",
+      "id": "c7d442de5e640f58",
+      "event_key": "BerriAI/litellm@v1.116.0",
+      "title": "LiteLLM v1.116.0",
+      "url": "https://github.com/BerriAI/litellm/releases/tag/v1.116.0",
+      "published_at": "2026-12-29T23:57:19.000Z",
+      "published_raw": "2026-12-29T23:57:19Z",
+      "time_status": "in_window",
+      "source_id": "litellm",
+      "source": "LiteLLM",
+      "channel": "开源与版本",
+      "tier": "primary",
+      "summary": "## Verify Docker Image Signature ```bash cosign verify \\ --certificate-identity https://github.com/BerriAI/project-releaser/.github/workflows/release.yml@refs/heads/main \\ --certificate-oidc-issuer https://token.actions.githubusercontent.com \\ ghcr.io/berriai/litellm:v1.116.0 ``` ## What's Changed * fix(cost-map): add the 2026-12-16 removal date to the Meta Muse Spark Contributor rows by @devin-ai-integration[bot] in https://github.com/BerriAI/litellm/pull/58555 * feat(ui): view and edit virtual key model aliases in Key Info and Edit Key by @asmaa-berriai in https://github.com/BerriAI/litellm/pull/58567 * fix(streaming): keep streamed refusal chunks instead of dropping them by @devin-ai-inte",
+      "review_status": "unreviewed",
+      "also_seen_in": []
+    },
+    {
+      "id": "93a93f722c107fcd",
+      "event_key": "langfuse/langfuse@v4.107.0",
+      "title": "Langfuse v4.107.0",
+      "url": "https://github.com/langfuse/langfuse/releases/tag/v4.107.0",
+      "published_at": "2026-12-29T16:04:48.000Z",
+      "published_raw": "2026-12-29T16:04:48Z",
+      "time_status": "in_window",
+      "source_id": "langfuse",
+      "source": "Langfuse",
+      "channel": "开源与版本",
+      "tier": "primary",
+      "summary": "## What's Changed * ci(model-price-audit): allow platform.openai.com for OpenAI pricing sources by @hassiebp in https://github.com/langfuse/langfuse/pull/22635 * fix(web): jump to the next trace with J and K by @nkabardin in https://github.com/langfuse/langfuse/pull/22916 * test(worker): drop misleading compileTemplateString regex error test by @nkabardin in https://github.com/langfuse/langfuse/pull/22950 * chore(web): replace tRPC OTel middleware with an in-house span middleware by @niklassemmler in https://github.com/langfuse/langfuse/pull/22859 * fix(web): skip the signed test URL for keyless S3 blob storage by @niklassemmler in https://github.com/langfuse/langfuse/pull/22992 * chore(web)",
+      "review_status": "unreviewed",
+      "also_seen_in": []
+    },
+    {
+      "id": "b0c49d2403a8341e",
+      "event_key": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "published_at": "2026-12-29T16:00:00.000Z",
+      "published_raw": "Tue, 29 Dec 2026 16:00:00 +0000",
       "time_status": "in_window",
       "source_id": "github-blog",
       "source": "GitHub Blog",
       "channel": "官方发布",
       "tier": "primary",
-      "summary": "When an internal DNS lookup failed at GitHub, identifying the root cause wasn't always straightforward. A problem in the resolver, authoritative DNS server, or record synchronization system could pro… The post Re-architecting GitHub’s DNS: Building a simpler, more resilient stack appeared first on The GitHub Blog .",
+      "summary": "The co-creator of bcrypt talks about writing crypto code in Canada, the alleged birth of the hackathon, Google Safe Browsing, securing AI agents, cybersecurity EDM, and the forge. The post Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong appeared first on The GitHub Blog .",
       "review_status": "unreviewed",
       "also_seen_in": []
     },
     {
-      "id": "bb655b0433d72ed2",
-      "event_key": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/",
-      "title": "6 ways to stick to your 2027 resolutions with Search",
-      "url": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/",
-      "published_at": "2026-12-28T16:00:00.000Z",
-      "published_raw": "Mon, 28 Dec 2026 16:00:00 +0000",
+      "id": "2270658696fa7f50",
+      "event_key": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/",
+      "title": "60 of our biggest announcements in 2026",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/",
+      "published_at": "2026-12-29T15:00:00.000Z",
+      "published_raw": "Tue, 29 Dec 2026 15:00:00 +0000",
       "time_status": "in_window",
       "source_id": "google",
       "source": "Google AI",
       "channel": "官方发布",
       "tier": "primary",
-      "summary": "See how AI Mode, Search Live, Personal Intelligence and Google Flights can help you tackle New Year’s resolutions in 2027.",
+      "summary": "A month-by-month timeline of 60 of our top Google AI launches in 2026, including Gemini 4, Gemini Omni, Pixel 11, and more.",
+      "review_status": "unreviewed",
+      "also_seen_in": []
+    },
+    {
+      "id": "3a38614c1e110685",
+      "event_key": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/",
+      "title": "The latest AI news we announced in December 2026",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/",
+      "published_at": "2026-12-29T15:00:00.000Z",
+      "published_raw": "Tue, 29 Dec 2026 15:00:00 +0000",
+      "time_status": "in_window",
+      "source_id": "google",
+      "source": "Google AI",
+      "channel": "官方发布",
+      "tier": "primary",
+      "summary": "Here are Google’s latest AI updates from December 2026",
+      "review_status": "unreviewed",
+      "also_seen_in": []
+    },
+    {
+      "id": "7e0e1949dbec9efd",
+      "event_key": "windmill-labs/windmill@1.922.2",
+      "title": "Windmill v1.922.2",
+      "url": "https://github.com/windmill-labs/windmill/releases/tag/v1.922.2",
+      "published_at": "2026-12-29T13:37:24.000Z",
+      "published_raw": "2026-12-29T13:37:24Z",
+      "time_status": "in_window",
+      "source_id": "windmill",
+      "source": "Windmill",
+      "channel": "开源与版本",
+      "tier": "primary",
+      "summary": "## [1.922.2](https://github.com/windmill-labs/windmill/compare/v1.922.1...v1.922.2) (2026-12-29) ### Bug Fixes * **cli:** log the sync download's size and timing once it is read ([#13501](https://github.com/windmill-labs/windmill/issues/13501)) ([823bb3a](https://github.com/windmill-labs/windmill/commit/823bb3aaf6c4c89ebd63087580e3fa37b8121956)) * return 404 instead of a SQL error when a row is missing ([#13504](https://github.com/windmill-labs/windmill/issues/13504)) ([84f68d1](https://github.com/windmill-labs/windmill/commit/84f68d1f97207449585b268c0d91db40b764c94f))",
+      "review_status": "unreviewed",
+      "also_seen_in": []
+    },
+    {
+      "id": "a190d6cb157e873b",
+      "event_key": "windmill-labs/windmill@1.922.1",
+      "title": "Windmill v1.922.1",
+      "url": "https://github.com/windmill-labs/windmill/releases/tag/v1.922.1",
+      "published_at": "2026-12-29T10:15:53.000Z",
+      "published_raw": "2026-12-29T10:15:53Z",
+      "time_status": "in_window",
+      "source_id": "windmill",
+      "source": "Windmill",
+      "channel": "开源与版本",
+      "tier": "primary",
+      "summary": "## [1.922.1](https://github.com/windmill-labs/windmill/compare/v1.922.0...v1.922.1) (2026-12-29) ### Bug Fixes * let sync push edit GCP and Azure push triggers ([#13499](https://github.com/windmill-labs/windmill/issues/13499)) ([87c7eef](https://github.com/windmill-labs/windmill/commit/87c7eefd4d5437bd03efdb8cf777bacb2d4b0702)) * make sync push apply or stop listing every field ([#13498](https://github.com/windmill-labs/windmill/issues/13498)) ([a228963](https://github.com/windmill-labs/windmill/commit/a228963512de1830040e4e254a0ad9822c90f26a)) * root a dev workspace fork's branch on the dev's label branch ([#13500](https://github.com/windmill-labs/windmill/issues/13500)) ([8e5610d](https://",
+      "review_status": "unreviewed",
+      "also_seen_in": []
+    },
+    {
+      "id": "7b1040027b820777",
+      "event_key": "n8n-io/n8n@1.123.113",
+      "title": "n8n n8n@1.123.113",
+      "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%401.123.113",
+      "published_at": "2026-12-29T09:15:05.000Z",
+      "published_raw": "2026-12-29T09:15:05Z",
+      "time_status": "in_window",
+      "source_id": "n8n",
+      "source": "n8n",
+      "channel": "开源与版本",
+      "tier": "primary",
+      "summary": "## [1.123.113](https://github.com/n8n-io/n8n/compare/n8n@1.123.112...n8n@1.123.113) (2026-12-29) ### Bug Fixes * Bump axios, undici, vue-i18n, vite and other dependencies on 1.x ([#48026](https://github.com/n8n-io/n8n/issues/48026)) ([fa529d1](https://github.com/n8n-io/n8n/commit/fa529d1bfa95441388874255391508ae2dbb8a72))",
+      "review_status": "unreviewed",
+      "also_seen_in": []
+    },
+    {
+      "id": "8f7a93925ce343d5",
+      "event_key": "n8n-io/n8n@2.50.21",
+      "title": "n8n v2",
+      "url": "https://github.com/n8n-io/n8n/releases/tag/v2",
+      "published_at": "2026-12-29T08:19:19.000Z",
+      "published_raw": "2026-12-29T08:19:19Z",
+      "time_status": "in_window",
+      "source_id": "n8n",
+      "source": "n8n",
+      "channel": "开源与版本",
+      "tier": "primary",
+      "summary": "## [2.50.21](https://github.com/n8n-io/n8n/compare/n8n@2.50.20...n8n@2.50.21) (2026-12-29) ### Features * **core:** Let pruning remove workflow versions saved over MCP ([#48857](https://github.com/n8n-io/n8n/issues/48857)) ([182104f](https://github.com/n8n-io/n8n/commit/182104f6fbb8e895467273adfc5c2ef99cb2ae77))",
+      "review_status": "unreviewed",
+      "also_seen_in": []
+    },
+    {
+      "id": "53c3522d87d21b21",
+      "event_key": "windmill-labs/windmill@1.922.0",
+      "title": "Windmill v1.922.0",
+      "url": "https://github.com/windmill-labs/windmill/releases/tag/v1.922.0",
+      "published_at": "2026-12-29T00:22:35.000Z",
+      "published_raw": "2026-12-29T00:22:35Z",
+      "time_status": "in_window",
+      "source_id": "windmill",
+      "source": "Windmill",
+      "channel": "开源与版本",
+      "tier": "primary",
+      "summary": "## [1.922.0](https://github.com/windmill-labs/windmill/compare/v1.921.2...v1.922.0) (2026-12-29) ### Features * add standard webhooks signature preset to http routes ([#13490](https://github.com/windmill-labs/windmill/issues/13490)) ([205e67c](https://github.com/windmill-labs/windmill/commit/205e67c4362a464ac8cea07cd467e6b9054f7464)) * let a CI test run once for all its items ([#13472](https://github.com/windmill-labs/windmill/issues/13472)) ([a3d977b](https://github.com/windmill-labs/windmill/commit/a3d977b9990330e7a37e1e3f71eb0be6741df36a)) ### Bug Fixes * **powershell-client:** accept null arguments when starting jobs ([#13492](https://github.com/windmill-labs/windmill/issues/13492)) ([f0",
       "review_status": "unreviewed",
       "also_seen_in": []
     }

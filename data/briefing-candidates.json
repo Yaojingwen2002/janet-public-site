@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "timezone": "Asia/Taipei",
-  "generated_at": "2026-12-31T06:03:37.125Z",
+  "generated_at": "2027-01-01T04:04:43.629Z",
   "window": {
-    "start": "2026-12-30T00:01:00.000Z",
-    "end": "2026-12-31T00:00:00.000Z"
+    "start": "2026-12-31T00:01:00.000Z",
+    "end": "2027-01-01T00:00:00.000Z"
   },
   "policy": "采集只生成线索。入选前核验原文、发布时间、事件重复、数字、图片与开放范围；不会自动凑满17条或发布。",
   "source_results": [
@@ -14,56 +14,56 @@
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-31T06:03:36.152Z"
-    },
-    {
-      "id": "github-blog",
-      "status": "ok",
-      "raw_count": 1,
-      "count": 1,
-      "checked_at": "2026-12-31T06:03:36.202Z"
+      "checked_at": "2027-01-01T04:04:42.860Z"
     },
     {
       "id": "hf-blog",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-31T06:03:36.238Z"
+      "checked_at": "2027-01-01T04:04:42.871Z"
+    },
+    {
+      "id": "github-blog",
+      "status": "ok",
+      "raw_count": 0,
+      "count": 0,
+      "checked_at": "2027-01-01T04:04:42.898Z"
     },
     {
       "id": "google",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-31T06:03:36.284Z"
+      "checked_at": "2027-01-01T04:04:42.954Z"
     },
     {
       "id": "transformers",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-31T06:03:36.548Z"
-    },
-    {
-      "id": "claude-code",
-      "status": "ok",
-      "raw_count": 0,
-      "count": 0,
-      "checked_at": "2026-12-31T06:03:36.587Z"
-    },
-    {
-      "id": "langfuse",
-      "status": "ok",
-      "raw_count": 0,
-      "count": 0,
-      "checked_at": "2026-12-31T06:03:36.621Z"
+      "checked_at": "2027-01-01T04:04:43.196Z"
     },
     {
       "id": "ollama",
       "status": "ok",
       "raw_count": 0,
       "count": 0,
-      "checked_at": "2026-12-31T06:03:36.624Z"
+      "checked_at": "2027-01-01T04:04:43.244Z"
+    },
+    {
+      "id": "langfuse",
+      "status": "ok",
+      "raw_count": 1,
+      "count": 1,
+      "checked_at": "2027-01-01T04:04:43.279Z"
+    },
+    {
+      "id": "claude-code",
+      "status": "ok",
+      "raw_count": 0,
+      "count": 0,
+      "checked_at": "2027-01-01T04:04:43.285Z"
     },
     {
       "id": "anthropic",
@@ -138,167 +138,135 @@
     {
       "id": "n8n",
       "status": "ok",
-      "raw_count": 8,
-      "count": 5,
-      "checked_at": "2026-12-31T06:03:36.850Z"
-    },
-    {
-      "id": "windmill",
-      "status": "ok",
-      "raw_count": 1,
-      "count": 1,
-      "checked_at": "2026-12-31T06:03:37.006Z"
+      "raw_count": 6,
+      "count": 3,
+      "checked_at": "2027-01-01T04:04:43.494Z"
     },
     {
       "id": "litellm",
       "status": "ok",
-      "raw_count": 2,
-      "count": 2,
-      "checked_at": "2026-12-31T06:03:37.125Z"
+      "raw_count": 0,
+      "count": 0,
+      "checked_at": "2027-01-01T04:04:43.585Z"
+    },
+    {
+      "id": "windmill",
+      "status": "ok",
+      "raw_count": 3,
+      "count": 3,
+      "checked_at": "2027-01-01T04:04:43.629Z"
     }
   ],
   "candidates": [
     {
-      "id": "c210ab684a2cc9fa",
-      "event_key": "n8n-io/n8n@3.8.4",
-      "title": "n8n n8n@3.8.4",
-      "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.8.4",
-      "published_at": "2026-12-30T16:50:50.000Z",
-      "published_raw": "2026-12-30T16:50:50Z",
-      "time_status": "in_window",
-      "source_id": "n8n",
-      "source": "n8n",
-      "channel": "开源与版本",
-      "tier": "primary",
-      "summary": "## [3.8.4](https://github.com/n8n-io/n8n/compare/n8n@3.8.3...n8n@3.8.4) (2026-12-30) ### Bug Fixes * **core:** Run Assistant agent tests when safe testing is off ([#49014](https://github.com/n8n-io/n8n/issues/49014)) ([fd8f592](https://github.com/n8n-io/n8n/commit/fd8f5925ce037b76d3487a2f4044d8d40e28e9e7)) ### Features * **ai-builder:** Let the Assistant cancel its background tasks ([#49012](https://github.com/n8n-io/n8n/issues/49012)) ([72e0062](https://github.com/n8n-io/n8n/commit/72e006202c519c9600926d163e89af7dec9b0c18))",
-      "review_status": "unreviewed",
-      "also_seen_in": []
-    },
-    {
-      "id": "15d0de84236a8e3f",
-      "event_key": "https://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026/",
-      "title": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
-      "url": "https://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026/",
-      "published_at": "2026-12-30T16:00:00.000Z",
-      "published_raw": "Wed, 30 Dec 2026 16:00:00 +0000",
-      "time_status": "in_window",
-      "source_id": "github-blog",
-      "source": "GitHub Blog",
-      "channel": "官方发布",
-      "tier": "primary",
-      "summary": "Revisit the stories GitHub Blog readers turned to for building with agents and automating the busywork. The post Coding agents, automation, and Git under the hood: Top blog posts of 2026 appeared first on The GitHub Blog .",
-      "review_status": "unreviewed",
-      "also_seen_in": []
-    },
-    {
-      "id": "2d3ee17322cbe5e4",
-      "event_key": "n8n-io/n8n@3.7.8",
-      "title": "n8n stable",
-      "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.7.8",
-      "published_at": "2026-12-30T14:05:27.000Z",
-      "published_raw": "2026-12-30T14:05:27Z",
-      "time_status": "in_window",
-      "source_id": "n8n",
-      "source": "n8n",
-      "channel": "开源与版本",
-      "tier": "primary",
-      "summary": "## [3.7.8](https://github.com/n8n-io/n8n/compare/n8n@3.7.7...n8n@3.7.8) (2026-12-30) ### Bug Fixes * **core:** Run Assistant agent tests when safe testing is off ([#49015](https://github.com/n8n-io/n8n/issues/49015)) ([5a24683](https://github.com/n8n-io/n8n/commit/5a24683165a1f09e4fa1a62808af92f711a2ca71))",
-      "review_status": "unreviewed",
-      "also_seen_in": []
-    },
-    {
-      "id": "dd87203d4240d744",
-      "event_key": "n8n-io/n8n@3.7.7",
-      "title": "n8n n8n@3.7.7",
-      "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.7.7",
-      "published_at": "2026-12-30T08:29:15.000Z",
-      "published_raw": "2026-12-30T08:29:15Z",
-      "time_status": "in_window",
-      "source_id": "n8n",
-      "source": "n8n",
-      "channel": "开源与版本",
-      "tier": "primary",
-      "summary": "## [3.7.7](https://github.com/n8n-io/n8n/compare/n8n@3.7.6...n8n@3.7.7) (2026-12-30) ### Bug Fixes * **editor:** Keep expressions when typing with an IME ([#48894](https://github.com/n8n-io/n8n/issues/48894)) ([5fc7125](https://github.com/n8n-io/n8n/commit/5fc7125be8a5ca70db2c0ddc057f7f39d8482184))",
-      "review_status": "unreviewed",
-      "also_seen_in": []
-    },
-    {
-      "id": "8f7a93925ce343d5",
-      "event_key": "n8n-io/n8n@2.50.22",
-      "title": "n8n v2",
-      "url": "https://github.com/n8n-io/n8n/releases/tag/v2",
-      "published_at": "2026-12-30T08:18:20.000Z",
-      "published_raw": "2026-12-30T08:18:20Z",
-      "time_status": "in_window",
-      "source_id": "n8n",
-      "source": "n8n",
-      "channel": "开源与版本",
-      "tier": "primary",
-      "summary": "## [2.50.22](https://github.com/n8n-io/n8n/compare/n8n@2.50.21...n8n@2.50.22) (2026-12-30) ### Bug Fixes * **core, editor:** Fix slow workflow lists that filter by trigger node type ([#48914](https://github.com/n8n-io/n8n/issues/48914)) ([4e405b0](https://github.com/n8n-io/n8n/commit/4e405b09e342ecd74e8b094dfb5dc25943437ee0)) * **editor:** Keep expressions when typing with an IME ([#48895](https://github.com/n8n-io/n8n/issues/48895)) ([48cc127](https://github.com/n8n-io/n8n/commit/48cc127030e34d928587f4fe9d82b4b8e915bf5a)) * **Microsoft SQL Node:** Update tedious to 20.6.0 ([#48588](https://github.com/n8n-io/n8n/issues/48588)) ([9e34c79](https://github.com/n8n-io/n8n/commit/9e34c798915567d22",
-      "review_status": "unreviewed",
-      "also_seen_in": []
-    },
-    {
-      "id": "8bc8881ffb60cb4f",
-      "event_key": "n8n-io/n8n@3.8.3",
-      "title": "n8n n8n@3.8.3",
-      "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.8.3",
-      "published_at": "2026-12-30T08:16:40.000Z",
-      "published_raw": "2026-12-30T08:16:40Z",
-      "time_status": "in_window",
-      "source_id": "n8n",
-      "source": "n8n",
-      "channel": "开源与版本",
-      "tier": "primary",
-      "summary": "## [3.8.3](https://github.com/n8n-io/n8n/compare/n8n@3.8.2...n8n@3.8.3) (2026-12-30) ### Bug Fixes * **ai-builder:** Fix Assistant browser approvals not showing until the page is refreshed ([#48896](https://github.com/n8n-io/n8n/issues/48896)) ([46f9998](https://github.com/n8n-io/n8n/commit/46f9998393bba4094f97d63dd638bfcd1e957852)) * **editor:** Keep expressions when typing with an IME ([#48893](https://github.com/n8n-io/n8n/issues/48893)) ([de920d8](https://github.com/n8n-io/n8n/commit/de920d893e5c657b2d37b272a74998b966114b72))",
-      "review_status": "unreviewed",
-      "also_seen_in": []
-    },
-    {
-      "id": "a27970debe258f3e",
-      "event_key": "windmill-labs/windmill@1.923.0",
-      "title": "Windmill v1.923.0",
-      "url": "https://github.com/windmill-labs/windmill/releases/tag/v1.923.0",
-      "published_at": "2026-12-30T03:04:13.000Z",
-      "published_raw": "2026-12-30T03:04:13Z",
+      "id": "95db5b0de3f78381",
+      "event_key": "windmill-labs/windmill@1.924.2",
+      "title": "Windmill v1.924.2",
+      "url": "https://github.com/windmill-labs/windmill/releases/tag/v1.924.2",
+      "published_at": "2026-12-31T16:33:50.000Z",
+      "published_raw": "2026-12-31T16:33:50Z",
       "time_status": "in_window",
       "source_id": "windmill",
       "source": "Windmill",
       "channel": "开源与版本",
       "tier": "primary",
-      "summary": "## [1.923.0](https://github.com/windmill-labs/windmill/compare/v1.922.2...v1.923.0) (2026-12-30) ### Features * let protection rules open some trigger kinds to a group ([#13528](https://github.com/windmill-labs/windmill/issues/13528)) ([264ed48](https://github.com/windmill-labs/windmill/commit/264ed4835464fb1154b2084615123694bc18b3cf)) ### Bug Fixes * **cli:** only read a schedule's own handlers as empty handlers ([#13515](https://github.com/windmill-labs/windmill/issues/13515)) ([edd8278](https://github.com/windmill-labs/windmill/commit/edd82781f50de1672ec4d40ca72affb811c8787d)) * **cli:** warn when a push leaves base_endpoint unapplied ([#13516](https://github.com/windmill-labs/windmill/is",
+      "summary": "## [1.924.2](https://github.com/windmill-labs/windmill/compare/v1.924.1...v1.924.2) (2026-12-31) ### Bug Fixes * keep failing git hosts from delaying auto-pull and maintenance ([#13572](https://github.com/windmill-labs/windmill/issues/13572)) ([8f73d0a](https://github.com/windmill-labs/windmill/commit/8f73d0aa9ebaeb8d9f2ea20479d2cc830a60a0de)) --- This PR was generated with [Release Please](https://github.com/googleapis/release-please). See [documentation](https://github.com/googleapis/release-please#release-please).",
       "review_status": "unreviewed",
       "also_seen_in": []
     },
     {
-      "id": "c1336950802fe586",
-      "event_key": "BerriAI/litellm@v1.117.0-rc.1",
-      "title": "LiteLLM v1.117.0-rc.1",
-      "url": "https://github.com/BerriAI/litellm/releases/tag/v1.117.0-rc.1",
-      "published_at": "2026-12-30T02:16:41.000Z",
-      "published_raw": "2026-12-30T02:16:41Z",
+      "id": "89428b8a3e82f0cc",
+      "event_key": "langfuse/langfuse@v4.108.0",
+      "title": "Langfuse v4.108.0",
+      "url": "https://github.com/langfuse/langfuse/releases/tag/v4.108.0",
+      "published_at": "2026-12-31T14:43:20.000Z",
+      "published_raw": "2026-12-31T14:43:20Z",
       "time_status": "in_window",
-      "source_id": "litellm",
-      "source": "LiteLLM",
+      "source_id": "langfuse",
+      "source": "Langfuse",
       "channel": "开源与版本",
       "tier": "primary",
-      "summary": "## Verify this release ```bash cosign verify \\ --certificate-identity https://github.com/BerriAI/project-releaser/.github/workflows/release.yml@refs/heads/main \\ --certificate-oidc-issuer https://token.actions.githubusercontent.com \\ ghcr.io/berriai/litellm:v1.117.0-rc.1 ``` Same command for the `docker.io/litellm/litellm` image ## What's new in 1.117.0-rc.1 1016 PRs. 82 added, 320 fixed, 36 changed, 15 improved, 2 removed. 4 need action ### Action required - **Keys, teams and auth:** Replace `ldap_sync.interval_minutes` with a cron `schedule`, like `*/30 * * * *`, or the proxy will not start (#59426) - **SDK:** On private PyPI mirrors or `--no-deps` installs, add the new `litellm-runtime` p",
+      "summary": "## What's Changed * fix(rbac): let Application API keys make traces public by @marksalpeter in https://github.com/langfuse/langfuse/pull/23054 * chore(deps): bump Compose ClickHouse to 26.3.87.14 by @nimarb in https://github.com/langfuse/langfuse/pull/23061 * fix(shared): join scores_agg on trace_id and observation_id in events row selection by @IcodeHZShreyashGZ in https://github.com/langfuse/langfuse/pull/23016 * chore(deps): bump `@grpc/grpc-js` to 1.14.6 by @langfuse-pr-automation[bot] in https://github.com/langfuse/langfuse/pull/23065 * feat(sessions): show per-turn token counts and costs on turn dividers by @hassiebp in https://github.com/langfuse/langfuse/pull/23068 * fix(web): allow ",
       "review_status": "unreviewed",
       "also_seen_in": []
     },
     {
-      "id": "d77c43e9baf4076d",
-      "event_key": "BerriAI/litellm@v1.108.36",
-      "title": "LiteLLM v1.108.36",
-      "url": "https://github.com/BerriAI/litellm/releases/tag/v1.108.36",
-      "published_at": "2026-12-30T01:20:31.000Z",
-      "published_raw": "2026-12-30T01:20:31Z",
+      "id": "b6e452559b42dd3a",
+      "event_key": "windmill-labs/windmill@1.924.1",
+      "title": "Windmill v1.924.1",
+      "url": "https://github.com/windmill-labs/windmill/releases/tag/v1.924.1",
+      "published_at": "2026-12-31T14:12:46.000Z",
+      "published_raw": "2026-12-31T14:12:46Z",
       "time_status": "in_window",
-      "source_id": "litellm",
-      "source": "LiteLLM",
+      "source_id": "windmill",
+      "source": "Windmill",
       "channel": "开源与版本",
       "tier": "primary",
-      "summary": "> [!TIP] > The `lts` image tag always points to the latest LTS release. Pull `ghcr.io/berriai/litellm:lts` to stay on the newest LTS patch ## Verify this release ```bash cosign verify \\ --certificate-identity https://github.com/BerriAI/project-releaser/.github/workflows/release.yml@refs/heads/main \\ --certificate-oidc-issuer https://token.actions.githubusercontent.com \\ ghcr.io/berriai/litellm:v1.108.36 ``` Same command for `litellm-database`, `litellm-non_root` and the `docker.io/litellm/*` images ## What's new in 1.108.36 (LTS) 7 PRs. 3 fixed. No action needed to upgrade ### Changes - **Responses API:** Fixed 400s on `/v1/responses` tool calls with Claude Opus 5.6 and Sonnet 5.6 after two ",
+      "summary": "## [1.924.1](https://github.com/windmill-labs/windmill/compare/v1.924.0...v1.924.1) (2026-12-31) ### Bug Fixes * poll each auto-pull repo once per interval across replicas ([#13570](https://github.com/windmill-labs/windmill/issues/13570)) ([3df3038](https://github.com/windmill-labs/windmill/commit/3df30384f0d8cebf2479d613ad73f5405f5234b6)) * **worker:** give each dedicated process its own directory ([#13568](https://github.com/windmill-labs/windmill/issues/13568)) ([3c70a98](https://github.com/windmill-labs/windmill/commit/3c70a989ef7e039b6b14f0246af89ecf6ba550cd))",
+      "review_status": "unreviewed",
+      "also_seen_in": []
+    },
+    {
+      "id": "9784a984c90333f9",
+      "event_key": "windmill-labs/windmill@1.924.0",
+      "title": "Windmill v1.924.0",
+      "url": "https://github.com/windmill-labs/windmill/releases/tag/v1.924.0",
+      "published_at": "2026-12-31T10:07:23.000Z",
+      "published_raw": "2026-12-31T10:07:23Z",
+      "time_status": "in_window",
+      "source_id": "windmill",
+      "source": "Windmill",
+      "channel": "开源与版本",
+      "tier": "primary",
+      "summary": "## [1.924.0](https://github.com/windmill-labs/windmill/compare/v1.923.0...v1.924.0) (2026-12-31) ### Features * **cli:** add --wait-locks to sync push ([#13553](https://github.com/windmill-labs/windmill/issues/13553)) ([a8338eb](https://github.com/windmill-labs/windmill/commit/a8338ebd3c562d2f87175e5ac549f2833ebd2fcd)) * **cli:** point to --parallel after a slow sync push, and fix its order ([#13556](https://github.com/windmill-labs/windmill/issues/13556)) ([c5bfa40](https://github.com/windmill-labs/windmill/commit/c5bfa40537ff7f434a6e1097b690d85da8c621c1)) * **git-sync:** sync extra_perms for resources ([#13547](https://github.com/windmill-labs/windmill/issues/13547)) ([510902b](https://git",
+      "review_status": "unreviewed",
+      "also_seen_in": []
+    },
+    {
+      "id": "fc51d2dc9812e19f",
+      "event_key": "n8n-io/n8n@3.7.9",
+      "title": "n8n stable",
+      "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.7.9",
+      "published_at": "2026-12-31T08:22:35.000Z",
+      "published_raw": "2026-12-31T08:22:35Z",
+      "time_status": "in_window",
+      "source_id": "n8n",
+      "source": "n8n",
+      "channel": "开源与版本",
+      "tier": "primary",
+      "summary": "## [3.7.9](https://github.com/n8n-io/n8n/compare/n8n@3.7.8...n8n@3.7.9) (2026-12-31) ### Bug Fixes * **API, core:** Handle executions whose stored data is missing ([#49027](https://github.com/n8n-io/n8n/issues/49027)) ([a91de76](https://github.com/n8n-io/n8n/commit/a91de76adbed5764f362637bf32fcaf0d3df030e))",
+      "review_status": "unreviewed",
+      "also_seen_in": []
+    },
+    {
+      "id": "8f7a93925ce343d5",
+      "event_key": "n8n-io/n8n@2.50.23",
+      "title": "n8n v2",
+      "url": "https://github.com/n8n-io/n8n/releases/tag/v2",
+      "published_at": "2026-12-31T08:20:37.000Z",
+      "published_raw": "2026-12-31T08:20:37Z",
+      "time_status": "in_window",
+      "source_id": "n8n",
+      "source": "n8n",
+      "channel": "开源与版本",
+      "tier": "primary",
+      "summary": "## [2.50.23](https://github.com/n8n-io/n8n/compare/n8n@2.50.22...n8n@2.50.23) (2026-12-31) ### Bug Fixes * **API, core:** Handle executions whose stored data is missing ([#49030](https://github.com/n8n-io/n8n/issues/49030)) ([e11365c](https://github.com/n8n-io/n8n/commit/e11365c7681064c94b7fff66413e4257c9c6e155)) * **core:** Limit error size in `job-finished` message in queue mode ([#49004](https://github.com/n8n-io/n8n/issues/49004)) ([1e5ca3d](https://github.com/n8n-io/n8n/commit/1e5ca3dfc386e64e4368e11df3512be41af31b7c))",
+      "review_status": "unreviewed",
+      "also_seen_in": []
+    },
+    {
+      "id": "f90385c6e460f3ec",
+      "event_key": "n8n-io/n8n@3.8.5",
+      "title": "n8n n8n@3.8.5",
+      "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.8.5",
+      "published_at": "2026-12-31T08:17:04.000Z",
+      "published_raw": "2026-12-31T08:17:04Z",
+      "time_status": "in_window",
+      "source_id": "n8n",
+      "source": "n8n",
+      "channel": "开源与版本",
+      "tier": "primary",
+      "summary": "## [3.8.5](https://github.com/n8n-io/n8n/compare/n8n@3.8.4...n8n@3.8.5) (2026-12-31) ### Bug Fixes * **ai-builder:** Accept a partial outcome in Assistant browser task reports ([#49013](https://github.com/n8n-io/n8n/issues/49013)) ([f6a2ce6](https://github.com/n8n-io/n8n/commit/f6a2ce6a37ab28ce35d3ac87e12bc7e85851ef1f)) * **API, core:** Handle executions whose stored data is missing ([#49026](https://github.com/n8n-io/n8n/issues/49026)) ([b3581f5](https://github.com/n8n-io/n8n/commit/b3581f559b334aea594e7ede8e48bb54d5d6b6d5))",
       "review_status": "unreviewed",
       "also_seen_in": []
     }
